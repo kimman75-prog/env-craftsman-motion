@@ -1,0 +1,32 @@
+시작 상태: 도구 원점 [740, 201] [1370, 201] | 피펫꽂이 x [740, 1370] → 둘 다 꽂이에 True
+정답 자리 D2o=2 K02=1 K03a=1 K03b=3 K07=2 K04=2 K05a=1 K05b=2 K06a=3 K06b=1 D2a=3 D2ba=2 D2bb=3 D2bc=1 D2ca=2 D2cb=1 D2d=3
+정답 자리 개수(1·2·3) [6, 6, 5] | 같은 자리 2연속 2 곳 | 배치 검사(3연속·순환·번갈아·대칭·되풀이) 통과
+맑은 층 100 mL 선 y(브라우저 계산) 632 | 고르기 전 선 보임 0 (0 이어야 — 답을 미리 보이지 않음)
+step K02 → K02 | lv1 114.6 lv2 114.6 wl 506 mn 0 turb 0 | 피펫이 피펫꽂이에 꽂혀 있어요. / 필러에서 맨 먼저 할 일은?
+step K03b → K03b | lv1 114.6 lv2 114.6 wl 506 mn 0 turb 0 | 피펫 끝이 시약에 잠겼어요. / S로 어디까지 올릴까요?
+step K05b → K05b | lv1 30.7 lv2 114.6 wl 506 mn 0 turb 0 | 피펫 끝을 입구 위에 뒀어요. / 시약을 어떻게 내보낼까요?
+step K06b → K06b | lv1 113 lv2 114.6 wl 502 mn 1 turb 0 | 검지로 옆관 끝 구멍을 막았어요. / 남은 방울은 어떻게 내보낼까요?
+step D2a → D2a | lv1 114.6 lv2 114.6 wl 502 mn 1 turb 0 | 황산망간용액 1 mL를 넣었어요. / 쓴 피펫은 어떻게 할까요?
+step D2bb → D2bb | lv1 114.6 lv2 27.7 wl 502 mn 1 turb 0 | 표선보다 조금 위까지 올렸어요. / 1 mL는 어떻게 맞출까요?
+step D2d → D2d | lv1 114.6 lv2 114.6 wl 470 mn 0 turb 1 | 갈색 침전이 병 가득 생겼어요. / 언제 흄후드로 가져갈까요?
+오답(K05a 2번 = 시료 속까지 넣기) miss 1 ['on bad', '병 안에 넣으면 금지 동작이에요. / 시료가 묻어 시약이 오염돼요.'] | 단계 그대로 K05a
+안내 복귀 ['on', '1 mL를 정확히 맞췄어요. / 피펫 끝은 어디에 둘까요?']
+정답(1번) 뒤 피펫 끝 y 472 · 입구 테 y 479 → 끝이 테보다 위 True | ['on ok', '입구 위에서 떨어뜨려야 / 병 안 시료가 묻지 않아요.']
+K02: 꽂이 [740, 201] → 정답 뒤 시약병 위 [440, -36] (시약병 x 440 · 끝 y 470 < 액면 500 = 공중 True )
+D2a: 병 입구 위 [969, -34] → 정답 뒤 꽂이 [740, 201] | 손 놓음 True | ['on ok', '제 피펫꽂이에 세워 두면 / 끝이 더러워지지 않아요.']
+히트 영역(장면 단위 폭x높이) {"tool0": [60, 404], "bulb0": [62, 62], "valveA0": [48, 48], "valveS0": [48, 48], "valveE0": [48, 48], "smallBulb0": [48, 48], "hole0": [48, 48], "tool1": [60, 404], "bulb1": [62, 62], "valveA1": [48, 48], "valveS1": [48, 48], "valveE1": [48, 48], "smallBulb1": [48, 48], "hole1": [48, 48], "rack0": [128, 232], "rack1": [128, 232], "bottle0": [256, 406], "bottle1": [256, 406], "bod": [334, 303], "stopper": [88, 80]}
+원자 동작 ['pick', 'release', 'setY', 'moveTo', 'rightTo', 'pressStart', 'pressEnd', 'squeeze', 'level', 'drip', 'give', 'plug', 'trigger', 'unplug', 'rackIn', 'stopperOff', 'stopperOn', 'invert', 'settle'] | 단계 표 17 행 · 함정 34 개 | 손 자세 [['S', 'Son', 'A', 'Aon', 'E', 'Eon', 'P', 'Pon'], ['hold']]
+시약병 라벨 ['황산망간용액', 'MnSO₄', '알칼리성 요오드화포타슘-', '아자이드화소듐용액']
+BOD 글자표(시약) ['BOD', '300 mL']
+?run=4,5&at=5 → reagent | 등록된 파트 용존산소 · ② 시약 넣기
+채수 끝(?run=4,5) 다음 버튼 [['5시약 넣기 · 다음 파트', False]]
+BOD 글자표(채수) [['BOD', '1', '700'], ['300 mL', '1', '700']]
+채수 끝 다음 버튼 [['②시약 넣기 · 다음 파트', False]]
+스크롤 1600x900 [900, 900, 1600, 1600]
+보기 1280 D2a [{"t": "같은 피펫으로 둘째 시약 뜨기", "lines": 1, "inBar": true, "clip": false}, {"t": "피펫을 책상에 눕혀 두기", "lines": 1, "inBar": true, "clip": false}, {"t": "피펫꽂이에 다시 꽂기", "lines": 1, "inBar": true, "clip": false}]
+보기 1280 D2ba [{"t": "A 없이 공중에서 바로 S", "lines": 1, "inBar": true, "clip": false}, {"t": "A로 공기 빼고, 담근 뒤 S", "lines": 1, "inBar": true, "clip": false}, {"t": "A로 공기 빼고, 공중에서 S", "lines": 1, "inBar": true, "clip": false}]
+보기 1280 D2bc [{"t": "입구 위 E 끝까지 → 작은 구", "lines": 1, "inBar": true, "clip": false}, {"t": "시료 속 E 끝까지 → 흔들어 털기", "lines": 1, "inBar": true, "clip": false}, {"t": "입구 위 E 끝까지 → 흔들어 털기", "lines": 1, "inBar": true, "clip": false}]
+보기 1280 K04 [{"t": "E를 끝까지 꾹 누르기", "lines": 1, "inBar": true, "clip": false}, {"t": "E를 살짝살짝 눌러 한 방울씩", "lines": 1, "inBar": true, "clip": false}, {"t": "표선 위인 채로 병에 넣기", "lines": 1, "inBar": true, "clip": false}]
+보기 1280 K05a [{"t": "BOD병 입구 바로 위에 대기", "lines": 1, "inBar": true, "clip": false}, {"t": "BOD병 안 시료 속까지 넣기", "lines": 1, "inBar": true, "clip": false}, {"t": "시약병 위에서 바로 E 누르기", "lines": 1, "inBar": true, "clip": false}]
+스크롤 1280x800 [800, 800, 1280, 1280] | 위 띠 한 줄 64 556
+콘솔 오류 0 []

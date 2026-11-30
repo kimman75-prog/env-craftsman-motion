@@ -1,0 +1,61 @@
+걷기 자막 첫 차이: [(['ch', 'end', ['②시약 넣기 · 다음 시안'], [True]], ['ch', 'end', ['②시약 넣기 · 다음 파트'], [False]])] 38 38
+## 원본 대 새 판
+| 항목 | 원본 | 새 판 | 판정 |
+|---|---|---|---|
+| 단계 id 순서(시연) | D1a D1b D1c D1d D1e D1f D1g D1h | D1a D1b D1c D1d D1e D1f D1g D1h | 일치 |
+| 자막·보기 기록 전체(시연, 26건) | 26 | 26 | 일치 |
+| 시연 기록 내용(순서·문구·색·그때의 단계) | - | - | 불일치 |
+| miss(시연) | 0 | 0 | 일치 |
+| __mg.state() 키 | step,id,miss,busy,fill,over,lever,pinch,tipX,tipY,stopDY | step,id,miss,busy,fill,over,lever,pinch,tipX,tipY,stopDY | 일치 |
+| 끝 화면 · missText | 실수 0 | 실수 0 | 일치 |
+| 끝 화면 · stepName | 채수 완료 | 채수 완료 | 일치 |
+| 끝 화면 · title | 채수 완료 | 채수 완료 | 일치 |
+| 끝 화면 · tsub | 실수 0번 · 기포 없이 300 mL | 실수 0번 · 기포 없이 300 mL | 일치 |
+| 끝 화면 · cap | 한 번도 틀리지 않았어요. / 다음은 ② 시약 넣기. | 한 번도 틀리지 않았어요. / 다음은 ② 시약 넣기. | 일치 |
+| 끝 화면 · capCls | on ok | on ok | 일치 |
+| 끝 화면 · next | ②시약 넣기 · 다음 시안|disabled=true | ②시약 넣기 · 다음 파트|disabled=false | 불일치 |
+| 끝 화면 · prog | done,done,done,done,done,done,done,done | done,done,done,done,done,done,done,done | 일치 |
+| 끝 화면 · demoOn | False | False | 일치 |
+| 머리 · docTitle | 채수 모션그래픽 시안 | 채수 모션그래픽 시안 | 일치 |
+| 머리 · brand | 용존산소 · ① 채수 | 용존산소 · ① 채수 | 일치 |
+| 머리 · aria | 채수 장면 | 채수 장면 | 일치 |
+| 스크롤(1280x800) | {"scrollH": 800, "clientH": 800, "bodyH": 800, "scrollW": 1280, "innerH": 800, "innerW": 1280} | {"scrollH": 800, "clientH": 800, "bodyH": 800, "scrollW": 1280, "innerH": 800, "innerW": 1280} | 일치 |
+| 콘솔 오류 수(시연) | 0 | 0 | 일치 |
+| SVG 요소 서명(168개: 태그·부모·속성 이름·색·선·고정 path) | 168 | 172 | 불일치 |
+| SVG 요소 서명 내용 | - | - | 불일치 |
+| 계산된 스타일·상자(39개 선택자 x 24속성 + 위치·크기) | - | - | 불일치 |
+| 자막이 뜬 시각(시연 버튼 기준, 16건) | 끝 54864 ms | 끝 54453 ms | 최대 차 411 ms |
+| 오답·안내 기록 건수(걷기) | 21 | 21 | 일치 |
+| 오답 이유·색·감점 누계(걷기, 보기마다) | - | - | 일치 |
+| 자막·보기 기록 전체(걷기, 안내 복귀 뺀 38건) | - | - | 불일치 |
+| miss(걷기) | 10 | 10 | 일치 |
+| 걷기 끝 화면 · missText | 실수 10 | 실수 10 | 일치 |
+| 걷기 끝 화면 · tsub | 실수 10번 · 기포 없이 300 mL | 실수 10번 · 기포 없이 300 mL | 일치 |
+| 걷기 끝 화면 · cap | 잘했어요. 틀린 동작은 / 다시 하며 익혀 봐요. | 잘했어요. 틀린 동작은 / 다시 하며 익혀 봐요. | 일치 |
+| 걷기 끝 화면 · capCls | on ok | on ok | 일치 |
+| 걷기 끝 화면 · next | ②시약 넣기 · 다음 시안|disabled=true | ②시약 넣기 · 다음 파트|disabled=false | 불일치 |
+| 콘솔 오류 수(걷기) | 0 | 0 | 일치 |
+
+## 단계별(시연 + 걷기)
+| id | 안내 자막 | 보기 3개(순서) | 정답 뒤 설명 자막 | 오답 이유(걷기) |
+|---|---|---|---|---|
+| D1a | 일치 | 일치 | 일치 | 일치 |
+| D1b | 일치 | 일치 | 일치 | 일치 |
+| D1c | 일치 | 일치 | 일치 | 일치 |
+| D1d | 일치 | 일치 | 일치 | 일치 |
+| D1e | 일치 | 일치 | 일치 | 일치 |
+| D1f | 일치 | 일치 | 일치 | 일치 |
+| D1g | 일치 | 일치 | 일치 | 일치 |
+| D1h | 일치 | 일치 | 일치 | 일치 |
+
+## 새 판 ?step= 바로 가기 (원본은 시연 중 그 단계 안내가 뜬 순간의 값)
+| 주소 | id·step·busy | 진행 막대 | 새 판 시작 상태 | 원본 같은 순간 | 그 뒤 | 콘솔 오류 |
+|---|---|---|---|---|---|---|
+| ?step=D1d | D1d·3·False | done,done,done,now,,,, | fill=0.71 over=0 lever=0 pinch=0 tipX=1000 tipY=762 stopDY=-170 | fill=0.76 over=0 lever=0 pinch=0 tipX=1000 tipY=762 stopDY=-170 | 2.5초 뒤 fill 0.71→1.00, over 0.00→0.81(물리 이어짐) | 0 |
+| ?step=D1g&demo | D1g·6·False | done,done,done,done,done,done,now, | fill=1 over=0 lever=1 pinch=0 tipX=1290 tipY=600 stopDY=-170 | fill=1 over=0 lever=1 pinch=0 tipX=1290 tipY=600 stopDY=-170 | 시연으로 끝까지: 기록이 원본 D1g 이후와 불일치 · 끝 자막 "한 번도 틀리지 않았어요. / 다음은 ② 시약 넣기." | 0 |
+| ?step=D1h | D1h·7·False | done,done,done,done,done,done,done,now | fill=1 over=0 lever=1 pinch=0 tipX=1290 tipY=600 stopDY=0 | fill=1 over=0 lever=1 pinch=0 tipX=1290 tipY=600 stopDY=0 | 숫자 키 정답 → 끝: 채수 완료 / 실수 2번 · 기포 없이 300 mL | 0 |
+
+불일치 항목: ['시연 기록 내용', '끝 화면 · next', 'SVG 요소 서명(168개: 태그·부모·속성 이름·색·선·고정 path)', 'SVG 요소 서명 내용', '계산된 스타일', '걷기 자막 기록', '걷기 끝 화면 · next']
+SVG 서명 차이(앞 6개): ['g|bgFlip|class|class=bod-label|', 'rect|g|fill,fill-opacity,height,rx,stroke,stroke-width,width,x,y|fill=#ffffff;stroke=#c9cdec;stroke-width=1.5;x=950;y=675;width=100;height=62;rx=9|', 'text|g|style,text-anchor,x,y|text-anchor=middle;x=1000;y=703;style=font-size:23px;font-weight:700;letter-spacing:.06em;fill:#34374e|BOD', 'text|g|style,text-anchor,x,y|text-anchor=middle;x=1000;y=726;style=font-size:16px;font-weight:700;fill:#34374e|300 mL']
+스타일 차이: [('#choices', '16px|400|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|12px|auto|28,726.5,1035.4,56', '16px|400|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|12px|auto|28,720.1,950.2,68.8'), ('.ch', '18px|500|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|28,726.5,337.1,56', '18px|500|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|28,720.1,308.7,68.8'), ('.ch:nth-child(3)', '18px|500|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s 0.16s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) 0.16s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|726.3,726.5,337.1,56', '18px|500|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s 0.16s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) 0.16s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|669.5,720.1,308.7,68.8'), ('.tools', '16px|400|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|6px|auto|1083.4,730.5,168.6,48', '16px|400|"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|6px|auto|998.2,730.5,253.8,48')]
+시연 기록 첫 차이: ['ch', 'end', ['②시약 넣기 · 다음 시안'], [True]] ['ch', 'end', ['②시약 넣기 · 다음 파트'], [False]]

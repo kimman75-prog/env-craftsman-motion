@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C안 · 왼쪽 제목 / 오른쪽 메뉴 패널</title>
+<link rel="stylesheet" href="css/mock.css">
+<link rel="stylesheet" href="css/c.css">
+<script src="js/mock.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="top"><div><small>환경기능사 실기</small><b>실기 시험방법 · 시작</b></div><span class="tag">예시 C · 좌우 분할</span></header>
+  <main class="stage split">
+    <section class="left">
+      <p class="kick">용존산소 측정</p>
+      <h1>환경기능사 실기 시험방법</h1>
+      <p class="method">적정법 · 윙클러-아지드화나트륨 변법</p>
+      <hr class="rule">
+      <div class="src"><b>출처</b>
+        <p>수질오염공정시험기준 ES 04308.1 용존산소-적정법</p>
+        <p>Standard Methods 4500-O C (Azide Modification)</p>
+      </div>
+    </section>
+    <section class="right">
+      <div class="startonly">
+        <p class="menu-title">어떻게 진행할까요?</p>
+        <button class="btn pri big js-all" type="button">전체 진행하기<small>4 물 받기 ~ 9 보고서</small></button>
+        <button class="btn big js-open" type="button">선택해서 진행하기<small>원하는 파트만 골라서</small></button>
+        <button class="link js-first" type="button">처음이면 준비물부터 차례로 →</button>
+      </div>
+      <div class="menu" id="menu">
+        <p class="menu-title">진행할 파트</p>
+        <ul class="list">
+          <li class="row" data-n="4"><label class="chkw"><input class="chk" type="checkbox" aria-label="4 물 받기 선택"></label><span class="num">4</span><button class="go" type="button" data-n="4"><b>물 받기</b><small>사이펀으로 BOD병에 받기</small></button></li>
+          <li class="row" data-n="5"><label class="chkw"><input class="chk" type="checkbox" aria-label="5 시약 넣기 선택"></label><span class="num">5</span><button class="go" type="button" data-n="5"><b>시약 넣기</b><small>시약 두 가지 넣고 섞기</small></button></li>
+          <li class="row" data-n="6"><label class="chkw"><input class="chk" type="checkbox" aria-label="6 구술평가 선택"></label><span class="num">6</span><button class="go" type="button" data-n="6"><b>구술평가</b><small>원리와 주의점 답하기</small></button></li>
+          <li class="row" data-n="7"><label class="chkw"><input class="chk" type="checkbox" aria-label="7 황산 넣기 선택"></label><span class="num">7</span><button class="go" type="button" data-n="7"><b>황산 넣기</b><small>침전을 녹여 시료 만들기</small></button></li>
+          <li class="row" data-n="8"><label class="chkw"><input class="chk" type="checkbox" aria-label="8 적정 선택"></label><span class="num">8</span><button class="go" type="button" data-n="8"><b>적정</b><small>티오황산나트륨으로 적정</small></button></li>
+          <li class="row" data-n="9"><label class="chkw"><input class="chk" type="checkbox" aria-label="9 보고서 선택"></label><span class="num">9</span><button class="go" type="button" data-n="9"><b>보고서</b><small>결과 계산해 기록</small></button></li>
+        </ul>
+        <div class="menu-foot">
+          <button class="btn sm js-all" type="button">전체 진행하기</button>
+          <button class="btn sm pri grow js-sel" type="button" disabled>선택한 것 진행하기(<span class="js-count">0</span>개)</button>
+        </div>
+        <div class="menu-foot sub">
+          <button class="link js-close" type="button">← 처음으로</button>
+          <button class="link js-selall" type="button">전체 선택</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="cap"><span class="lbl">자막</span><span id="cap"></span></footer>
+</div>
+</body>
+</html>

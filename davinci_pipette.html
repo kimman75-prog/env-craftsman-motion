@@ -1,0 +1,231 @@
+<title>다빈치 피펫 노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
+<style>
+/* Layout: 2×2 workbook of four animated plates, one column on phones */
+:root{
+  --bg:#f1ebe0; --fg:#2c2118; --muted:#6f5f4f; --line:#d6c9b4; --card:#fbf7f0; --accent:#8f2a1c;
+  --hand:"Nanum Pen Script","Gowun Batang",serif;
+  --serif:"Gowun Batang","Noto Serif KR",serif;
+  --roman:"Cormorant Garamond","Gowun Batang",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17120d; --fg:#efe4d2; --muted:#b3a28c; --line:#3a2e23; --card:#211912; --accent:#e08a6e; color-scheme:dark }}
+:root[data-theme="dark"]{ --bg:#17120d; --fg:#efe4d2; --muted:#b3a28c; --line:#3a2e23; --card:#211912; --accent:#e08a6e; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--serif)}
+.wrap{max-width:1320px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(22px,3vw,30px);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:62ch;line-height:1.6;font-size:15px}
+.ctrl{display:flex;gap:8px}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+figcaption{display:flex;gap:12px;align-items:baseline;padding:12px 16px 14px;border-top:1px solid var(--line)}
+.num{font-family:var(--roman);font-style:italic;font-weight:600;font-size:26px;color:var(--accent);min-width:1.6em}
+.nm{font-weight:700;font-size:16px}
+.ds{color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+svg{display:block;width:100%;height:auto}
+.note{margin-top:20px;color:var(--muted);font-size:14px;line-height:1.7;max-width:80ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>피펫 눈금 맞추기 — 다빈치 노트 스타일 네 가지</h1>
+      <p class="sub">게임 ② 시약 단계 「E로 1 mL 표선 맞추기」를 손으로 그린 노트처럼 다시 그린 예시입니다. 선이 그려지고 → A로 공기 빼기 → S로 빨아올리기 → 끝을 들고 → E로 한 방울씩 → 메니스커스가 표선에 닿는 순서로 움직입니다.</p>
+    </div>
+    <div class="ctrl">
+      <button id="play" type="button">멈춤</button>
+      <button id="again" type="button">처음부터</button>
+    </div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <p class="note">눈금 숫자·시약 이름·설명 글은 그림이 아니라 코드로 얹은 글자라, 게임에 넣어도 액 높이와 문구를 자유롭게 바꿀 수 있습니다. 액 기둥과 방울, 메니스커스도 코드로 움직입니다.</p>
+</div>
+
+<script>
+(function(){
+const STYLES=[
+ {num:'I',name:'코덱스 세피아',desc:'갈색 잉크와 양피지, 빗금 음영, 거울 글씨 메모. 레오나르도 노트를 가장 가깝게 따른 판.',
+  paper:'#efe0bf',paper2:'#dcc59a',ink:'#4a2f17',accent:'#8f2a1c',reagent:'rgba(122,74,32,.34)',bulb:'url(#hatch{i})',bottle:'url(#hatch{i})',skin:'#ead3ae',lens:'#f6ecd6',label:'#f3e6c8',wob:2.2,mirror:true},
+ {num:'II',name:'붉은 초크',desc:'상귀네 초크 선에 비례 작도 원과 정사각형. 부품 축을 점선으로 맞춘 분해도 느낌.',
+  paper:'#f2e4cf',paper2:'#e2c6a6',ink:'#a5432b',accent:'#4f2414',reagent:'url(#lh{i})',bulb:'rgba(165,67,43,.07)',bottle:'rgba(165,67,43,.05)',skin:'#f0d8c2',lens:'#f7ecdf',label:'#f6e9d8',wob:2.8,construct:true},
+ {num:'III',name:'잉크와 수채',desc:'가는 갈색 펜 선 위에 엷은 수채 채색. 색이 있어 게임 화면에 바로 쓰기 가장 쉬운 판.',
+  paper:'#f6f0e3',paper2:'#e6d8bd',ink:'#4b3424',accent:'#c0392b',reagent:'rgba(226,110,145,.55)',bulb:'rgba(214,72,60,.5)',bottle:'rgba(150,84,36,.5)',skin:'#f2cfae',lens:'#fbf6ec',label:'#fffaf0',wob:1.6},
+ {num:'IV',name:'밤의 공방',desc:'호두나무 빛 바탕에 금빛 잉크, 빛나는 시약. 어두운 화면이나 태블릿 밤 모드용.',
+  paper:'#2b1e15',paper2:'#150e09',ink:'#d8b35e',accent:'#ff8f72',reagent:'rgba(255,128,165,.8)',bulb:'rgba(216,179,94,.07)',bottle:'rgba(216,179,94,.05)',skin:'rgba(216,179,94,.25)',lens:'#36271c',label:'#3a2a1e',wob:0,grid:true,glow:true}
+];
+const CAPS=['필러와 눈금 피펫을 그린다','A(Air)를 누르며 고무구를 짠다 — 공기 빼기','S(Suction)를 누르는 동안 시약이 따라 올라온다','피펫 끝을 시약 위로 살짝 든다','E(Evacuation)를 살짝 — 한 방울씩, 눈은 수평','메니스커스 가장 낮은 곳이 1 mL 표선에 닿았다'];
+const yFor=ml=>330-ml*80;
+const T=9.4;
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+const REST=[376,74];
+
+function svgFor(i,c){
+  const f=s=>String(s).replace('{i}',i);
+  c={...c,bulb:f(c.bulb),bottle:f(c.bottle),reagent:f(c.reagent)};
+  let ticks='';
+  for(let k=1;k<=20;k++){const y=330-k*8;const long=k%5===0;
+    ticks+=`<line class="ink" pathLength="1" x1="306" y1="${y}" x2="${long?317:312}" y2="${y}" stroke-width="${long?1.4:1}"/>`;
+    if(long) ticks+=`<text class="lbl" x="321" y="${y+4}" font-size="12" font-family="Gowun Batang,serif" fill="${c.ink}" stroke="none">${k/10}</text>`;}
+  let lt='';
+  for(let m=0.80;m<=1.201;m+=0.05){const y=290+(1-m)*500;const big=Math.abs(m*10-Math.round(m*10))<0.01;
+    lt+=`<line x1="552" y1="${y}" x2="${big?566:560}" y2="${y}" stroke="${c.ink}" stroke-width="${big?1.6:1}"/>`;
+    if(big) lt+=`<text x="570" y="${y+5}" font-size="14" fill="${c.ink}" font-family="Gowun Batang,serif">${m.toFixed(1)}</text>`;}
+  const hand=`font-family="Nanum Pen Script, Gowun Batang, serif"`;
+  return `<svg viewBox="0 0 640 450" role="img" aria-label="${c.name} 스타일 피펫 눈금 맞추기 움직임 예시">
+<defs>
+ <filter id="grain${i}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${i+3}"/><feColorMatrix values="0 0 0 0 ${c.grid?0.9:0.3}  0 0 0 0 ${c.grid?0.75:0.2}  0 0 0 0 ${c.grid?0.4:0.1}  0 0 0 ${c.grid?0.10:0.16} 0"/></filter>
+ <filter id="wob${i}"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${i+7}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${c.wob}"/></filter>
+ <filter id="glow${i}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <radialGradient id="vig${i}" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="${c.paper}"/><stop offset="100%" stop-color="${c.paper2}"/></radialGradient>
+ <pattern id="hatch${i}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="5" stroke="${c.ink}" stroke-width=".9" opacity=".38"/></pattern>
+ <pattern id="lh${i}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="4" stroke="${c.ink}" stroke-width="1.3" opacity=".8"/></pattern>
+ <pattern id="gr${i}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="${c.ink}" stroke-width=".5" opacity=".12"/></pattern>
+ <clipPath id="tube${i}"><path d="M295,171 L295,350 L298.5,363 L301.5,363 L305,350 L305,171Z"/></clipPath>
+ <clipPath id="lensc${i}"><circle cx="515" cy="290" r="82"/></clipPath>
+</defs>
+<rect width="640" height="450" fill="url(#vig${i})"/>
+${c.grid?`<rect width="640" height="450" fill="url(#gr${i})"/>`:''}
+<rect width="640" height="450" filter="url(#grain${i})"/>
+<g ${c.wob?`filter="url(#wob${i})"`:''} stroke="${c.ink}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ ${c.construct?`<g opacity=".38" stroke-dasharray="3 5"><circle class="ink" pathLength="1" cx="300" cy="215" r="185"/><rect class="ink" pathLength="1" x="118" y="33" width="364" height="364"/><line class="ink" pathLength="1" x1="118" y1="33" x2="482" y2="397"/><line class="ink" pathLength="1" x1="482" y1="33" x2="118" y2="397"/><line class="ink" pathLength="1" x1="300" y1="14" x2="300" y2="420"/></g>`:''}
+ ${c.mirror?`<text class="lbl" data-op=".45" transform="translate(96,318) scale(-1,1)" font-size="17" ${hand} fill="${c.ink}" stroke="none" text-anchor="middle">물은 바닥부터, 눈은 수평으로</text><text class="lbl" data-op=".45" transform="translate(96,340) scale(-1,1)" font-size="17" ${hand} fill="${c.ink}" stroke="none" text-anchor="middle">A 다음 S, 그리고 E</text>`:''}
+ <path class="ink" pathLength="1" d="M240,300 Q240,290 250,290 L285,290 L285,272 L315,272 L315,290 L350,290 Q360,290 360,300 L360,398 Q360,405 353,405 L247,405 Q240,405 240,398 Z" fill="${c.bottle}" stroke-width="2"/>
+ <rect x="242" y="345" width="116" height="58" rx="4" fill="${c.reagent}" stroke="none" class="lbl" ${c.glow?`filter="url(#glow${i})"`:''}/>
+ <path class="ink" pathLength="1" d="M242,345 Q300,341 358,345" stroke-width="1.2"/>
+ <rect class="ink" pathLength="1" x="258" y="356" width="84" height="32" rx="3" fill="${c.label}" stroke-width="1.2"/>
+ <text class="lbl" x="300" y="379" text-anchor="middle" font-size="22" ${hand} fill="${c.ink}" stroke="none">황산망간</text>
+ <path class="ink" pathLength="1" d="M384,404 L384,392 Q384,388 388,388 L410,388 Q414,388 414,392 L414,404" stroke-width="1.6" fill="${c.bottle}"/>
+ <g class="rig">
+  <path class="ink" pathLength="1" d="M294,170 L294,350 L298,364 L302,364 L306,350 L306,170" stroke-width="1.8" fill="${c.grid?'rgba(216,179,94,.05)':'rgba(255,255,255,.18)'}"/>
+  <g clip-path="url(#tube${i})"><rect class="liq" x="294" y="330" width="12" height="40" fill="${c.reagent}" stroke="none" ${c.glow?`filter="url(#glow${i})"`:''}/></g>
+  <path class="men" d="" stroke-width="1.4"/>
+  ${ticks}
+  <line x1="286" y1="250" x2="318" y2="250" stroke="${c.accent}" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text class="lbl" x="282" y="255" text-anchor="end" font-size="20" ${hand} fill="${c.accent}" stroke="none">1 mL 표선</text>
+  <rect class="ink" pathLength="1" x="296" y="128" width="8" height="44" rx="2" stroke-width="1.6"/>
+  <ellipse class="bulb ink" pathLength="1" cx="300" cy="90" rx="38" ry="38" fill="${c.bulb}" stroke-width="2"/>
+  <circle class="va ink" pathLength="1" cx="300" cy="50" r="7" stroke-width="1.6" fill="${c.paper}"/>
+  <circle class="ink" pathLength="1" cx="300" cy="142" r="7" stroke-width="1.6" fill="${c.paper}"/>
+  <path class="ink" pathLength="1" d="M304,160 L340,160" stroke-width="5" stroke-opacity=".9"/>
+  <circle class="ink" pathLength="1" cx="326" cy="160" r="6" stroke-width="1.6" fill="${c.paper}"/>
+  <ellipse class="ink" pathLength="1" cx="349" cy="160" rx="9" ry="7" stroke-width="1.6" fill="${c.bulb}"/>
+  <text class="lbl vat" x="300" y="54" text-anchor="middle" font-size="11" font-family="Gowun Batang,serif" font-weight="700" fill="${c.ink}" stroke="none">A</text>
+  <text class="lbl" x="300" y="146" text-anchor="middle" font-size="11" font-family="Gowun Batang,serif" font-weight="700" fill="${c.ink}" stroke="none">S</text>
+  <text class="lbl" x="326" y="164" text-anchor="middle" font-size="10" font-family="Gowun Batang,serif" font-weight="700" fill="${c.ink}" stroke="none">E</text>
+  <path class="ink" pathLength="1" d="M290,48 Q250,40 214,44" stroke-width="1"/>
+  <text class="lbl" x="210" y="50" text-anchor="end" font-size="21" ${hand} fill="${c.ink}" stroke="none">A · Air 공기 빼기</text>
+  <path class="ink" pathLength="1" d="M290,142 Q250,134 214,136" stroke-width="1"/>
+  <text class="lbl" x="210" y="142" text-anchor="end" font-size="21" ${hand} fill="${c.ink}" stroke="none">S · Suction 빨아올리기</text>
+  <path class="ink" pathLength="1" d="M352,152 Q362,132 384,128" stroke-width="1"/>
+  <text class="lbl" x="388" y="132" font-size="21" ${hand} fill="${c.ink}" stroke="none">E · Evacuation 내보내기</text>
+ </g>
+ <g class="drops" stroke="none" fill="${c.reagent}" ${c.glow?`filter="url(#glow${i})"`:''}></g>
+ <path class="ink" pathLength="1" d="M312,250 Q380,262 434,282" stroke-dasharray="2 4" stroke-width="1"/>
+ <circle class="ink" pathLength="1" cx="515" cy="290" r="85" fill="${c.lens}" stroke-width="2.2"/>
+ <g clip-path="url(#lensc${i})">
+  <rect x="520" y="180" width="32" height="230" fill="${c.grid?'rgba(216,179,94,.06)':'rgba(255,255,255,.35)'}" stroke="${c.ink}" stroke-width="1.6"/>
+  <rect class="lliq" x="521" y="290" width="30" height="200" fill="${c.reagent}" stroke="none" ${c.glow?`filter="url(#glow${i})"`:''}/>
+  <path class="lmen" d="" stroke="${c.ink}" stroke-width="1.6" fill="none"/>
+  ${lt}
+  <line x1="508" y1="290" x2="566" y2="290" stroke="${c.accent}" stroke-width="2" stroke-dasharray="5 3"/>
+  <line x1="476" y1="290" x2="518" y2="290" stroke="${c.accent}" stroke-width="1.2" stroke-dasharray="2 3" opacity=".8"/>
+  <g class="eye" transform="translate(461,290)"><path d="M-15,0 Q0,-11 15,0 Q0,11 -15,0Z" fill="${c.paper}" stroke="${c.ink}" stroke-width="1.6"/><circle r="4.6" fill="${c.ink}" stroke="none"/></g>
+ </g>
+ <text class="done" x="515" y="400" text-anchor="middle" font-size="24" ${hand} fill="${c.accent}" stroke="none" opacity="0">1.00 mL ✓ 눈높이 수평</text>
+ <g class="thumb" transform="translate(${REST[0]},${REST[1]})">
+  <circle class="ring" r="14" fill="none" stroke="${c.accent}" stroke-width="2" opacity="0"/>
+  <path d="M-12,4 Q-13,-10 0,-12 Q13,-10 12,4 Q11,22 0,26 Q-11,22 -12,4Z" fill="${c.skin}" stroke="${c.ink}" stroke-width="1.6"/>
+  <path d="M-6,-6 Q0,-10 6,-6 Q6,2 0,3 Q-6,2 -6,-6Z" fill="none" stroke="${c.ink}" stroke-width="1.1"/>
+ </g>
+</g>
+<text class="cap" x="22" y="436" font-size="23" font-family="Nanum Pen Script, Gowun Batang, serif" fill="${c.ink}"></text>
+<text x="618" y="436" text-anchor="end" font-size="16" font-family="Cormorant Garamond, serif" font-style="italic" fill="${c.ink}" opacity=".7">Tav. ${c.num}</text>
+</svg>`;
+}
+
+function state(t){
+  const s={draw:clamp(t/1.6),sq:1,ml:0,lift:0,th:REST,press:0,drops:[],done:0,cap:0,blink:0};
+  if(t>=1.6&&t<2.7){const k=(t-1.6)/1.1;s.cap=1;
+    if(k<.33){s.th=lerp(REST,[300,48],ease(k/.33));}
+    else{s.press=1;s.sq=1-.45*ease((k-.33)/.67);s.th=[300,128-76*s.sq-4];}}
+  else if(t>=2.7&&t<4.7){const k=(t-2.7)/2;s.cap=2;s.sq=.55+.3*ease(k);
+    s.th=k<.15?lerp([300,128-76*.55-4],[300,142],ease(k/.15)):[300,142];s.press=k>.15?1:0;
+    s.ml=1.25*(1-Math.pow(1-clamp((k-.15)/.85),2));}
+  else if(t>=4.7&&t<5.5){const k=(t-4.7)/.8;s.cap=3;s.ml=1.25;s.sq=.85;s.lift=45*ease(k);s.th=lerp([300,142],[372,118],ease(clamp(k*1.5)));}
+  else if(t>=5.5&&t<7.5){const k=(t-5.5)/2;s.cap=4;s.sq=.85;s.lift=45;
+    s.th=k<.12?lerp([372,118],[326,160],ease(k/.12)):[326,160];s.press=k>.12?1:0;
+    let n=0;for(let j=0;j<5;j++){const t0=.16+j*.16;const p=(k-t0)/.14;if(k>t0)n++;if(p>0&&p<1)s.drops.push([300,320+p*26,p]);}
+    s.ml=1.25-.05*n;}
+  else if(t>=7.5){s.cap=5;s.sq=.85;s.lift=45;s.ml=1;s.done=ease(clamp((t-7.5)/.6));s.th=lerp([326,160],[380,112],ease(clamp((t-7.5)/.5)));}
+  if((t>4.95&&t<5.08)||(t>7.7&&t<7.82))s.blink=1;
+  return s;
+}
+
+function render(card,t){
+  const s=state(t),q=card.q;
+  const d=1-s.draw;
+  q.ink.forEach(e=>{e.style.strokeDasharray='1';e.style.strokeDashoffset=d;});
+  q.lbl.forEach(e=>e.setAttribute('opacity',String(clamp((s.draw-.5)*2)*(e.dataset.op?+e.dataset.op:1))));
+  q.rig.setAttribute('transform',`translate(0,${-s.lift})`);
+  q.bulb.setAttribute('ry',38*s.sq);q.bulb.setAttribute('cy',128-38*s.sq);
+  const ay=128-76*s.sq-4;q.va.setAttribute('cy',ay);q.vat.setAttribute('y',ay+4);
+  const y=yFor(s.ml);
+  if(s.ml>0.001){q.liq.setAttribute('y',y);q.liq.setAttribute('height',370-y);q.men.setAttribute('d',`M295,${y} Q300,${y+4} 305,${y}`);}
+  else{q.liq.setAttribute('height',0);q.men.setAttribute('d','');}
+  const ly=290+(1-s.ml)*500;
+  if(s.ml>0.001){q.lliq.setAttribute('y',ly+6);q.lmen.setAttribute('d',`M521,${ly} Q536,${ly+14} 551,${ly}`);q.lliq.setAttribute('height',260);}
+  else{q.lliq.setAttribute('y',500);q.lmen.setAttribute('d','');}
+  q.thumb.setAttribute('transform',`translate(${s.th[0]},${s.th[1]-(s.press?0:6)}) scale(${s.press?.94:1})`);
+  q.ring.setAttribute('opacity',s.press?String(.35+.35*Math.sin(t*12)):'0');
+  q.ring.setAttribute('r',s.press?String(15+2*Math.sin(t*12)):'14');
+  q.drops.innerHTML=s.drops.map(p=>`<path d="M${p[0]},${p[1]-5} Q${p[0]+3.6},${p[1]} ${p[0]},${p[1]+3} Q${p[0]-3.6},${p[1]} ${p[0]},${p[1]-5}Z" opacity="${1-p[2]*.3}"/>`).join('');
+  q.eye.setAttribute('transform',`translate(461,290) scale(1,${s.blink?.12:1})`);
+  q.done.setAttribute('opacity',s.done);
+  if(card.lastCap!==s.cap){q.cap.textContent=CAPS[s.cap];card.lastCap=s.cap;}
+}
+
+const grid=document.getElementById('grid');
+const cards=STYLES.map((c,i)=>{
+  const fig=document.createElement('figure');
+  fig.innerHTML=svgFor(i,c)+`<figcaption><span class="num">${c.num}</span><div><div class="nm">${c.name}</div><div class="ds">${c.desc}</div></div></figcaption>`;
+  grid.appendChild(fig);
+  const svg=fig.querySelector('svg');
+  const q={ink:[...svg.querySelectorAll('.ink')],lbl:[...svg.querySelectorAll('.lbl')],rig:svg.querySelector('.rig'),bulb:svg.querySelector('.bulb'),va:svg.querySelector('.va'),vat:svg.querySelector('.vat'),
+    liq:svg.querySelector('.liq'),men:svg.querySelector('.men'),lliq:svg.querySelector('.lliq'),lmen:svg.querySelector('.lmen'),thumb:svg.querySelector('.thumb'),
+    ring:svg.querySelector('.ring'),drops:svg.querySelector('.drops'),eye:svg.querySelector('.eye'),done:svg.querySelector('.done'),cap:svg.querySelector('.cap')};
+  return {fig,c,q,visible:true,offset:i*0.35,lastCap:-1};
+});
+
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=!reduce,start=performance.now(),pausedAt=0,last=0,looping=false;
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const cd=cards.find(c=>c.fig===e.target);if(cd)cd.visible=e.isIntersecting;}),{rootMargin:'80px'});
+  cards.forEach(c=>io.observe(c.fig));
+}
+function tick(now){
+  if(playing&&now-last>32){last=now;const el=(now-start)/1000;
+    cards.forEach(cd=>{if(cd.visible)render(cd,((el-cd.offset)%T+T)%T);});}
+  requestAnimationFrame(tick);
+}
+function loop(){if(!looping){looping=true;requestAnimationFrame(tick);}}
+cards.forEach(cd=>render(cd,reduce?8.6:7.0));
+if(!reduce)loop();
+const pb=document.getElementById('play');
+pb.textContent=reduce?'재생':'멈춤';
+pb.addEventListener('click',()=>{
+  if(playing){playing=false;pausedAt=performance.now();pb.textContent='재생';}
+  else{if(pausedAt)start+=performance.now()-pausedAt;else start=performance.now();playing=true;pb.textContent='멈춤';loop();}
+});
+document.getElementById('again').addEventListener('click',()=>{start=performance.now();pausedAt=0;playing=true;pb.textContent='멈춤';loop();});
+})();
+</script>

@@ -1,0 +1,394 @@
+<title>코덱스 피펫 실습</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<style>
+/* Layout: one parchment plate (live SVG) with a control strip under it — deliberately single-theme (codex parchment) */
+:root{
+  --bg:#efe6d4; --plate:#f7f0e1; --ink:#4b3424; --muted:#7a5c3c; --red:#8f2a1c; --ok:#2f6b3a; --btn:#f6ecd4; --btnOn:#e2c896; --line:#c9b086;
+  --hand:"Nanum Pen Script","Gowun Batang",serif; --serif:"Gowun Batang","Noto Serif KR",serif; --roman:"Cormorant Garamond","Gowun Batang",serif;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0 0 4px;font-size:clamp(20px,2.6vw,26px);text-wrap:balance}
+.sub{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.6;max-width:70ch}
+.plate{background:var(--plate);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 4px;padding:0;list-style:none}
+.steps li{font-family:var(--hand);font-size:21px;padding:2px 10px;border:1px dashed var(--line);border-radius:999px;color:var(--muted)}
+.steps li.on{border-style:solid;border-color:var(--ink);color:var(--ink)}
+.steps li.done{background:#d9e6c9;border-color:var(--ok);color:var(--ok)}
+.msg{min-height:1.6em;font-family:var(--hand);font-size:26px;margin:6px 0 10px;color:var(--ink)}
+.msg.bad{color:var(--red)} .msg.good{color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+button{font:inherit;font-size:16px;min-height:48px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--btn);color:var(--ink);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.hold{min-width:150px;font-weight:700}
+button.hold .k{font-family:var(--roman);font-style:italic;font-size:22px;margin-right:6px}
+button.hold small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+button.on{background:var(--btnOn);transform:translateY(1px)}
+button.pos[aria-pressed="true"]{background:var(--ink);color:var(--btn)}
+.lab{font-size:13px;color:var(--muted);width:100%;margin-bottom:-4px}
+.note{color:var(--muted);font-size:14px;line-height:1.7;max-width:80ch;margin-top:14px}
+@media (prefers-reduced-motion: reduce){button.on{transform:none}}
+</style>
+
+<div class="wrap">
+  <h1>코덱스 피펫 실습 — 손가락으로 직접 눌러 보기</h1>
+  <p class="sub">다빈치 노트(코덱스 세피아) 화풍에 실제 유리 피펫·고무 안전 필러·갈색 시약병·BOD병 모양을 얹은 시험판입니다. A·S·E 버튼을 <b>누르고 있으면</b> 엄지가 그 밸브를 누르고, 떼면 멈춥니다. 키보드 A·S·E 키도 됩니다.</p>
+  <div class="plate"><svg id="sv" viewBox="0 0 900 620" role="img" aria-label="손이 필러를 잡은 피펫 실습 화면"></svg></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="msg" id="msg" aria-live="polite">A를 누르고 있으면 고무구에서 공기가 빠져요.</div>
+  <div class="row">
+    <span class="lab">필러 — 누르고 있기</span>
+    <button class="hold" data-v="A" type="button"><span class="k">A</span>Air 공기 빼기<small>고무구를 짜며 누름</small></button>
+    <button class="hold" data-v="S" type="button"><span class="k">S</span>Suction 빨아올리기<small>오래 누를수록 빨리</small></button>
+    <button class="hold" data-v="E" type="button"><span class="k">E</span>Evacuation 내보내기<small>살짝 = 한 방울씩</small></button>
+  </div>
+  <div class="row">
+    <span class="lab">피펫 끝 옮기기</span>
+    <button class="pos" data-p="in" type="button" aria-pressed="true">시약병에 담그기</button>
+    <button class="pos" data-p="up" type="button" aria-pressed="false">시약병 위로 들기</button>
+    <button class="pos" data-p="bod" type="button" aria-pressed="false">BOD병 입구로</button>
+  </div>
+  <div class="row">
+    <button id="check" type="button">1 mL 표선 확인</button>
+    <button id="last" type="button">끝방울 내보내기</button>
+    <button id="reset" type="button">처음부터</button>
+  </div>
+  <p class="note">눈금 숫자·시약 이름·설명 글과 액 높이·메니스커스·방울은 모두 코드가 그립니다. 게임에 넣을 때는 이 장면이 ② 시약 자리의 확대 화면이 되고, 「표선 확인」·「BOD병에 넣기」·「끝방울」이 채점 단계가 됩니다.</p>
+</div>
+
+<script>
+(function(){
+const INK='#4b3424', RED='#b8382b', SKIN='#f1c39b', SKIN2='#fbe2c6', CUFF='#fbf8f1';
+const LIQ='rgba(226,104,140,.62)';
+const sv=document.getElementById('sv');
+const yFor=ml=>470-ml*100;            // pipette scale: 0 mL at y470, 2 mL at y270
+const lensY=ml=>250+(1-ml)*270;       // magnifier: 0.1 mL = 27 px
+const POS={in:[0,0],up:[0,-72],bod:[240,-84]};
+
+let ticks='';
+for(let k=1;k<=20;k++){const y=yFor(k/10),big=k%5===0;
+  ticks+=`<line x1="458" y1="${y}" x2="${big?469:464}" y2="${y}" stroke="${INK}" stroke-width="${big?1.4:.9}"/>`;
+  if(big) ticks+=`<text x="472" y="${y+4}" font-size="12" font-family="Gowun Batang,serif" fill="${INK}">${(k/10).toFixed(1)}</text>`;}
+let lt='';
+for(let m=0.6;m<=1.401;m+=0.05){const y=lensY(m),big=Math.abs(m*10-Math.round(m*10))<.01;
+  lt+=`<line x1="155" y1="${y}" x2="${big?172:164}" y2="${y}" stroke="${INK}" stroke-width="${big?1.6:1}"/>`;
+  if(big) lt+=`<text x="176" y="${y+5}" font-size="14" font-family="Gowun Batang,serif" fill="${INK}">${m.toFixed(1)}</text>`;}
+
+sv.innerHTML=`
+<defs>
+ <radialGradient id="vig" cx="50%" cy="42%" r="78%"><stop offset="55%" stop-color="#f7f0e1"/><stop offset="100%" stop-color="#e7d6b6"/></radialGradient>
+ <filter id="wc" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="38" result="d"/><feGaussianBlur in="d" stdDeviation="5"/></filter>
+ <filter id="wcEdge" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .17 0"/></filter>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="5" stroke="${INK}" stroke-width=".8" opacity=".35"/></pattern>
+ <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#6d5a45" stop-opacity=".45"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".15"/><stop offset=".32" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".12"/><stop offset=".85" stop-color="#cfd9dc" stop-opacity=".15"/><stop offset="1" stop-color="#6d5a45" stop-opacity=".5"/></linearGradient>
+ <linearGradient id="clearglass" x1="0" x2="1"><stop offset="0" stop-color="#7d8c8e" stop-opacity=".45"/><stop offset=".12" stop-color="#ffffff" stop-opacity=".25"/><stop offset=".2" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".3" stop-color="#dde9ea" stop-opacity=".18"/><stop offset=".9" stop-color="#b9c9cb" stop-opacity=".25"/><stop offset="1" stop-color="#5f6f70" stop-opacity=".5"/></linearGradient>
+ <linearGradient id="amber" x1="0" x2="1"><stop offset="0" stop-color="#3b1d08"/><stop offset=".22" stop-color="#7b3f12"/><stop offset=".3" stop-color="#c98a4a"/><stop offset=".38" stop-color="#7b3f12"/><stop offset=".85" stop-color="#5a2c0c"/><stop offset="1" stop-color="#2e1606"/></linearGradient>
+ <radialGradient id="rubber" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#e2755f"/><stop offset=".45" stop-color="#b23a29"/><stop offset="1" stop-color="#5e170f"/></radialGradient>
+ <linearGradient id="rubberTube" x1="0" x2="1"><stop offset="0" stop-color="#6a1a11"/><stop offset=".35" stop-color="#c9503b"/><stop offset="1" stop-color="#6a1a11"/></linearGradient>
+ <linearGradient id="rubberTubeH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a1a11"/><stop offset=".4" stop-color="#c9503b"/><stop offset="1" stop-color="#6a1a11"/></linearGradient>
+ <clipPath id="tubeIn"><path d="M445,262 L445,498 L449,519 L451,519 L455,498 L455,262Z"/></clipPath>
+ <clipPath id="lensClip"><circle cx="135" cy="250" r="101"/></clipPath>
+ <clipPath id="bodIn"><path d="M678,440 L702,440 L702,490 Q750,494 750,520 L750,584 Q750,592 742,592 L638,592 Q630,592 630,584 L630,520 Q630,494 678,490Z"/></clipPath>
+</defs>
+<rect width="900" height="620" fill="url(#vig)"/>
+<rect width="900" height="620" filter="url(#grain)"/>
+<!-- watercolour washes (style III colouring under the codex ink) -->
+<g filter="url(#wc)" opacity=".7">
+ <circle cx="128" cy="248" r="96" fill="#9cc3d6"/>
+ <ellipse cx="452" cy="170" rx="92" ry="80" fill="#e98b78"/>
+ <ellipse cx="452" cy="540" rx="110" ry="70" fill="#c98a4a"/>
+ <ellipse cx="692" cy="525" rx="95" ry="80" fill="#a9cbd3"/>
+ <ellipse cx="560" cy="230" rx="70" ry="60" fill="#f0c49a"/>
+ <rect x="10" y="590" width="880" height="30" fill="#b89a6c"/>
+ <ellipse cx="135" cy="455" rx="110" ry="40" fill="#d9c49a"/>
+</g>
+<!-- mirror notes -->
+<g font-family="Nanum Pen Script, Gowun Batang, serif" fill="${INK}" opacity=".42" font-size="19" text-anchor="middle">
+ <text transform="translate(135,430) scale(-1,1)">눈은 액면과 수평으로</text>
+ <text transform="translate(135,455) scale(-1,1)">가장 낮은 곳을 읽는다</text>
+ <text transform="translate(135,480) scale(-1,1)">끝은 병 안으로 넣지 않는다</text>
+</g>
+<!-- bench line -->
+<path d="M10,594 L890,594" stroke="${INK}" stroke-width="1.6"/><rect x="10" y="594" width="880" height="26" fill="url(#hatch)" opacity=".7"/>
+<!-- reagent bottle (brown glass) -->
+<ellipse cx="450" cy="594" rx="84" ry="6" fill="${INK}" opacity=".18"/>
+<path d="M375,500 Q375,480 400,476 L428,472 L428,458 L472,458 L472,472 L500,476 Q525,480 525,500 L525,584 Q525,592 517,592 L383,592 Q375,592 375,584Z" fill="url(#amber)" stroke="${INK}" stroke-width="2"/>
+<rect x="426" y="452" width="48" height="8" rx="2" fill="#5a2c0c" stroke="${INK}" stroke-width="1.5"/>
+<path id="rsurf" d="M378,505 Q450,500 522,505" stroke="#e0a66a" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M392,486 Q388,540 392,582" stroke="#f0c48c" stroke-width="3" opacity=".55" fill="none"/>
+<rect x="400" y="520" width="100" height="46" rx="3" fill="#f3e6c8" stroke="${INK}" stroke-width="1.3"/>
+<text x="450" y="545" text-anchor="middle" font-size="22" font-family="Nanum Pen Script, Gowun Batang, serif" fill="${INK}">황산망간</text>
+<text x="450" y="560" text-anchor="middle" font-size="12" font-family="Gowun Batang,serif" fill="${INK}">MnSO₄ 용액</text>
+<!-- cap lying -->
+<g transform="translate(556,578) rotate(-12)"><rect x="0" y="0" width="40" height="16" rx="3" fill="#2b1a0e" stroke="${INK}" stroke-width="1.4"/><path d="M4,4 L36,4 M4,8 L36,8 M4,12 L36,12" stroke="#6b4b30" stroke-width=".8"/></g>
+<!-- BOD bottle (clear glass, flared mouth) -->
+<ellipse cx="690" cy="594" rx="66" ry="5" fill="${INK}" opacity=".15"/>
+<g clip-path="url(#bodIn)"><rect x="620" y="440" width="140" height="160" fill="rgba(170,205,215,.22)"/><path id="plume" d="" fill="${LIQ}" opacity="0"/></g>
+<path d="M668,438 L712,438 L704,452 L704,490 Q752,494 752,520 L752,584 Q752,593 742,593 L638,593 Q628,593 628,584 L628,520 Q628,494 676,490 L676,452Z" fill="url(#clearglass)" stroke="${INK}" stroke-width="2"/>
+<path d="M640,512 Q636,550 640,582" stroke="#fff" stroke-width="3" opacity=".7" fill="none"/>
+<path d="M672,441 Q690,436 708,441" stroke="#7fa8b3" stroke-width="1.4" fill="none"/>
+<rect x="662" y="532" width="56" height="30" rx="3" fill="rgba(255,255,255,.65)" stroke="${INK}" stroke-width="1"/>
+<text x="690" y="553" text-anchor="middle" font-size="19" font-family="Nanum Pen Script, Gowun Batang, serif" fill="${INK}">BOD 21</text>
+<!-- ground glass stopper lying -->
+<g transform="translate(786,566) rotate(78)"><path d="M0,0 L22,0 L18,24 L4,24Z" fill="url(#clearglass)" stroke="${INK}" stroke-width="1.4"/><ellipse cx="11" cy="-7" rx="15" ry="9" fill="url(#clearglass)" stroke="${INK}" stroke-width="1.4"/></g>
+<!-- falling drops / stream -->
+<g id="drops" fill="${LIQ}"></g>
+<path id="stream" d="" stroke="${LIQ}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- RIG (moves) -->
+<g id="rig">
+ <g id="lhBack"></g>
+ <!-- glass pipette -->
+ <path d="M444,262 L444,498 L448.5,520 L451.5,520 L456,498 L456,262Z" fill="url(#glass)" stroke="${INK}" stroke-width="1.6"/>
+ <g clip-path="url(#tubeIn)"><rect id="liq" x="444" y="470" width="12" height="60" fill="${LIQ}"/></g>
+ <path id="men" d="" stroke="#7a2b3b" stroke-width="1.3" fill="none"/>
+ <line x1="447.5" y1="268" x2="447.5" y2="494" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+ ${ticks}
+ <line x1="436" y1="370" x2="470" y2="370" stroke="${RED}" stroke-width="1.6" stroke-dasharray="4 3"/>
+ <!-- filler -->
+ <rect x="441" y="210" width="18" height="62" rx="5" fill="url(#rubberTube)" stroke="${INK}" stroke-width="1.6"/>
+ <rect x="397" y="248" width="44" height="12" rx="5" fill="url(#rubberTubeH)" stroke="${INK}" stroke-width="1.4"/>
+ <ellipse id="vS" cx="450" cy="236" rx="13" ry="10" fill="url(#rubber)" stroke="${INK}" stroke-width="1.5"/>
+ <text x="450" y="240.5" text-anchor="middle" font-size="11" font-weight="700" font-family="Gowun Batang,serif" fill="#f6c9b8">S</text>
+ <ellipse id="vE" cx="420" cy="254" rx="11" ry="9" fill="url(#rubber)" stroke="${INK}" stroke-width="1.5"/>
+ <text x="420" y="258" text-anchor="middle" font-size="10" font-weight="700" font-family="Gowun Batang,serif" fill="#f6c9b8">E</text>
+ <circle id="sb" cx="392" cy="254" r="9" fill="url(#rubber)" stroke="${INK}" stroke-width="1.5"/>
+ <circle cx="384" cy="254" r="2" fill="${INK}"/>
+ <ellipse id="bulb" cx="450" cy="160" rx="52" ry="52" fill="url(#rubber)" stroke="${INK}" stroke-width="2"/>
+ <path id="bulbHL" d="" stroke="#f4a08c" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
+ <g id="vA"><ellipse cx="0" cy="0" rx="14" ry="10" fill="url(#rubber)" stroke="${INK}" stroke-width="1.5"/><text x="0" y="4.5" text-anchor="middle" font-size="11" font-weight="700" font-family="Gowun Batang,serif" fill="#f6c9b8">A</text></g>
+ <!-- annotations -->
+ <g font-family="Nanum Pen Script, Gowun Batang, serif" font-size="22" fill="${INK}">
+  <path id="ldA" d="" stroke="${INK}" fill="none" stroke-width="1"/><text id="tA" x="380" y="104" text-anchor="end">A · 공기 빼기</text><text x="380" y="122" text-anchor="end" font-size="16" opacity=".8">Air</text>
+  <path d="M434,236 Q410,230 384,232" stroke="${INK}" fill="none" stroke-width="1"/><text x="380" y="238" text-anchor="end">S · 빨아올리기</text><text x="380" y="256" text-anchor="end" font-size="16" opacity=".8">Suction</text>
+  <path d="M416,264 Q402,292 384,300" stroke="${INK}" fill="none" stroke-width="1"/><text x="380" y="306" text-anchor="end">E · 내보내기</text><text x="380" y="324" text-anchor="end" font-size="16" opacity=".8">Evacuation</text>
+  <text x="430" y="375" text-anchor="end" fill="${RED}" font-size="21">1 mL 표선</text>
+ </g>
+ <g id="hands"></g>
+</g>
+<!-- magnifier -->
+<path id="ldL" d="" stroke="${INK}" stroke-dasharray="2 4" fill="none" stroke-width="1.1"/>
+<g transform="translate(10,32) scale(.86)">
+<circle cx="135" cy="250" r="105" fill="rgba(251,247,238,.82)" stroke="${INK}" stroke-width="2.4"/>
+<g clip-path="url(#lensClip)">
+ <rect x="115" y="130" width="40" height="250" fill="url(#glass)" stroke="${INK}" stroke-width="1.6"/>
+ <rect id="lliq" x="116" y="250" width="38" height="200" fill="${LIQ}"/>
+ <path id="lmen" d="" stroke="#7a2b3b" stroke-width="1.8" fill="none"/>
+ ${lt}
+ <line x1="104" y1="250" x2="172" y2="250" stroke="${RED}" stroke-width="2" stroke-dasharray="5 3"/>
+ <line x1="84" y1="250" x2="114" y2="250" stroke="${RED}" stroke-width="1.1" stroke-dasharray="2 3"/>
+ <g id="eye" transform="translate(62,250)"><path d="M-17,0 Q0,-12 17,0 Q0,12 -17,0Z" fill="#fbf3e2" stroke="${INK}" stroke-width="1.6"/><circle r="5.2" fill="${INK}"/><circle cx="-1.5" cy="-1.5" r="1.4" fill="#fff"/><path d="M-19,-9 Q0,-22 19,-9" stroke="${INK}" stroke-width="1.2" fill="none"/></g>
+ <text id="lhint" x="135" y="360" text-anchor="middle" font-size="18" font-family="Nanum Pen Script, Gowun Batang, serif" fill="${RED}"></text>
+</g>
+<text x="135" y="132" text-anchor="middle" font-size="19" font-family="Nanum Pen Script, Gowun Batang, serif" fill="${INK}">눈높이 창</text>
+</g>
+<text x="880" y="612" text-anchor="end" font-size="16" font-family="Cormorant Garamond, serif" font-style="italic" fill="${INK}" opacity=".7">Tav. I · codex</text>
+`;
+
+const $=id=>document.getElementById(id);
+const E={rig:$('rig'),liq:$('liq'),men:$('men'),bulb:$('bulb'),bulbHL:$('bulbHL'),vA:$('vA'),vS:$('vS'),vE:$('vE'),sb:$('sb'),hands:$('hands'),lhBack:$('lhBack'),
+  lliq:$('lliq'),lmen:$('lmen'),lhint:$('lhint'),drops:$('drops'),stream:$('stream'),ldL:$('ldL'),ldA:$('ldA'),tA:$('tA'),eye:$('eye'),plume:$('plume'),rsurf:$('rsurf')};
+
+const STEPS=[['A','① A로 공기 빼기'],['S','② 담그고 S로 1 mL 위까지'],['up','③ 끝을 들기'],['set','④ E 살짝 → 표선 확인'],['bod','⑤ BOD병 입구에서 E 끝까지'],['last','⑥ 끝방울']];
+const stepsEl=$('steps');stepsEl.innerHTML=STEPS.map(s=>`<li data-s="${s[0]}">${s[1]}</li>`).join('');
+const msgEl=$('msg');
+let G;
+function reset(){G={ml:0,vac:0,pos:'in',ox:0,oy:0,hand:0,press:{A:0,S:0,E:0},hold:{A:0,S:0,E:0},drops:[],acc:0,bod:0,checked:false,done:{},lastT:0,lastDrop:0,lastDropT:-9,warned:{},sq:0};
+  setPos('in',true);say('A를 누르고 있으면 고무구에서 공기가 빠져요.');paintSteps();}
+function say(t,cls){msgEl.textContent=t;msgEl.className='msg'+(cls?' '+cls:'');}
+function mark(k){if(!G.done[k]){G.done[k]=1;paintSteps();}}
+function paintSteps(){const order=STEPS.map(s=>s[0]);let cur=order.find(k=>!G.done[k]);
+  stepsEl.querySelectorAll('li').forEach(li=>{const k=li.dataset.s;li.className=G.done[k]?'done':(k===cur?'on':'');});}
+function setPos(p,instant){G.pos=p;document.querySelectorAll('button.pos').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));
+  if(instant){G.ox=POS[p][0];G.oy=POS[p][1];}
+  if(p==='up'&&G.done.S)mark('up');
+  if(p==='bod'&&!G.checked)say('아직 1 mL 표선을 확인하지 않았어요. 시약병 위에서 먼저 맞추세요.','bad');
+  if(p==='bod'&&G.checked)say('BOD병 입구 끝에 피펫 끝을 댔어요. 병 안으로 넣지 말고 E를 끝까지 누르세요.');
+  if(p==='in'&&G.ml>0&&G.checked)say('다시 시약에 담갔어요. 맞춘 양이 바뀔 수 있어요.','bad');}
+const settled=()=>Math.abs(G.ox-POS[G.pos][0])<1.5&&Math.abs(G.oy-POS[G.pos][1])<1.5;
+const submerged=()=>G.pos==='in'&&settled();
+const tip=()=>[450+G.ox,520+G.oy];
+
+function physics(dt,t){
+  // move rig
+  const k=1-Math.pow(.0015,dt);G.ox+=(POS[G.pos][0]-G.ox)*k;G.oy+=(POS[G.pos][1]-G.oy)*k;
+  ['A','S','E'].forEach(v=>{G.hold[v]=G.press[v]?G.hold[v]+dt:0;});
+  // hand slides: A/idle on bulb, S/E/last on stem
+  const wantLow=(G.press.S||G.press.E||G.lastT>t)?1:0;G.hand+=(wantLow-G.hand)*(1-Math.pow(.002,dt));
+  if(G.press.A){G.vac=Math.min(1,G.vac+dt*1.1);G.sq=Math.min(1,G.sq+dt*4);
+    if(G.vac>.8){mark('A');if(!G.done.S)say('공기가 빠졌어요. 끝이 시약에 잠긴 채 S를 누르고 있으세요.');}}
+  else G.sq=Math.max(0,G.sq-dt*4);
+  if(G.press.S){
+    if(!submerged()){if(!G.warned.sAir){say('끝이 시약에 잠겨 있어야 빨려 올라와요. 「시약병에 담그기」를 누르세요.','bad');G.warned.sAir=1;}}
+    else if(G.vac<.03){say('고무구에 공기가 차 있어요. 먼저 A를 누르며 고무구를 짜세요.','bad');}
+    else{const rate=(.18+.7*Math.min(1,G.hold.S/1.2))*Math.min(1,G.vac*2.2);const d=rate*dt;G.ml+=d;G.vac=Math.max(0,G.vac-d*.42);G.drawn=(G.drawn||0)+d;
+      if(G.ml>1.02&&!G.done.S){mark('S');say('표선 위까지 올라왔어요. S를 떼고 「시약병 위로 들기」를 누르세요.');}
+      if(G.ml>2.05){G.ml=2.05;say('필러 쪽으로 넘어갈 뻔했어요! S를 떼세요.','bad');}}
+  } else G.warned.sAir=0;
+  if(G.press.E&&G.ml>0){
+    const h=G.hold.E;const rate=h<.8?.07:Math.min(.9,.07+(h-.8)*1.4);let d=Math.min(G.ml,rate*dt);G.ml-=d;
+    if(!submerged()){G.acc+=d;
+      if(rate>.45){G.stream=true;}else{G.stream=false;while(G.acc>=.04){G.acc-=.04;G.drops.push({x:tip()[0],y:tip()[1]+2,v:0});}}
+      if(G.pos==='bod'&&settled())G.bod+=d;}
+    if(G.pos==='up'&&G.checked&&Math.abs(G.ml-1)>.025){G.checked=false;G.done.set=0;paintSteps();say('표선에서 벗어났어요. 다시 맞추세요.','bad');}
+    if(G.pos==='bod'&&G.checked&&G.ml<=0.001){G.ml=0;G.lastDrop=1;mark('bod');say('다 넣었어요. 피펫 끝에 한두 방울이 남았어요 — 「끝방울 내보내기」.');}
+  } else G.stream=false;
+  if(!G.press.E)G.stream=false;
+  // drops fall
+  G.drops.forEach(dp=>{dp.v+=900*dt;dp.y+=dp.v*dt;});
+  const floor=(x)=>x>600?440:505;
+  G.drops=G.drops.filter(dp=>dp.y<floor(dp.x));
+}
+
+function cap(d,w,col){return `<path d="${d}" stroke="${INK}" stroke-width="${w+3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col||SKIN}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function hl(d,w){return `<path d="${d}" stroke="${SKIN2}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity=".7" transform="translate(-1.5,-2)"/>`;}
+
+const SKD='#cf8d63';
+const f1=v=>v.toFixed(1);
+function crs(P,n){const p=[P[0],...P,P[P.length-1]],o=[];
+  for(let i=1;i<p.length-2;i++){for(let s=0;s<n;s++){const t=s/n,t2=t*t,t3=t2*t,a=p[i-1],b=p[i],c=p[i+1],d=p[i+2];
+    o.push([0,1].map(k=>.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(-a[k]+3*b[k]-3*c[k]+d[k])*t3)));}}
+  o.push(P[P.length-1]);return o;}
+function finger(P,w0,w1,nail){
+  const C=crs(P,7),n=C.length,L=[],R=[],D=[],Wd=[];
+  for(let i=0;i<n;i++){const a=C[Math.max(0,i-1)],b=C[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
+    const t=i/(n-1);let w=(w0+(w1-w0)*t)/2;w*=1+.07*Math.exp(-(((t-.42)/.07)**2))+.06*Math.exp(-(((t-.74)/.06)**2));
+    D.push([dx,dy]);Wd.push(w);L.push([C[i][0]-dy*w,C[i][1]+dx*w]);R.push([C[i][0]+dy*w,C[i][1]-dx*w]);}
+  const e=C[n-1],[dx,dy]=D[n-1],we=Wd[n-1];
+  let d=`M${f1(L[0][0])},${f1(L[0][1])}`;for(let i=1;i<n;i++)d+=` L${f1(L[i][0])},${f1(L[i][1])}`;
+  d+=` Q${f1(L[n-1][0]+dx*we*1.2)},${f1(L[n-1][1]+dy*we*1.2)} ${f1(e[0]+dx*we)},${f1(e[1]+dy*we)} Q${f1(R[n-1][0]+dx*we*1.2)},${f1(R[n-1][1]+dy*we*1.2)} ${f1(R[n-1][0])},${f1(R[n-1][1])}`;
+  for(let i=n-2;i>=0;i--)d+=` L${f1(R[i][0])},${f1(R[i][1])}`;d+='Z';
+  const inset=(A,k,from)=>A.slice(from).map((p,i)=>{const c=C[i+from];return `${i?'L':'M'}${f1(c[0]+(p[0]-c[0])*k)},${f1(c[1]+(p[1]-c[1])*k)}`;}).join(' ');
+  const st=Math.floor(n*.06);
+  let s=`<path d="${d}" fill="${SKIN}"/>`;
+  s+=`<path d="${inset(R,.55,st)}" stroke="${SKD}" stroke-width="${f1(Math.max(2,w0*.32))}" fill="none" stroke-linecap="round" opacity=".55"/>`;
+  s+=`<path d="${inset(L,.45,st)}" stroke="${SKIN2}" stroke-width="${f1(Math.max(1.5,w0*.2))}" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  s+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  [.42,.74].forEach(tt=>{const i=Math.round(tt*(n-1)),c=C[i],[ddx,ddy]=D[i];
+    s+=`<path d="M${f1(c[0]+(L[i][0]-c[0])*.7)},${f1(c[1]+(L[i][1]-c[1])*.7)} Q${f1(c[0]+ddx*2.2)},${f1(c[1]+ddy*2.2)} ${f1(c[0]+(R[i][0]-c[0])*.55)},${f1(c[1]+(R[i][1]-c[1])*.55)}" stroke="${INK}" stroke-width=".9" fill="none" opacity=".5"/>`;});
+  if(nail){const i=n-2,c=C[i],ang=Math.atan2(dy,dx)*180/Math.PI,cx=c[0]+dx*we*.35,cy2=c[1]+dy*we*.35;
+    s+=`<ellipse cx="${f1(cx)}" cy="${f1(cy2)}" rx="${f1(we*.95)}" ry="${f1(we*.62)}" transform="rotate(${f1(ang)} ${f1(cx)} ${f1(cy2)})" fill="#f6dcd0" stroke="${INK}" stroke-width=".9"/>`;
+    s+=`<path d="M${f1(cx-dx*we*.55-dy*we*.4)},${f1(cy2-dy*we*.55+dx*we*.4)} Q${f1(cx-dx*we*.75)},${f1(cy2-dy*we*.75)} ${f1(cx-dx*we*.55+dy*we*.4)},${f1(cy2-dy*we*.55-dx*we*.4)}" stroke="${INK}" stroke-width=".6" fill="none" opacity=".5"/>`;}
+  return s;}
+function blob(P,wash){const n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let s0=m(P[n-1],P[0]);
+  let d=`M${f1(s0[0])},${f1(s0[1])}`;for(let i=0;i<n;i++){const q=m(P[i],P[(i+1)%n]);d+=` Q${f1(P[i][0])},${f1(P[i][1])} ${f1(q[0])},${f1(q[1])}`;}d+='Z';
+  return `<path d="${d}" fill="${SKIN}" stroke="${INK}" stroke-width="1.7"/>`+(wash?`<path d="${d}" fill="${SKD}" opacity=".22" filter="url(#wcEdge)"/>`:'');}
+function sleeve(a,b,w){const dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy),nx=-dy/m,ny=dx/m;
+  const p=(x,y,k)=>[x+nx*k,y+ny*k];const A1=p(a[0],a[1],w),A2=p(a[0],a[1],-w),B1=p(b[0],b[1],w*1.25),B2=p(b[0],b[1],-w*1.25);
+  const c1=p(a[0]+dx*.18,a[1]+dy*.18,w*1.08),c2=p(a[0]+dx*.18,a[1]+dy*.18,-w*1.08);
+  let s=`<path d="M${f1(A1[0])},${f1(A1[1])} L${f1(B1[0])},${f1(B1[1])} L${f1(B2[0])},${f1(B2[1])} L${f1(A2[0])},${f1(A2[1])} Z" fill="${CUFF}" stroke="${INK}" stroke-width="1.7"/>`;
+  s+=`<path d="M${f1(c1[0])},${f1(c1[1])} L${f1(c2[0])},${f1(c2[1])}" stroke="${INK}" stroke-width="1.2"/>`;
+  const f=(k,o)=>{const q=p(a[0]+dx*k,a[1]+dy*k,o);return q;};
+  const g1=f(.45,w*.3),g2=f(.75,w*.55),g3=f(.55,-w*.4),g4=f(.85,-w*.2);
+  s+=`<path d="M${f1(g1[0])},${f1(g1[1])} Q${f1(g2[0]-4)},${f1(g2[1])} ${f1(g2[0])},${f1(g2[1])} M${f1(g3[0])},${f1(g3[1])} L${f1(g4[0])},${f1(g4[1])}" stroke="${INK}" stroke-width=".9" opacity=".45" fill="none"/>`;
+  s+=`<path d="M${f1(A2[0])},${f1(A2[1])} L${f1(B2[0])},${f1(B2[1])}" stroke="#c9c2b2" stroke-width="7" opacity=".5"/>`;
+  return s;}
+
+function draw(t){
+  const rb=52*(1-.42*G.vac), rbx=52*(1-.36*G.vac)*(1-.06*G.sq);
+  const cy=212-rb;
+  E.rig.setAttribute('transform',`translate(${G.ox},${G.oy})`);
+  E.bulb.setAttribute('rx',rbx);E.bulb.setAttribute('ry',rb);E.bulb.setAttribute('cy',cy);
+  E.bulbHL.setAttribute('d',`M${450-rbx*.55},${cy-rb*.35} Q${450-rbx*.25},${cy-rb*.75} ${450+rbx*.05},${cy-rb*.78}`);
+  const aY=cy-rb-2+(G.press.A?3:0);E.vA.setAttribute('transform',`translate(450,${aY}) scale(1,${G.press.A?.75:1})`);
+  E.ldA.setAttribute('d',`M436,${aY} Q410,${aY-6} 384,98`);
+  E.vS.setAttribute('ry',G.press.S?7:10);E.vE.setAttribute('ry',G.press.E?6:9);E.sb.setAttribute('r',G.lastT>t?6:9);
+  // liquid in pipette
+  const y=yFor(G.ml);
+  if(G.ml>.002){E.liq.setAttribute('y',y);E.liq.setAttribute('height',540-y);E.men.setAttribute('d',`M445,${y} Q450,${y+5} 455,${y}`);}
+  else{E.liq.setAttribute('height',submerged()?20:0);E.liq.setAttribute('y',505-G.oy);E.men.setAttribute('d','');}
+  // lens
+  if(G.ml>.002){const ly=lensY(G.ml);E.lliq.setAttribute('y',ly+7);E.lliq.setAttribute('height',400);E.lmen.setAttribute('d',`M116,${ly} Q135,${ly+16} 154,${ly}`);
+    E.lhint.textContent=G.ml>1.37?'▲ 위쪽에 있어요':(G.ml<.63?'▼ 아직 아래':'');}
+  else{E.lliq.setAttribute('y',600);E.lmen.setAttribute('d','');E.lhint.textContent='비어 있음';}
+  E.ldL.setAttribute('d',`M216,245 Q330,${300+G.oy*.3} ${436+G.ox},${370+G.oy}`);
+  const blink=(t%5)<.12;E.eye.setAttribute('transform',`translate(62,250) scale(1,${blink?.15:1})`);
+  // drops & stream
+  E.drops.innerHTML=G.drops.map(d=>`<path d="M${d.x},${d.y-6} Q${d.x+4},${d.y} ${d.x},${d.y+3.5} Q${d.x-4},${d.y} ${d.x},${d.y-6}Z" stroke="#7a2b3b" stroke-width=".8"/>`).join('');
+  const [tx,ty]=tip();
+  E.stream.setAttribute('d',G.stream&&!submerged()?`M${tx},${ty} Q${tx+1},${(ty+(tx>600?440:505))/2} ${tx},${tx>600?440:505}`:'');
+  // BOD plume
+  const b=Math.min(1,G.bod);E.plume.setAttribute('opacity',String(Math.min(.85,b*.9)));
+  E.plume.setAttribute('d',`M682,442 Q${690+8*Math.sin(t*2)},${460+b*40} ${672-b*20},${470+b*70} Q690,${480+b*80} ${708+b*20},${470+b*70} Q${690-8*Math.sin(t*2)},${460+b*40} 698,442Z`);
+  E.rsurf.setAttribute('d',`M378,${505+(G.drawn||0)*1.5} Q450,${500+(G.drawn||0)*1.5} 522,${505+(G.drawn||0)*1.5}`);
+  // ---- hands (tapered fingers with joints, nails, creases) ----
+  const H=G.hand; // 0 = gripping the bulb, 1 = holding the stem
+  const mx=(a,b)=>a+(b-a)*H, mp=(a,b)=>[mx(a[0],b[0]),mx(a[1],b[1])];
+  let s='';
+  const K=[],FP=[];
+  for(let j=0;j<4;j++){
+    const kA=[450+rbx*.80+8, cy-rb*.50+j*rb*.36], kS=[476,266+j*12];
+    const k=mp(kA,kS);K.push(k);
+    const sq=G.press.A?3:0;
+    const a=[k,[450+rbx*.55-sq,kA[1]+2],[450+rbx*.12-sq,kA[1]+5+j],[j<3?450-rbx*.28:450-rbx*.02,kA[1]+9+j*1.5]];
+    const b=[k,[467,kS[1]+3],[455,kS[1]+6],[j<3?441:448,kS[1]+7]];
+    FP.push(a.map((p,i)=>i?mp(p,b[i]):p));
+  }
+  const W=mp([568,cy+rb*.85],[540,318]);
+  // sleeve
+  s+=sleeve([W[0]+6,W[1]+4],[W[0]+112,W[1]+118],25);
+  // back of the hand
+  s+=blob([[K[0][0]-4,K[0][1]-9],[K[0][0]+28,K[0][1]-16],[W[0]+4,W[1]-30],[W[0]+26,W[1]+8],[W[0]-12,W[1]+30],[K[3][0]+20,K[3][1]+24],[K[3][0]-4,K[3][1]+9]],true);
+  for(let j=0;j<4;j++)s+=`<path d="M${f1(K[j][0]+4)},${f1(K[j][1]-6)} q5,6 0,12" stroke="${INK}" stroke-width=".8" fill="none" opacity=".45"/>`;
+  const WD=[[15,11],[16,11.5],[15,11],[12.5,9]];
+  for(let j=3;j>=0;j--)s+=finger(FP[j],mx(WD[j][0],WD[j][0]-2),mx(WD[j][1],WD[j][1]-1.5),true);
+  // thumb
+  let tgt=[450+rbx*.35,cy+rb*.6];
+  if(G.press.A)tgt=[450,aY-3];
+  else if(G.lastT>t)tgt=[393,245];
+  else if(G.press.S)tgt=[453,228];
+  else if(G.press.E)tgt=[421,245];
+  else if(H>.5)tgt=[470,226];
+  const T0=[K[3][0]+16,K[3][1]+22];
+  const mid=[(T0[0]+tgt[0])/2+20,(T0[1]+tgt[1])/2+6];
+  s+=finger([T0,mid,tgt],22,14.5,true);
+  if(G.press.A||G.press.S||G.press.E||G.lastT>t)s+=`<circle cx="${f1(tgt[0])}" cy="${f1(tgt[1]+2)}" r="${f1(15+2*Math.sin(t*14))}" fill="none" stroke="${RED}" stroke-width="2" opacity=".55"/>`;
+  // left hand: sleeve + back behind the pipette, fingers in front
+  let l=sleeve([402,448],[326,560],23);
+  l+=blob([[432,392],[412,383],[391,398],[384,430],[397,452],[426,453],[437,436]],true);
+  E.lhBack.innerHTML=l;
+  let lf='';
+  lf+=finger([[428,428],[440,430],[447,437]],12,10,true);
+  lf+=finger([[426,440],[436,443],[441,449]],10.5,8.5,true);
+  lf+=finger([[430,412],[447,410],[459,414],[464,421]],13,10,true);
+  lf+=finger([[430,398],[446,394],[458,397],[466,404]],13.5,10.5,true);
+  lf+=finger([[404,394],[421,381],[441,378]],18,13,true);
+  E.hands.innerHTML=s+lf;
+}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;physics(dt,t);draw(t);requestAnimationFrame(loop);}
+
+// input
+function press(v,on){if(G.press[v]===on)return;G.press[v]=on;document.querySelectorAll(`button.hold[data-v="${v}"]`).forEach(b=>b.classList.toggle('on',on));
+  if(on&&v==='E'&&G.ml<=0.001&&!G.lastDrop)say('피펫이 비어 있어요.','bad');
+  if(on&&v==='E'&&G.pos==='in'&&settled())say('시약에 담근 채 내보내면 거품만 나요. 위로 든 다음 E를 누르세요.','bad');}
+document.querySelectorAll('button.hold').forEach(b=>{const v=b.dataset.v;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture&&b.setPointerCapture(e.pointerId);press(v,true);});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>press(v,false)));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press(v,true);}});
+  b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')press(v,false);});});
+window.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(['A','S','E'].includes(k)&&!e.repeat&&!e.ctrlKey&&!e.metaKey){press(k,true);}});
+window.addEventListener('keyup',e=>{const k=e.key.toUpperCase();if(['A','S','E'].includes(k))press(k,false);});
+window.addEventListener('blur',()=>['A','S','E'].forEach(v=>press(v,false)));
+document.querySelectorAll('button.pos').forEach(b=>b.addEventListener('click',()=>setPos(b.dataset.p)));
+$('check').addEventListener('click',()=>{
+  if(G.pos!=='up'||!settled()){say('끝을 시약병 위로 든 상태에서 확인하세요.','bad');return;}
+  const d=G.ml-1;
+  if(Math.abs(d)<=.02){G.checked=true;mark('set');say(`✓ 메니스커스 가장 낮은 곳이 1 mL 표선에 닿았어요 (${G.ml.toFixed(2)} mL). 이제 「BOD병 입구로」.`,'good');}
+  else if(d>0)say(`아직 표선보다 위예요 (+${d.toFixed(2)} mL). E를 살짝살짝 눌러 한 방울씩 내리세요.`,'bad');
+  else say(`표선보다 아래로 내려갔어요 (${d.toFixed(2)} mL). 다시 담가 S로 빨아올리세요.`,'bad');});
+$('last').addEventListener('click',()=>{
+  if(!G.lastDrop){say('끝방울은 BOD병에 다 넣은 뒤에 내보내요.','bad');return;}
+  G.lastT=performance.now()/1000+.9;const[tx,ty]=tip();setTimeout(()=>{G.drops.push({x:tx,y:ty+2,v:0});},350);
+  G.lastDrop=0;mark('last');say('옆관 구멍을 막고 작은 구를 눌러 마지막 방울까지 넣었어요. 잘했어요!','good');});
+$('reset').addEventListener('click',reset);
+reset();requestAnimationFrame(loop);
+})();
+</script>

@@ -1,0 +1,5 @@
+/* ① 채수 장면 고유 스타일 — 공통은 css/engine.css */
+
+/* 가까운 장면에서는 잘린 물통 글자를 숨김(카메라 이름이 이 장면의 것) */
+.sv-sub { transition: opacity .4s ease; }
+#sv:not([data-cam="wide"]):not([data-cam="tank"]):not([data-cam="hose"]) .sv-sub { opacity: 0; }

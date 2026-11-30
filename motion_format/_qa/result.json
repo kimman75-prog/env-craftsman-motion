@@ -1,0 +1,4089 @@
+{
+ "orig_demo": {
+  "log": [
+   {
+    "kind": "ch",
+    "t": 4816,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 엄지·검지로 눌러 막기",
+     "2병 입구에 호스를 대고 그냥 받기",
+     "3콕부터 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 5034,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕이 열려 호스로 물이 나와요.\n먼저 무엇을 할까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "mark",
+    "t": 6146,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "name": "demo"
+   },
+   {
+    "kind": "cap",
+    "t": 10658,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "눌러 막아야 옮기는 동안\n물이 새지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 13207,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스 끝을 병 입구에만 걸치기",
+     "2호스 끝을 병 바닥까지 넣기",
+     "3손가락 먼저 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 13461,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 17855,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "바닥부터 채워야\n공기와 섞이지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 20048,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스 끝을 물 위로 들기",
+     "3손가락 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 20400,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 병 바닥에 닿았어요.\n이제 물을 받으려면?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 22963,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 0,
+     "busy": true,
+     "fill": 0.020000000000000004,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 잠긴 채 채워져\n공기와 닿지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 29007,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 0,
+     "busy": false,
+     "fill": 0.64996,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1지금 호스 빼기",
+     "2살짝 넘친 것 확인",
+     "3콕 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 29206,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 0,
+     "busy": false,
+     "fill": 0.67996,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "물이 바닥부터 차올라요.\n언제까지 받을까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 34690,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0.6600000000000001,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "살짝 넘치게 받아야\n병 안에 공기가 남지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 36704,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 천천히 빼기",
+     "2마개 끼우기",
+     "3호스를 확 잡아 빼기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 36889,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "병이 가득 차 넘치고 있어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 42407,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "천천히 빼야\n수면이 흔들리지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 44466,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스를 병에 다시 넣기",
+     "3물통 콕 레버 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 44678,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "호스를 병에서 꺼냈어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 47508,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕을 잠가 물을 멈췄어요.\n이제 마개 차례예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 52333,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "texts": [
+     "1물을 조금 따라 내고 끼우기",
+     "2마개를 수직으로 끼우기",
+     "3마개를 비스듬히 끼우기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 52516,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "text": "병이 가득 찬 채예요.\n마개는 어떻게 끼울까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 55091,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -0.2198729037796454
+    },
+    "text": "넘친 물이 밀려 나오며\n닫혔어요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 58100,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "1세게 흔들어 보기",
+     "2확인하지 않고 다음 자리로",
+     "3병을 들어 기포 확인하기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 58282,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "마개를 끼웠어요.\n마지막으로 할 일은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 64598,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "기포가 없어야 녹아 있는\n산소량이 그대로예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 68279,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "②시약 넣기 · 다음 시안"
+    ],
+    "dis": [
+     true
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 68462,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "한 번도 틀리지 않았어요.\n다음은 ② 시약 넣기.",
+    "cls": "on ok"
+   }
+  ],
+  "state": {
+   "step": 8,
+   "id": "end",
+   "miss": 0,
+   "busy": true,
+   "fill": 1,
+   "over": 0,
+   "lever": 1,
+   "pinch": 0,
+   "tipX": 1290,
+   "tipY": 600,
+   "stopDY": 0
+  },
+  "keys": "step,id,miss,busy,fill,over,lever,pinch,tipX,tipY,stopDY",
+  "end": {
+   "missText": "실수 0",
+   "stepName": "채수 완료",
+   "title": "채수 완료",
+   "tsub": "실수 0번 · 기포 없이 300 mL",
+   "cap": "한 번도 틀리지 않았어요.\n다음은 ② 시약 넣기.",
+   "capCls": "on ok",
+   "next": "②시약 넣기 · 다음 시안|disabled=true",
+   "prog": "done,done,done,done,done,done,done,done",
+   "demoOn": false
+  },
+  "head": {
+   "docTitle": "채수 모션그래픽 시안",
+   "brand": "용존산소 · ① 채수",
+   "aria": "채수 장면"
+  },
+  "scroll": {
+   "scrollH": 800,
+   "clientH": 800,
+   "bodyH": 800,
+   "scrollW": 1280,
+   "innerH": 800,
+   "innerW": 1280
+  },
+  "sig": [
+   "circle|bgPar|cx,cy,fill,opacity,r|fill=#e6e8f8;cx=1320;cy=180;r=260;opacity=.55|",
+   "circle|bgPar|cx,cy,fill,opacity,r|fill=#e6e8f8;cx=210;cy=760;r=180;opacity=.45|",
+   "circle|bgPar|cx,cy,fill,opacity,r|fill=#e6e8f8;cx=760;cy=60;r=90;opacity=.5|",
+   "circle|lens|cx,cy,fill,fill-opacity,r,stroke,stroke-width|fill=#ffffff;stroke=#6e76c8;stroke-width=7;cx=0;cy=0;r=62|",
+   "circle|lever|cx,cy,fill,r,stroke,stroke-width|fill=#fff;stroke=#8d93c4;stroke-width=3;cx=440;cy=211;r=11|",
+   "circle|okG|cx,cy,fill,filter,r,stroke,stroke-width|fill=#ffffff;stroke=#2c7a5b;stroke-width=5;filter=url(#fShS);cx=1240;cy=400;r=46|",
+   "circle|pDots|cx,cy,fill,opacity,r|fill=#c9cdec;cx=2;cy=2;r=1.4;opacity=.55|",
+   "clipPath|defs|id|id=cBottle|",
+   "clipPath|defs|id|id=cWater|",
+   "defs|sv|||",
+   "ellipse|basinBack|cx,cy,fill,id,opacity,rx,ry,stroke,stroke-width,style|id=ripL;fill=none;stroke=#ffffff;stroke-width=2.5|",
+   "ellipse|basinBack|cx,cy,fill,id,opacity,rx,ry,stroke,stroke-width,style|id=ripR;fill=none;stroke=#ffffff;stroke-width=2.5|",
+   "ellipse|bgFlip|cx,cy,fill,opacity,rx,ry,stroke,stroke-width|fill=none;stroke=#8f97cf;stroke-width=1.5;cx=1000;cy=772;rx=100;ry=6;opacity=.35|",
+   "ellipse|bwFlip|cx,cy,fill,id,rx,ry,stroke,stroke-width,style|id=dome;fill=#bfe4f6;stroke=#7fbfe3;stroke-width=2|",
+   "ellipse|g|cx,cy,fill,rx,ry|fill=#fbe3d3;cx=1001;cy=514;rx=5;ry=7|",
+   "ellipse|index|cx,cy,fill,rx,ry|fill=#fbe3d3;cx=1.5;cy=-21;rx=4.5;ry=6.5|",
+   "ellipse|sv|cx,cy,fill,opacity,rx,ry|fill=#3d4280;cx=1010;cy=806;rx=230;ry=12;opacity=.08|",
+   "ellipse|thumb|cx,cy,fill,rx,ry|fill=#fbe3d3;cx=1.5;cy=66;rx=4.5;ry=6.5|",
+   "feDropShadow|fShS|dx,dy,flood-color,flood-opacity,stdDeviation||",
+   "feDropShadow|fSh|dx,dy,flood-color,flood-opacity,stdDeviation||",
+   "filter|defs|height,id,width,x,y|id=fShS|",
+   "filter|defs|height,id,width,x,y|id=fSh|",
+   "g|bgFlip|id,opacity,style,transform|id=stopper|",
+   "g|bgFlip|id,opacity,style|id=spillL|",
+   "g|bgFlip|id,opacity,style|id=spillR|",
+   "g|bgG|id,transform|id=bgFlip|",
+   "g|bwFlip|clip-path|clip-path=url(#cBottle)|",
+   "g|bwG|id,transform|id=bwFlip|",
+   "g|callouts|class,style|class=co;style=--d:1.1s|",
+   "g|callouts|class,style|class=co;style=--d:1.3s|",
+   "g|callouts|class,style|class=co;style=--d:1.5s|",
+   "g|callouts|class,style|class=co;style=--d:1.7s|",
+   "g|callouts|class,style|class=co;style=--d:1.9s|",
+   "g|g|fill,id,opacity,stroke,stroke-linecap,stroke-width,style|id=squeeze;fill=none;stroke=#6e76c8;stroke-width=4;stroke-linecap=round|",
+   "g|g|fill,id,opacity,stroke,stroke-linecap,stroke-width|id=bottleRip;fill=none;stroke=#ffffff;stroke-width=2;stroke-linecap=round|",
+   "g|g|id,transform|id=index|",
+   "g|g|id,transform|id=thumb|",
+   "g|handBack|class,transform|class=hf|",
+   "g|handFront|class,transform|class=hf|",
+   "g|holdHands|transform|transform=translate(32.6 2) rotate(-20 1000 600)|",
+   "g|holdHands|||",
+   "g|hoseG|id,mask,opacity|id=hoseInner;mask=url(#mPinch)|",
+   "g|hoseG|id,opacity,transform|id=pinchSeg|",
+   "g|lever|filter,id,opacity,transform|id=lvHand;filter=url(#fShS)|",
+   "g|sv|class,filter,id,style|id=handBack;class=hand;filter=url(#fShS)|",
+   "g|sv|class,filter,id,style|id=handFront;class=hand;filter=url(#fShS)|",
+   "g|sv|class,id,style|id=basinBack;class=pop|",
+   "g|sv|class,id,style|id=bgG;class=pop|",
+   "g|sv|class,id,style|id=bwG;class=pop|",
+   "g|sv|class,id,style|id=hoseG;class=pop|",
+   "g|sv|class,id,style|id=tankG;class=pop|",
+   "g|sv|class,style|class=pop;style=--d:.35s|",
+   "g|sv|clip-path,id|id=wetG;clip-path=url(#cWater)|",
+   "g|sv|filter,id,opacity,style,transform|id=holdHands;filter=url(#fShS)|",
+   "g|sv|id,opacity,style,transform|id=lens|",
+   "g|sv|id,opacity,style,transform|id=okG|",
+   "g|sv|id,opacity,style|id=title|",
+   "g|sv|id,opacity,style|id=vol|",
+   "g|sv|id,transform|id=bgDots|",
+   "g|sv|id,transform|id=bgPar|",
+   "g|sv|id|id=callouts|",
+   "g|sv|id|id=parts|",
+   "g|tankG|filter|filter=url(#fSh)|",
+   "g|tankG|id,transform|id=lever|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gBg|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gGlass|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gTank|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gWater|",
+   "line|g|id,opacity,stroke,stroke-width,x1,x2,y1,y2|id=basinSurf;stroke=#ffffff;stroke-width=1.5|",
+   "line|sv|stroke,stroke-width,x1,x2,y1,y2|stroke=#d6d9f0;stroke-width=3;x1=-800;y1=800;x2=2400;y2=800|",
+   "mask|defs|height,id,maskUnits,width,x,y|id=mPinch|",
+   "path|bgFlip|d,fill,id,opacity,stroke,stroke-width,transform|id=glassIn;fill=none;stroke=#ffffff;stroke-width=2|",
+   "path|bgFlip|d,fill,id,stroke,stroke-linejoin,stroke-width|id=glass;fill=url(#gGlass);stroke=#8f97cf;stroke-width=3.5;stroke-linejoin=round|",
+   "path|bgFlip|d,fill,opacity,stroke,stroke-linecap,stroke-width|fill=none;stroke=#fff;stroke-width=3;stroke-linecap=round;d=M962 485 Q1000 478 1038 485;opacity=.9|",
+   "path|bgFlip|d,opacity,stroke,stroke-linecap,stroke-width|stroke=#fff;stroke-width=5;stroke-linecap=round;d=M972 498 L972 520;opacity=.8|",
+   "path|bgFlip|d,opacity,stroke,stroke-linecap,stroke-width|stroke=#fff;stroke-width=8;stroke-linecap=round;d=M904 640 L904 742;opacity=.85|",
+   "path|bottleRip|d,id|id=brL|",
+   "path|bottleRip|d,id|id=brR|",
+   "path|cBottle|d,id|id=bottleClipPath|",
+   "path|cWater|d,id|id=waterClip|",
+   "path|g|class,d|class=skin;d=M1100 388 Q1150 382 1156 412 L1156 448 Q1150 470 1112 468 Q1088 464 1088 430 Q1088 394 1100 388 Z|",
+   "path|g|class,d|class=skin;d=M1106 439 L1062 440.4 C1052 440.4 1052 455.6 1062 455.6 L1106 457 Z|",
+   "path|g|class,d|class=skin;d=M1108 394 L1056 395.5 C1046 395.5 1046 412.5 1056 412.5 L1108 414 Z|",
+   "path|g|class,d|class=skin;d=M1108 416 L1052 417.5 C1042 417.5 1042 434.5 1052 434.5 L1108 436 Z|",
+   "path|g|class,d|class=skin;d=M8 -150 C40 -166 100 -160 110 -124 C118 -96 104 -64 76 -60 C58 -57 40 -60 26 -66 C10 -74 2 -94 2 -116 C2 -134 0 -146 8 -150 Z|",
+   "path|g|class,d|class=skin;d=M968 556 Q1000 546 1032 556 Q1044 576 1030 598 Q1000 606 970 598 Q956 576 968 556 Z|",
+   "path|g|class,d|class=skin;d=M986 572 L987.5 516 C987.5 502 1014.5 502 1014.5 516 L1016 572 Z|",
+   "path|g|d,fill,id,opacity,stroke,stroke-width|id=surf;fill=none;stroke=#ffffff;stroke-width=2.5|",
+   "path|g|d,fill,id,opacity|id=tankWater;fill=url(#gWater)|",
+   "path|g|d,fill,id|id=water;fill=url(#gWater)|",
+   "path|g|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#dc9f7b;stroke-width=2.5;stroke-linecap=round;d=M1052 404 q0 0 0 0 M1060 396 v16 M1062 418 v16 M1068 440 v15|",
+   "path|g|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#dc9f7b;stroke-width=3;stroke-linecap=round;d=M34 -72 q9 7 18 0 M58 -68 q9 7 18 0 M82 -74 q8 6 15 -1|",
+   "path|g|d,id,opacity,stroke,stroke-width|id=tankSurf;stroke=#6fb6de;stroke-width=3|",
+   "path|g|d,pathLength|pathLength=1;d=M1112 620 L1250 540 L1400 540|",
+   "path|g|d,pathLength|pathLength=1;d=M1200 740 L1300 700 L1420 700|",
+   "path|g|d,pathLength|pathLength=1;d=M420 110 L520 72 L640 72|",
+   "path|g|d,pathLength|pathLength=1;d=M470 204 L560 160 L620 160|",
+   "path|g|d,pathLength|pathLength=1;d=M700 330 L760 250 L880 250|",
+   "path|hoseInner|d,fill,id,opacity,pathLength,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width,style|id=hoseFlow;fill=none;stroke=#dff2fc;stroke-width=7;stroke-linecap=round;stroke-dasharray=0.1 6;pathLength=100|",
+   "path|hoseInner|d,fill,id,opacity,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width,style|id=stream;fill=none;stroke=#8fcbec;stroke-width=9;stroke-linecap=round;stroke-dasharray=18 10|",
+   "path|hoseInner|d,fill,id,opacity,stroke,stroke-linecap,stroke-width|id=hoseHi;fill=none;stroke=#f9d2b4;stroke-width=4;stroke-linecap=round|",
+   "path|hoseInner|d,fill,id,stroke,stroke-linecap,stroke-width|id=hoseIn;fill=none;stroke=#eca274;stroke-width=18;stroke-linecap=round|",
+   "path|hoseInner|d,fill,id,stroke,stroke-linecap,stroke-width|id=hoseOut;fill=none;stroke=#c97b4f;stroke-width=26;stroke-linecap=round|",
+   "path|index|class,d|class=skin;d=M-13 -100 C-14 -64 -12 -32 -8 -15 C-6 -6 8 -6 10 -15 C14 -32 17 -64 17 -100 Z|",
+   "path|lens|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#fff;stroke-width=7;stroke-linecap=round;d=M-30 -30 A42 42 0 0 1 10 -42|",
+   "path|lvHand|class,d|class=skin;d=M478 186 C500 176 528 182 532 204 C536 226 520 240 498 238 C482 236 470 226 470 210 C470 198 472 190 478 186 Z|",
+   "path|lvHand|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#dc9f7b;stroke-width=2.5;stroke-linecap=round;d=M482 218 q7 6 14 0 M500 222 q7 6 14 0|",
+   "path|okG|d,fill,id,pathLength,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-linejoin,stroke-width|id=okPath;fill=none;stroke=#2c7a5b;stroke-width=8;stroke-linecap=round;stroke-linejoin=round;stroke-dasharray=1;pathLength=1|",
+   "path|pinchSeg|d,fill,id|id=psIn;fill=#eca274|",
+   "path|pinchSeg|d,fill,id|id=psOut;fill=#c97b4f|",
+   "path|spillL|class,d,fill,opacity,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width|class=sflow;fill=none;stroke=#ffffff;stroke-width=3;stroke-linecap=round;stroke-dasharray=5 18;d=M952 478 L958 489 L958 520 C954 548 888 558 885 606;opacity=.9|",
+   "path|spillL|d,fill,opacity,stroke,stroke-linecap,stroke-linejoin,stroke-width|fill=none;stroke=#9fd3ef;stroke-width=11;stroke-linecap=round;stroke-linejoin=round;d=M952 478 L958 489 L958 520 C954 548 888 558 885 606;opacity=.75|",
+   "path|spillR|class,d,fill,opacity,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width|class=sflow;fill=none;stroke=#ffffff;stroke-width=3;stroke-linecap=round;stroke-dasharray=5 18;d=M1048 478 L1042 489 L1042 520 C1046 548 1112 558 1115 606;opacity=.9|",
+   "path|spillR|d,fill,opacity,stroke,stroke-linecap,stroke-linejoin,stroke-width|fill=none;stroke=#9fd3ef;stroke-width=11;stroke-linecap=round;stroke-linejoin=round;d=M1048 478 L1042 489 L1042 520 C1046 548 1112 558 1115 606;opacity=.75|",
+   "path|squeeze|d|d=M-40 -6 l-16 -8|",
+   "path|squeeze|d|d=M-42 10 l-17 6|",
+   "path|squeeze|d|d=M40 -6 l16 -8|",
+   "path|squeeze|d|d=M42 10 l17 6|",
+   "path|stopper|d,fill,opacity,stroke,stroke-width|fill=#eef1fb;stroke=#8f97cf;stroke-width=3;d=M967 478 L1033 478 L1027 526 L973 526 Z;opacity=.95|",
+   "path|stopper|d,stroke,stroke-linecap,stroke-width|stroke=#fff;stroke-width=5;stroke-linecap=round;d=M970 456 L990 456|",
+   "path|tankG|d,fill|fill=#cfd3ec;d=M150 282 L150 330 L200 282 Z M450 282 L450 330 L400 282 Z|",
+   "path|thumb|class,d|class=skin;d=M-15 0 C-16 30 -13 60 -8 72 C-4 80 8 80 11 72 C16 60 17 30 16 0 Z|",
+   "path|wetG|d,fill,id,opacity,stroke,stroke-linecap,stroke-width,transform|id=hoseWet;fill=none;stroke=#bfe4f6;stroke-width=26;stroke-linecap=round|",
+   "pattern|defs|height,id,patternUnits,width|id=pDots|",
+   "rect|basinBack|fill,height,id,opacity,rx,width,x,y|id=basinWater;fill=url(#gWater)|",
+   "rect|basinBack|fill,height,opacity,rx,width,x,y|fill=#e3e8f8;x=820;y=690;width=380;height=110;rx=16;opacity=.85|",
+   "rect|bgDots|fill,height,opacity,width,x,y|fill=url(#pDots);x=-800;y=-600;width=3200;height=2100;opacity=.7|",
+   "rect|g|fill,height,id,opacity,rx,width,x,y|id=basinWaterF;fill=url(#gWater)|",
+   "rect|g|fill,height,opacity,rx,width,x,y|fill=#d5daf2;x=820;y=784;width=380;height=16;rx=8;opacity=.7|",
+   "rect|g|fill,height,rx,stroke,stroke-width,transform,width,x,y|fill=#ffffff;stroke=#c9cdec;stroke-width=3;transform=rotate(18 68 -150);x=20;y=-270;width=96;height=132;rx=28|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=#fff;stroke=#c9cdec;stroke-width=3;x=1140;y=380;width=140;height=86;rx=28|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=#fff;stroke=#c9cdec;stroke-width=3;x=952;y=578;width=98;height=52;rx=24|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=none;stroke=#b9c0e4;stroke-width=3;x=820;y=690;width=380;height=110;rx=16|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=url(#gTank);stroke=#c4c8e8;stroke-width=3;x=150;y=62;width=270;height=206;rx=34|",
+   "rect|g|fill,height,rx,transform,width,x,y|fill=#e0e3f3;transform=rotate(18 68 -150);x=30;y=-170;width=92;height=20;rx=10|",
+   "rect|g|fill,height,rx,width,x,y|fill=#6e76c8;x=230;y=38;width=110;height=32;rx=10|",
+   "rect|g|fill,height,rx,width,x,y|fill=#e0e3f3;x=1136;y=386;width=16;height=74;rx=8|",
+   "rect|lens|fill,height,rx,transform,width,x,y|fill=#6e76c8;transform=rotate(-45 53 77);x=42;y=38;width=22;height=78;rx=11|",
+   "rect|lever|fill,height,rx,width,x,y|fill=#2c7a5b;x=436;y=203;width=74;height=16;rx=8|",
+   "rect|lvHand|fill,height,rx,stroke,stroke-width,transform,width,x,y|fill=#fff;stroke=#c9cdec;stroke-width=3;transform=rotate(-25 547 198);x=512;y=150;width=70;height=96;rx=24|",
+   "rect|mPinch|fill,height,id,opacity,transform,width,x,y|id=pinchCut;fill=#000|",
+   "rect|mPinch|fill,height,width,x,y|fill=#fff;x=-800;y=-600;width=3200;height=2100|",
+   "rect|stopper|fill,height,rx,stroke,stroke-width,width,x,y|fill=#f4f5fd;stroke=#8f97cf;stroke-width=3;x=956;y=446;width=88;height=34;rx=14|",
+   "rect|sv|fill,height,width,x,y|fill=url(#gBg);x=-800;y=-600;width=3200;height=2100|",
+   "rect|tankG|fill,height,rx,width,x,y|fill=#aab0d4;x=418;y=220;width=40;height=24;rx=6|",
+   "rect|tankG|fill,height,rx,width,x,y|fill=#cfd3ec;x=110;y=268;width=380;height=14;rx=7|",
+   "stop|gBg|offset,stop-color|offset=0;stop-color=#fbfbfe|",
+   "stop|gBg|offset,stop-color|offset=1;stop-color=#eef0fb|",
+   "stop|gGlass|offset,stop-color,stop-opacity|offset=.5;stop-color=#e9ecfa;stop-opacity=.18|",
+   "stop|gGlass|offset,stop-color,stop-opacity|offset=0;stop-color=#ffffff;stop-opacity=.55|",
+   "stop|gGlass|offset,stop-color,stop-opacity|offset=1;stop-color=#c9cdef;stop-opacity=.45|",
+   "stop|gTank|offset,stop-color|offset=0;stop-color=#ffffff|",
+   "stop|gTank|offset,stop-color|offset=1;stop-color=#eceefa|",
+   "stop|gWater|offset,stop-color|offset=0;stop-color=#bfe4f6|",
+   "stop|gWater|offset,stop-color|offset=1;stop-color=#6fb6de|",
+   "text|g|x,y|x=1260;y=528|BOD병 300 mL",
+   "text|g|x,y|x=1310;y=688|수조",
+   "text|g|x,y|x=530;y=60|증류수 물통",
+   "text|g|x,y|x=570;y=148|콕 (열림)",
+   "text|g|x,y|x=770;y=238|고무호스",
+   "text|okG|class,x,y|class=sv-ok;x=1300;y=412|기포 없음",
+   "text|tankG|class,text-anchor,x,y|class=sv-lbl;text-anchor=middle;x=285;y=118|증류수",
+   "text|tankG|class,text-anchor,x,y|class=sv-sub;text-anchor=middle;x=285;y=214|사이펀 물통",
+   "text|title|class,x,y|class=sv-title;x=1040;y=176|① 채수",
+   "text|title|class,x,y|class=sv-tsub;x=1044;y=226|사이펀으로 BOD병에 시료 받기",
+   "text|vol|class,id,text-anchor,x,y|id=volN;class=sv-num;text-anchor=end|",
+   "text|vol|class,id,text-anchor,x,y|id=volS;class=sv-sub2;text-anchor=end|",
+   "text|vol|class,x,y|class=sv-unit;x=1246;y=600|mL"
+  ],
+  "css": {
+   "html": "16px|400|\"Times New Roman\"|rgb(0, 0, 0)|rgb(0, 0, 0)|none|rgb(251, 251, 254)|rgb(0, 0, 0)|0px|rgb(0, 0, 0)|0px|0px|0px|normal|normal|none|all|block|static|hidden|normal|start|normal|auto|0,0,1280,800",
+   "body": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(251, 251, 254)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|hidden|normal|start|normal|auto|0,0,1280,800",
+   "#app": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|normal|auto|0,0,1280,800",
+   "#top": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(255, 255, 255, 0.86)|rgb(26, 26, 26)|0px|rgb(224, 227, 243)|0px|0px 28px|0px|normal|normal|none|all|grid|static|visible|normal|start|24px|auto|0,0,1280,64",
+   ".brand": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|19.2px|normal|none|all|flex|static|visible|normal|start|normal|auto|28,13.5,383,36",
+   ".brand-k": "13px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(102, 106, 133)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(102, 106, 133)|0px|rgb(102, 106, 133)|0px|0px|0px|15.6px|0.52px|none|all|block|static|visible|normal|start|normal|auto|28,13.5,383,15.6",
+   ".brand-t": "17px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|20.4px|-0.17px|none|all|block|static|visible|normal|start|normal|auto|28,29.1,383,20.4",
+   "#prog": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|6px|auto|435,28.5,410,6",
+   "#prog li": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(224, 227, 243)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|3px|0px|0px|normal|normal|none|all|list-item|relative|hidden|normal|start|normal|auto|435,28.5,46,6",
+   ".meta": "15px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|14px|auto|1119.1,21,132.9,21",
+   "#stepName": "15px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|normal|start|normal|auto|1119.1,21,63.8,21",
+   ".sep": "15px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgb(201, 205, 236)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|0px|0px|0px|normal|normal|none|all|block|static|visible|normal|start|normal|auto|1196.9,23.5,1,16",
+   "#miss": "15px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|0px|0px|0px|normal|normal|none|all|block|static|visible|normal|start|normal|auto|1211.9,21,40.1,21",
+   "#stage": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|relative|visible|normal|start|normal|auto|0,64,1280,644",
+   "#sv": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|absolute|hidden|normal|start|normal|auto|0,64,1280,644",
+   "#cap": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|absolute|visible|normal|center|normal|auto|190,604.9,900,82.5",
+   "#capT": "27.52px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|41.28px|-0.2752px|rgb(255, 255, 255) 0px 0px 2px, rgb(255, 255, 255) 0px 0px 10px, rgb(255, 255, 255) 0px 0px 22px, rgba(255, 255, 255, 0.95) 0px 0px 34px|opacity 0.35s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)|inline-block|static|visible|pre-line|center|normal|auto|470.5,604.9,338.9,82.5",
+   "#bar": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(224, 227, 243)|1px|rgb(26, 26, 26)|0px|0px 28px|0px|normal|normal|none|all|flex|static|visible|normal|start|20px|auto|0,708,1280,92",
+   "#choices": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|12px|auto|28,726.5,1035.4,56",
+   ".ch": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|28,726.5,337.1,56",
+   ".ch:nth-child(3)": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s 0.16s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) 0.16s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|726.3,726.5,337.1,56",
+   ".ch-k": "15px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(79, 87, 168)|rgb(0, 0, 0)|none|rgb(238, 240, 251)|rgb(79, 87, 168)|0px|rgb(79, 87, 168)|9px|0px|0px|19.5px|normal|none|all|grid|static|visible|normal|left|normal|pointer|43,739.5,30,30",
+   ".ch-t": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|23.4px|normal|none|all|block|static|visible|normal|left|normal|pointer|85,742.8,224.2,23.4",
+   ".tools": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|6px|auto|1083.4,730.5,168.6,48",
+   ".tl": "15px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|10px|10px 12px|0px|normal|normal|none|all|block|static|visible|normal|center|normal|pointer|1083.4,730.5,83.4,48",
+   "#btnRe": "15px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|10px|10px 12px|0px|normal|normal|none|all|block|static|visible|normal|center|normal|pointer|1172.8,730.5,79.2,48",
+   ".sv-lbl": "34px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(74, 79, 122)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|1.36px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-sub": "22px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(102, 106, 133)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|opacity 0.4s|block|static|visible|nowrap|start|normal|auto",
+   ".sv-num": "64px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(26, 26, 26)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|-1.28px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-unit": "24px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(91, 95, 120)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-sub2": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(102, 106, 133)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-ok": "34px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(44, 122, 91)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-title": "84px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(26, 26, 26)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|1.68px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-tsub": "28px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(91, 95, 120)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|0.56px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".skin": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(243, 198, 165)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|inline|static|visible|normal|start|normal|auto",
+   ".hand": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|inline|static|visible|normal|start|normal|auto",
+   ".pop": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|opacity 0.7s 0.05s, transform 1s cubic-bezier(0.2, 1.1, 0.3, 1) 0.05s|inline|static|visible|normal|start|normal|auto",
+   ".co path": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|none|rgb(110, 118, 200)|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|stroke-dashoffset 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 1.1s|inline|static|visible|normal|start|normal|auto",
+   ".co text": "24px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(60, 65, 112)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|opacity 0.5s 1.55s|block|static|visible|nowrap|start|normal|auto"
+  },
+  "errors": []
+ },
+ "new_demo": {
+  "log": [
+   {
+    "kind": "ch",
+    "t": 5099,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 엄지·검지로 눌러 막기",
+     "2병 입구에 호스를 대고 그냥 받기",
+     "3콕부터 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 5335,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕이 열려 호스로 물이 나와요.\n먼저 무엇을 할까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "mark",
+    "t": 6515,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "name": "demo"
+   },
+   {
+    "kind": "cap",
+    "t": 11085,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "눌러 막아야 옮기는 동안\n물이 새지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 13691,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스 끝을 병 입구에만 걸치기",
+     "2호스 끝을 병 바닥까지 넣기",
+     "3손가락 먼저 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 13900,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 18371,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "바닥부터 채워야\n공기와 섞이지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 20648,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스 끝을 물 위로 들기",
+     "3손가락 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 21031,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 병 바닥에 닿았어요.\n이제 물을 받으려면?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 23517,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 0,
+     "busy": true,
+     "fill": 0.020000000000000004,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 잠긴 채 채워져\n공기와 닿지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 29282,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 0,
+     "busy": false,
+     "fill": 0.6533200000000011,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1지금 호스 빼기",
+     "2살짝 넘친 것 확인",
+     "3콕 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 29465,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 0,
+     "busy": false,
+     "fill": 0.6733200000000011,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "물이 바닥부터 차올라요.\n언제까지 받을까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 34934,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0.7150000000000002,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "살짝 넘치게 받아야\n병 안에 공기가 남지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 36833,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 천천히 빼기",
+     "2마개 끼우기",
+     "3호스를 확 잡아 빼기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 37105,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "병이 가득 차 넘치고 있어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 42467,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "천천히 빼야\n수면이 흔들리지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 44538,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스를 병에 다시 넣기",
+     "3물통 콕 레버 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 44720,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "호스를 병에서 꺼냈어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 47651,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕을 잠가 물을 멈췄어요.\n이제 마개 차례예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 52405,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "texts": [
+     "1물을 조금 따라 내고 끼우기",
+     "2마개를 수직으로 끼우기",
+     "3마개를 비스듬히 끼우기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 52589,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "text": "병이 가득 찬 채예요.\n마개는 어떻게 끼울까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 55160,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -0.25864603270036923
+    },
+    "text": "넘친 물이 밀려 나오며\n닫혔어요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 58131,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "1세게 흔들어 보기",
+     "2확인하지 않고 다음 자리로",
+     "3병을 들어 기포 확인하기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 58314,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 0,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "마개를 끼웠어요.\n마지막으로 할 일은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 64681,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "기포가 없어야 녹아 있는\n산소량이 그대로예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 68328,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "②시약 넣기 · 다음 시안"
+    ],
+    "dis": [
+     true
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 68527,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 0,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "한 번도 틀리지 않았어요.\n다음은 ② 시약 넣기.",
+    "cls": "on ok"
+   }
+  ],
+  "state": {
+   "step": 8,
+   "id": "end",
+   "miss": 0,
+   "busy": true,
+   "fill": 1,
+   "over": 0,
+   "lever": 1,
+   "pinch": 0,
+   "tipX": 1290,
+   "tipY": 600,
+   "stopDY": 0
+  },
+  "keys": "step,id,miss,busy,fill,over,lever,pinch,tipX,tipY,stopDY",
+  "end": {
+   "missText": "실수 0",
+   "stepName": "채수 완료",
+   "title": "채수 완료",
+   "tsub": "실수 0번 · 기포 없이 300 mL",
+   "cap": "한 번도 틀리지 않았어요.\n다음은 ② 시약 넣기.",
+   "capCls": "on ok",
+   "next": "②시약 넣기 · 다음 시안|disabled=true",
+   "prog": "done,done,done,done,done,done,done,done",
+   "demoOn": false
+  },
+  "head": {
+   "docTitle": "채수 모션그래픽 시안",
+   "brand": "용존산소 · ① 채수",
+   "aria": "채수 장면"
+  },
+  "scroll": {
+   "scrollH": 800,
+   "clientH": 800,
+   "bodyH": 800,
+   "scrollW": 1280,
+   "innerH": 800,
+   "innerW": 1280
+  },
+  "sig": [
+   "circle|bgPar|cx,cy,fill,opacity,r|fill=#e6e8f8;cx=1320;cy=180;r=260;opacity=.55|",
+   "circle|bgPar|cx,cy,fill,opacity,r|fill=#e6e8f8;cx=210;cy=760;r=180;opacity=.45|",
+   "circle|bgPar|cx,cy,fill,opacity,r|fill=#e6e8f8;cx=760;cy=60;r=90;opacity=.5|",
+   "circle|lens|cx,cy,fill,fill-opacity,r,stroke,stroke-width|fill=#ffffff;stroke=#6e76c8;stroke-width=7;cx=0;cy=0;r=62|",
+   "circle|lever|cx,cy,fill,r,stroke,stroke-width|fill=#fff;stroke=#8d93c4;stroke-width=3;cx=440;cy=211;r=11|",
+   "circle|okG|cx,cy,fill,filter,r,stroke,stroke-width|fill=#ffffff;stroke=#2c7a5b;stroke-width=5;filter=url(#fShS);cx=1240;cy=400;r=46|",
+   "circle|pDots|cx,cy,fill,opacity,r|fill=#c9cdec;cx=2;cy=2;r=1.4;opacity=.55|",
+   "clipPath|defs|id|id=cBottle|",
+   "clipPath|defs|id|id=cWater|",
+   "defs|sv|||",
+   "ellipse|basinBack|cx,cy,fill,id,opacity,rx,ry,stroke,stroke-width,style|id=ripL;fill=none;stroke=#ffffff;stroke-width=2.5|",
+   "ellipse|basinBack|cx,cy,fill,id,opacity,rx,ry,stroke,stroke-width,style|id=ripR;fill=none;stroke=#ffffff;stroke-width=2.5|",
+   "ellipse|bgFlip|cx,cy,fill,opacity,rx,ry,stroke,stroke-width|fill=none;stroke=#8f97cf;stroke-width=1.5;cx=1000;cy=772;rx=100;ry=6;opacity=.35|",
+   "ellipse|bwFlip|cx,cy,fill,id,rx,ry,stroke,stroke-width,style|id=dome;fill=#bfe4f6;stroke=#7fbfe3;stroke-width=2|",
+   "ellipse|g|cx,cy,fill,rx,ry|fill=#fbe3d3;cx=1001;cy=514;rx=5;ry=7|",
+   "ellipse|index|cx,cy,fill,rx,ry|fill=#fbe3d3;cx=1.5;cy=-21;rx=4.5;ry=6.5|",
+   "ellipse|sv|cx,cy,fill,opacity,rx,ry|fill=#3d4280;cx=1010;cy=806;rx=230;ry=12;opacity=.08|",
+   "ellipse|thumb|cx,cy,fill,rx,ry|fill=#fbe3d3;cx=1.5;cy=66;rx=4.5;ry=6.5|",
+   "feDropShadow|fShS|dx,dy,flood-color,flood-opacity,stdDeviation||",
+   "feDropShadow|fSh|dx,dy,flood-color,flood-opacity,stdDeviation||",
+   "filter|defs|height,id,width,x,y|id=fShS|",
+   "filter|defs|height,id,width,x,y|id=fSh|",
+   "g|bgFlip|id,opacity,style,transform|id=stopper|",
+   "g|bgFlip|id,opacity,style|id=spillL|",
+   "g|bgFlip|id,opacity,style|id=spillR|",
+   "g|bgG|id,transform|id=bgFlip|",
+   "g|bwFlip|clip-path|clip-path=url(#cBottle)|",
+   "g|bwG|id,transform|id=bwFlip|",
+   "g|callouts|class,style|class=co;style=--d:1.1s|",
+   "g|callouts|class,style|class=co;style=--d:1.3s|",
+   "g|callouts|class,style|class=co;style=--d:1.5s|",
+   "g|callouts|class,style|class=co;style=--d:1.7s|",
+   "g|callouts|class,style|class=co;style=--d:1.9s|",
+   "g|g|fill,id,opacity,stroke,stroke-linecap,stroke-width,style|id=squeeze;fill=none;stroke=#6e76c8;stroke-width=4;stroke-linecap=round|",
+   "g|g|fill,id,opacity,stroke,stroke-linecap,stroke-width|id=bottleRip;fill=none;stroke=#ffffff;stroke-width=2;stroke-linecap=round|",
+   "g|g|id,transform|id=index|",
+   "g|g|id,transform|id=thumb|",
+   "g|handBack|class,transform|class=hf|",
+   "g|handFront|class,transform|class=hf|",
+   "g|holdHands|transform|transform=translate(32.6 2) rotate(-20 1000 600)|",
+   "g|holdHands|||",
+   "g|hoseG|id,mask,opacity|id=hoseInner;mask=url(#mPinch)|",
+   "g|hoseG|id,opacity,transform|id=pinchSeg|",
+   "g|lever|filter,id,opacity,transform|id=lvHand;filter=url(#fShS)|",
+   "g|sv|class,filter,id,style|id=handBack;class=hand;filter=url(#fShS)|",
+   "g|sv|class,filter,id,style|id=handFront;class=hand;filter=url(#fShS)|",
+   "g|sv|class,id,style|id=basinBack;class=pop|",
+   "g|sv|class,id,style|id=bgG;class=pop|",
+   "g|sv|class,id,style|id=bwG;class=pop|",
+   "g|sv|class,id,style|id=hoseG;class=pop|",
+   "g|sv|class,id,style|id=tankG;class=pop|",
+   "g|sv|class,style|class=pop;style=--d:.35s|",
+   "g|sv|clip-path,id|id=wetG;clip-path=url(#cWater)|",
+   "g|sv|filter,id,opacity,style,transform|id=holdHands;filter=url(#fShS)|",
+   "g|sv|id,opacity,style,transform|id=lens|",
+   "g|sv|id,opacity,style,transform|id=okG|",
+   "g|sv|id,opacity,style|id=title|",
+   "g|sv|id,opacity,style|id=vol|",
+   "g|sv|id,transform|id=bgDots|",
+   "g|sv|id,transform|id=bgPar|",
+   "g|sv|id|id=callouts|",
+   "g|sv|id|id=parts|",
+   "g|tankG|filter|filter=url(#fSh)|",
+   "g|tankG|id,transform|id=lever|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gBg|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gGlass|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gTank|",
+   "linearGradient|defs|id,x1,x2,y1,y2|id=gWater|",
+   "line|g|id,opacity,stroke,stroke-width,x1,x2,y1,y2|id=basinSurf;stroke=#ffffff;stroke-width=1.5|",
+   "line|sv|stroke,stroke-width,x1,x2,y1,y2|stroke=#d6d9f0;stroke-width=3;x1=-800;y1=800;x2=2400;y2=800|",
+   "mask|defs|height,id,maskUnits,width,x,y|id=mPinch|",
+   "path|bgFlip|d,fill,id,opacity,stroke,stroke-width,transform|id=glassIn;fill=none;stroke=#ffffff;stroke-width=2|",
+   "path|bgFlip|d,fill,id,stroke,stroke-linejoin,stroke-width|id=glass;fill=url(#gGlass);stroke=#8f97cf;stroke-width=3.5;stroke-linejoin=round|",
+   "path|bgFlip|d,fill,opacity,stroke,stroke-linecap,stroke-width|fill=none;stroke=#fff;stroke-width=3;stroke-linecap=round;d=M962 485 Q1000 478 1038 485;opacity=.9|",
+   "path|bgFlip|d,opacity,stroke,stroke-linecap,stroke-width|stroke=#fff;stroke-width=5;stroke-linecap=round;d=M972 498 L972 520;opacity=.8|",
+   "path|bgFlip|d,opacity,stroke,stroke-linecap,stroke-width|stroke=#fff;stroke-width=8;stroke-linecap=round;d=M904 640 L904 742;opacity=.85|",
+   "path|bottleRip|d,id|id=brL|",
+   "path|bottleRip|d,id|id=brR|",
+   "path|cBottle|d,id|id=bottleClipPath|",
+   "path|cWater|d,id|id=waterClip|",
+   "path|g|class,d|class=skin;d=M1100 388 Q1150 382 1156 412 L1156 448 Q1150 470 1112 468 Q1088 464 1088 430 Q1088 394 1100 388 Z|",
+   "path|g|class,d|class=skin;d=M1106 439 L1062 440.4 C1052 440.4 1052 455.6 1062 455.6 L1106 457 Z|",
+   "path|g|class,d|class=skin;d=M1108 394 L1056 395.5 C1046 395.5 1046 412.5 1056 412.5 L1108 414 Z|",
+   "path|g|class,d|class=skin;d=M1108 416 L1052 417.5 C1042 417.5 1042 434.5 1052 434.5 L1108 436 Z|",
+   "path|g|class,d|class=skin;d=M8 -150 C40 -166 100 -160 110 -124 C118 -96 104 -64 76 -60 C58 -57 40 -60 26 -66 C10 -74 2 -94 2 -116 C2 -134 0 -146 8 -150 Z|",
+   "path|g|class,d|class=skin;d=M968 556 Q1000 546 1032 556 Q1044 576 1030 598 Q1000 606 970 598 Q956 576 968 556 Z|",
+   "path|g|class,d|class=skin;d=M986 572 L987.5 516 C987.5 502 1014.5 502 1014.5 516 L1016 572 Z|",
+   "path|g|d,fill,id,opacity,stroke,stroke-width|id=surf;fill=none;stroke=#ffffff;stroke-width=2.5|",
+   "path|g|d,fill,id,opacity|id=tankWater;fill=url(#gWater)|",
+   "path|g|d,fill,id|id=water;fill=url(#gWater)|",
+   "path|g|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#dc9f7b;stroke-width=2.5;stroke-linecap=round;d=M1052 404 q0 0 0 0 M1060 396 v16 M1062 418 v16 M1068 440 v15|",
+   "path|g|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#dc9f7b;stroke-width=3;stroke-linecap=round;d=M34 -72 q9 7 18 0 M58 -68 q9 7 18 0 M82 -74 q8 6 15 -1|",
+   "path|g|d,id,opacity,stroke,stroke-width|id=tankSurf;stroke=#6fb6de;stroke-width=3|",
+   "path|g|d,pathLength|pathLength=1;d=M1112 620 L1250 540 L1400 540|",
+   "path|g|d,pathLength|pathLength=1;d=M1200 740 L1300 700 L1420 700|",
+   "path|g|d,pathLength|pathLength=1;d=M420 110 L520 72 L640 72|",
+   "path|g|d,pathLength|pathLength=1;d=M470 204 L560 160 L620 160|",
+   "path|g|d,pathLength|pathLength=1;d=M700 330 L760 250 L880 250|",
+   "path|hoseInner|d,fill,id,opacity,pathLength,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width,style|id=hoseFlow;fill=none;stroke=#dff2fc;stroke-width=7;stroke-linecap=round;stroke-dasharray=0.1 6;pathLength=100|",
+   "path|hoseInner|d,fill,id,opacity,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width,style|id=stream;fill=none;stroke=#8fcbec;stroke-width=9;stroke-linecap=round;stroke-dasharray=18 10|",
+   "path|hoseInner|d,fill,id,opacity,stroke,stroke-linecap,stroke-width|id=hoseHi;fill=none;stroke=#f9d2b4;stroke-width=4;stroke-linecap=round|",
+   "path|hoseInner|d,fill,id,stroke,stroke-linecap,stroke-width|id=hoseIn;fill=none;stroke=#eca274;stroke-width=18;stroke-linecap=round|",
+   "path|hoseInner|d,fill,id,stroke,stroke-linecap,stroke-width|id=hoseOut;fill=none;stroke=#c97b4f;stroke-width=26;stroke-linecap=round|",
+   "path|index|class,d|class=skin;d=M-13 -100 C-14 -64 -12 -32 -8 -15 C-6 -6 8 -6 10 -15 C14 -32 17 -64 17 -100 Z|",
+   "path|lens|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#fff;stroke-width=7;stroke-linecap=round;d=M-30 -30 A42 42 0 0 1 10 -42|",
+   "path|lvHand|class,d|class=skin;d=M478 186 C500 176 528 182 532 204 C536 226 520 240 498 238 C482 236 470 226 470 210 C470 198 472 190 478 186 Z|",
+   "path|lvHand|d,fill,stroke,stroke-linecap,stroke-width|fill=none;stroke=#dc9f7b;stroke-width=2.5;stroke-linecap=round;d=M482 218 q7 6 14 0 M500 222 q7 6 14 0|",
+   "path|okG|d,fill,id,pathLength,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-linejoin,stroke-width|id=okPath;fill=none;stroke=#2c7a5b;stroke-width=8;stroke-linecap=round;stroke-linejoin=round;stroke-dasharray=1;pathLength=1|",
+   "path|pinchSeg|d,fill,id|id=psIn;fill=#eca274|",
+   "path|pinchSeg|d,fill,id|id=psOut;fill=#c97b4f|",
+   "path|spillL|class,d,fill,opacity,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width|class=sflow;fill=none;stroke=#ffffff;stroke-width=3;stroke-linecap=round;stroke-dasharray=5 18;d=M952 478 L958 489 L958 520 C954 548 888 558 885 606;opacity=.9|",
+   "path|spillL|d,fill,opacity,stroke,stroke-linecap,stroke-linejoin,stroke-width|fill=none;stroke=#9fd3ef;stroke-width=11;stroke-linecap=round;stroke-linejoin=round;d=M952 478 L958 489 L958 520 C954 548 888 558 885 606;opacity=.75|",
+   "path|spillR|class,d,fill,opacity,stroke,stroke-dasharray,stroke-dashoffset,stroke-linecap,stroke-width|class=sflow;fill=none;stroke=#ffffff;stroke-width=3;stroke-linecap=round;stroke-dasharray=5 18;d=M1048 478 L1042 489 L1042 520 C1046 548 1112 558 1115 606;opacity=.9|",
+   "path|spillR|d,fill,opacity,stroke,stroke-linecap,stroke-linejoin,stroke-width|fill=none;stroke=#9fd3ef;stroke-width=11;stroke-linecap=round;stroke-linejoin=round;d=M1048 478 L1042 489 L1042 520 C1046 548 1112 558 1115 606;opacity=.75|",
+   "path|squeeze|d|d=M-40 -6 l-16 -8|",
+   "path|squeeze|d|d=M-42 10 l-17 6|",
+   "path|squeeze|d|d=M40 -6 l16 -8|",
+   "path|squeeze|d|d=M42 10 l17 6|",
+   "path|stopper|d,fill,opacity,stroke,stroke-width|fill=#eef1fb;stroke=#8f97cf;stroke-width=3;d=M967 478 L1033 478 L1027 526 L973 526 Z;opacity=.95|",
+   "path|stopper|d,stroke,stroke-linecap,stroke-width|stroke=#fff;stroke-width=5;stroke-linecap=round;d=M970 456 L990 456|",
+   "path|tankG|d,fill|fill=#cfd3ec;d=M150 282 L150 330 L200 282 Z M450 282 L450 330 L400 282 Z|",
+   "path|thumb|class,d|class=skin;d=M-15 0 C-16 30 -13 60 -8 72 C-4 80 8 80 11 72 C16 60 17 30 16 0 Z|",
+   "path|wetG|d,fill,id,opacity,stroke,stroke-linecap,stroke-width,transform|id=hoseWet;fill=none;stroke=#bfe4f6;stroke-width=26;stroke-linecap=round|",
+   "pattern|defs|height,id,patternUnits,width|id=pDots|",
+   "rect|basinBack|fill,height,id,opacity,rx,width,x,y|id=basinWater;fill=url(#gWater)|",
+   "rect|basinBack|fill,height,opacity,rx,width,x,y|fill=#e3e8f8;x=820;y=690;width=380;height=110;rx=16;opacity=.85|",
+   "rect|bgDots|fill,height,opacity,width,x,y|fill=url(#pDots);x=-800;y=-600;width=3200;height=2100;opacity=.7|",
+   "rect|g|fill,height,id,opacity,rx,width,x,y|id=basinWaterF;fill=url(#gWater)|",
+   "rect|g|fill,height,opacity,rx,width,x,y|fill=#d5daf2;x=820;y=784;width=380;height=16;rx=8;opacity=.7|",
+   "rect|g|fill,height,rx,stroke,stroke-width,transform,width,x,y|fill=#ffffff;stroke=#c9cdec;stroke-width=3;transform=rotate(18 68 -150);x=20;y=-270;width=96;height=132;rx=28|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=#fff;stroke=#c9cdec;stroke-width=3;x=1140;y=380;width=140;height=86;rx=28|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=#fff;stroke=#c9cdec;stroke-width=3;x=952;y=578;width=98;height=52;rx=24|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=none;stroke=#b9c0e4;stroke-width=3;x=820;y=690;width=380;height=110;rx=16|",
+   "rect|g|fill,height,rx,stroke,stroke-width,width,x,y|fill=url(#gTank);stroke=#c4c8e8;stroke-width=3;x=150;y=62;width=270;height=206;rx=34|",
+   "rect|g|fill,height,rx,transform,width,x,y|fill=#e0e3f3;transform=rotate(18 68 -150);x=30;y=-170;width=92;height=20;rx=10|",
+   "rect|g|fill,height,rx,width,x,y|fill=#6e76c8;x=230;y=38;width=110;height=32;rx=10|",
+   "rect|g|fill,height,rx,width,x,y|fill=#e0e3f3;x=1136;y=386;width=16;height=74;rx=8|",
+   "rect|lens|fill,height,rx,transform,width,x,y|fill=#6e76c8;transform=rotate(-45 53 77);x=42;y=38;width=22;height=78;rx=11|",
+   "rect|lever|fill,height,rx,width,x,y|fill=#2c7a5b;x=436;y=203;width=74;height=16;rx=8|",
+   "rect|lvHand|fill,height,rx,stroke,stroke-width,transform,width,x,y|fill=#fff;stroke=#c9cdec;stroke-width=3;transform=rotate(-25 547 198);x=512;y=150;width=70;height=96;rx=24|",
+   "rect|mPinch|fill,height,id,opacity,transform,width,x,y|id=pinchCut;fill=#000|",
+   "rect|mPinch|fill,height,width,x,y|fill=#fff;x=-800;y=-600;width=3200;height=2100|",
+   "rect|stopper|fill,height,rx,stroke,stroke-width,width,x,y|fill=#f4f5fd;stroke=#8f97cf;stroke-width=3;x=956;y=446;width=88;height=34;rx=14|",
+   "rect|sv|fill,height,width,x,y|fill=url(#gBg);x=-800;y=-600;width=3200;height=2100|",
+   "rect|tankG|fill,height,rx,width,x,y|fill=#aab0d4;x=418;y=220;width=40;height=24;rx=6|",
+   "rect|tankG|fill,height,rx,width,x,y|fill=#cfd3ec;x=110;y=268;width=380;height=14;rx=7|",
+   "stop|gBg|offset,stop-color|offset=0;stop-color=#fbfbfe|",
+   "stop|gBg|offset,stop-color|offset=1;stop-color=#eef0fb|",
+   "stop|gGlass|offset,stop-color,stop-opacity|offset=.5;stop-color=#e9ecfa;stop-opacity=.18|",
+   "stop|gGlass|offset,stop-color,stop-opacity|offset=0;stop-color=#ffffff;stop-opacity=.55|",
+   "stop|gGlass|offset,stop-color,stop-opacity|offset=1;stop-color=#c9cdef;stop-opacity=.45|",
+   "stop|gTank|offset,stop-color|offset=0;stop-color=#ffffff|",
+   "stop|gTank|offset,stop-color|offset=1;stop-color=#eceefa|",
+   "stop|gWater|offset,stop-color|offset=0;stop-color=#bfe4f6|",
+   "stop|gWater|offset,stop-color|offset=1;stop-color=#6fb6de|",
+   "text|g|x,y|x=1260;y=528|BOD병 300 mL",
+   "text|g|x,y|x=1310;y=688|수조",
+   "text|g|x,y|x=530;y=60|증류수 물통",
+   "text|g|x,y|x=570;y=148|콕 (열림)",
+   "text|g|x,y|x=770;y=238|고무호스",
+   "text|okG|class,x,y|class=sv-ok;x=1300;y=412|기포 없음",
+   "text|tankG|class,text-anchor,x,y|class=sv-lbl;text-anchor=middle;x=285;y=118|증류수",
+   "text|tankG|class,text-anchor,x,y|class=sv-sub;text-anchor=middle;x=285;y=214|사이펀 물통",
+   "text|title|class,x,y|class=sv-title;x=1040;y=176|① 채수",
+   "text|title|class,x,y|class=sv-tsub;x=1044;y=226|사이펀으로 BOD병에 시료 받기",
+   "text|vol|class,id,text-anchor,x,y|id=volN;class=sv-num;text-anchor=end|",
+   "text|vol|class,id,text-anchor,x,y|id=volS;class=sv-sub2;text-anchor=end|",
+   "text|vol|class,x,y|class=sv-unit;x=1246;y=600|mL"
+  ],
+  "css": {
+   "html": "16px|400|\"Times New Roman\"|rgb(0, 0, 0)|rgb(0, 0, 0)|none|rgb(251, 251, 254)|rgb(0, 0, 0)|0px|rgb(0, 0, 0)|0px|0px|0px|normal|normal|none|all|block|static|hidden|normal|start|normal|auto|0,0,1280,800",
+   "body": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(251, 251, 254)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|hidden|normal|start|normal|auto|0,0,1280,800",
+   "#app": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|normal|auto|0,0,1280,800",
+   "#top": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(255, 255, 255, 0.86)|rgb(26, 26, 26)|0px|rgb(224, 227, 243)|0px|0px 28px|0px|normal|normal|none|all|grid|static|visible|normal|start|24px|auto|0,0,1280,64",
+   ".brand": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|19.2px|normal|none|all|flex|static|visible|normal|start|normal|auto|28,13.5,383,36",
+   ".brand-k": "13px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(102, 106, 133)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(102, 106, 133)|0px|rgb(102, 106, 133)|0px|0px|0px|15.6px|0.52px|none|all|block|static|visible|normal|start|normal|auto|28,13.5,383,15.6",
+   ".brand-t": "17px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|20.4px|-0.17px|none|all|block|static|visible|normal|start|normal|auto|28,29.1,383,20.4",
+   "#prog": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|6px|auto|435,28.5,410,6",
+   "#prog li": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(224, 227, 243)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|3px|0px|0px|normal|normal|none|all|list-item|relative|hidden|normal|start|normal|auto|435,28.5,46,6",
+   ".meta": "15px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|14px|auto|1119.1,21,132.9,21",
+   "#stepName": "15px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|normal|start|normal|auto|1119.1,21,63.8,21",
+   ".sep": "15px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgb(201, 205, 236)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|0px|0px|0px|normal|normal|none|all|block|static|visible|normal|start|normal|auto|1196.9,23.5,1,16",
+   "#miss": "15px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|0px|0px|0px|normal|normal|none|all|block|static|visible|normal|start|normal|auto|1211.9,21,40.1,21",
+   "#stage": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|relative|visible|normal|start|normal|auto|0,64,1280,644",
+   "#sv": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|absolute|hidden|normal|start|normal|auto|0,64,1280,644",
+   "#cap": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|absolute|visible|normal|center|normal|auto|190,604.9,900,82.5",
+   "#capT": "27.52px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|41.28px|-0.2752px|rgb(255, 255, 255) 0px 0px 2px, rgb(255, 255, 255) 0px 0px 10px, rgb(255, 255, 255) 0px 0px 22px, rgba(255, 255, 255, 0.95) 0px 0px 34px|opacity 0.35s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)|inline-block|static|visible|pre-line|center|normal|auto|470.5,604.9,338.9,82.5",
+   "#bar": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(224, 227, 243)|1px|rgb(26, 26, 26)|0px|0px 28px|0px|normal|normal|none|all|flex|static|visible|normal|start|20px|auto|0,708,1280,92",
+   "#choices": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|12px|auto|28,726.5,1035.4,56",
+   ".ch": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|28,726.5,337.1,56",
+   ".ch:nth-child(3)": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgb(255, 255, 255)|rgb(201, 205, 236)|1px|rgb(201, 205, 236)|14px|10px 18px 10px 14px|0px|23.4px|normal|none|opacity 0.4s 0.16s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) 0.16s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s|flex|static|visible|normal|left|12px|pointer|726.3,726.5,337.1,56",
+   ".ch-k": "15px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(79, 87, 168)|rgb(0, 0, 0)|none|rgb(238, 240, 251)|rgb(79, 87, 168)|0px|rgb(79, 87, 168)|9px|0px|0px|19.5px|normal|none|all|grid|static|visible|normal|left|normal|pointer|43,739.5,30,30",
+   ".ch-t": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|23.4px|normal|none|all|block|static|visible|normal|left|normal|pointer|85,742.8,224.2,23.4",
+   ".tools": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|flex|static|visible|normal|start|6px|auto|1083.4,730.5,168.6,48",
+   ".tl": "15px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|10px|10px 12px|0px|normal|normal|none|all|block|static|visible|normal|center|normal|pointer|1083.4,730.5,83.4,48",
+   "#btnRe": "15px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(91, 95, 120)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(91, 95, 120)|0px|rgb(91, 95, 120)|10px|10px 12px|0px|normal|normal|none|all|block|static|visible|normal|center|normal|pointer|1172.8,730.5,79.2,48",
+   ".sv-lbl": "34px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(74, 79, 122)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|1.36px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-sub": "22px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(102, 106, 133)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|opacity 0.4s|block|static|visible|nowrap|start|normal|auto",
+   ".sv-num": "64px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(26, 26, 26)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|-1.28px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-unit": "24px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(91, 95, 120)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-sub2": "18px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(102, 106, 133)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-ok": "34px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(44, 122, 91)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-title": "84px|800|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(26, 26, 26)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|1.68px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".sv-tsub": "28px|500|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(91, 95, 120)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|0.56px|none|all|block|static|visible|nowrap|start|normal|auto",
+   ".skin": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(243, 198, 165)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|inline|static|visible|normal|start|normal|auto",
+   ".hand": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|all|inline|static|visible|normal|start|normal|auto",
+   ".pop": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(0, 0, 0)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|opacity 0.7s 0.05s, transform 1s cubic-bezier(0.2, 1.1, 0.3, 1) 0.05s|inline|static|visible|normal|start|normal|auto",
+   ".co path": "16px|400|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|none|rgb(110, 118, 200)|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|stroke-dashoffset 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 1.1s|inline|static|visible|normal|start|normal|auto",
+   ".co text": "24px|700|\"Noto Sans KR\", \"Malgun Gothic\", system-ui, sans-serif|rgb(26, 26, 26)|rgb(60, 65, 112)|none|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|0px|rgb(26, 26, 26)|0px|0px|0px|normal|normal|none|opacity 0.5s 1.55s|block|static|visible|nowrap|start|normal|auto"
+  },
+  "errors": []
+ },
+ "orig_walk": {
+  "log": [
+   {
+    "kind": "ch",
+    "t": 4782,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 엄지·검지로 눌러 막기",
+     "2병 입구에 호스를 대고 그냥 받기",
+     "3콕부터 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 4970,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕이 열려 호스로 물이 나와요.\n먼저 무엇을 할까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 7542,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "눌러 막아야 옮기는 동안\n물이 새지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 10036,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스 끝을 병 입구에만 걸치기",
+     "2호스 끝을 병 바닥까지 넣기",
+     "3손가락 먼저 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 10231,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 10782,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "입구에서 떨어뜨려 받으면\n공기가 섞여 기포가 생겨요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 13683,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 16881,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 1,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "바닥부터 채워야\n공기와 섞이지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 19171,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스 끝을 물 위로 들기",
+     "3손가락 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 19378,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 병 바닥에 닿았어요.\n이제 물을 받으려면?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 20480,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 2,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "아직 물을 받지 않았어요.\n먼저 손가락을 풀어요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 21780,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 3,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "끝이 물 밖으로 나오면\n떨어지며 공기가 섞여요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 23119,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 3,
+     "busy": true,
+     "fill": 0.03997999999999957,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 잠긴 채 채워져\n공기와 닿지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 27469,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 3,
+     "busy": false,
+     "fill": 0.686639999999999,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1지금 호스 빼기",
+     "2살짝 넘친 것 확인",
+     "3콕 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 27665,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 3,
+     "busy": false,
+     "fill": 0.7166399999999991,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "물이 바닥부터 차올라요.\n언제까지 받을까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 28183,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 4,
+     "busy": false,
+     "fill": 0.8066199999999994,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "넘치기 전에 빼면 병이 덜 차고\n공기가 들어가요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 28723,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 4,
+     "busy": false,
+     "fill": 0.8899399999999993,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "아직 차는 중이에요.\n넘칠 때까지 지켜봐요.",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 29293,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 5,
+     "busy": false,
+     "fill": 0.9599399999999993,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "넘친 뒤 호스를 빼고 나서\n콕을 잠가요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 30369,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 0.714780000000003,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "먼저 넘친 것을 확인해요.",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 30872,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 5,
+     "busy": true,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "살짝 넘치게 받아야\n병 안에 공기가 남지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 32743,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 천천히 빼기",
+     "2마개 끼우기",
+     "3호스를 확 잡아 빼기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 32930,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "병이 가득 차 넘치고 있어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 37501,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 5,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "천천히 빼야\n수면이 흔들리지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 39571,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스를 병에 다시 넣기",
+     "3물통 콕 레버 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 39753,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "호스를 병에서 꺼냈어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 40527,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 6,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "호스에서 물이 계속 나와요.\n먼저 물을 멈춰요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 41742,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 7,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "다시 넣으면 출렁여\n기포가 생길 수 있어요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 43657,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 7,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕을 잠가 물을 멈췄어요.\n이제 마개 차례예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 48531,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 7,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "texts": [
+     "1물을 조금 따라 내고 끼우기",
+     "2마개를 수직으로 끼우기",
+     "3마개를 비스듬히 끼우기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 48739,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 7,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "text": "병이 가득 찬 채예요.\n마개는 어떻게 끼울까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 49634,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 8,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "text": "따라 내면 공기가 남아요.\n가득 찬 채로 끼워요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 51452,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 8,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -0.5664373815700969
+    },
+    "text": "넘친 물이 밀려 나오며\n닫혔어요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 54549,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 8,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "1세게 흔들어 보기",
+     "2확인하지 않고 다음 자리로",
+     "3병을 들어 기포 확인하기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 54733,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 8,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "마개를 끼웠어요.\n마지막으로 할 일은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 55234,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 9,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "흔들지 말고\n눈으로만 확인해요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 55854,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 10,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "기포가 있으면\n용존산소 값이 달라져요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 61132,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 10,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "기포가 없어야 녹아 있는\n산소량이 그대로예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 64831,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 10,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "②시약 넣기 · 다음 시안"
+    ],
+    "dis": [
+     true
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 65030,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 10,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.",
+    "cls": "on ok"
+   }
+  ],
+  "state": {
+   "step": 8,
+   "id": "end",
+   "miss": 10,
+   "busy": true,
+   "fill": 1,
+   "over": 0,
+   "lever": 1,
+   "pinch": 0,
+   "tipX": 1290,
+   "tipY": 600,
+   "stopDY": 0
+  },
+  "keys": "step,id,miss,busy,fill,over,lever,pinch,tipX,tipY,stopDY",
+  "end": {
+   "missText": "실수 10",
+   "stepName": "채수 완료",
+   "title": "채수 완료",
+   "tsub": "실수 10번 · 기포 없이 300 mL",
+   "cap": "잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.",
+   "capCls": "on ok",
+   "next": "②시약 넣기 · 다음 시안|disabled=true",
+   "prog": "done,done,done,done,done,done,done,done",
+   "demoOn": false
+  },
+  "head": {
+   "docTitle": "채수 모션그래픽 시안",
+   "brand": "용존산소 · ① 채수",
+   "aria": "채수 장면"
+  },
+  "scroll": {
+   "scrollH": 800,
+   "clientH": 800,
+   "bodyH": 800,
+   "scrollW": 1280,
+   "innerH": 800,
+   "innerW": 1280
+  },
+  "rec": [
+   [
+    "D1a",
+    1,
+    "(정답)",
+    "",
+    0
+   ],
+   [
+    "D1b",
+    1,
+    "입구에서 떨어뜨려 받으면\n공기가 섞여 기포가 생겨요.",
+    "on bad",
+    1
+   ],
+   [
+    "D1b",
+    0,
+    "(안내 복귀) 물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "on",
+    1
+   ],
+   [
+    "D1b",
+    2,
+    "(정답)",
+    "",
+    1
+   ],
+   [
+    "D1c",
+    1,
+    "아직 물을 받지 않았어요.\n먼저 손가락을 풀어요.",
+    "on bad",
+    2
+   ],
+   [
+    "D1c",
+    2,
+    "끝이 물 밖으로 나오면\n떨어지며 공기가 섞여요.",
+    "on bad",
+    3
+   ],
+   [
+    "D1c",
+    3,
+    "(정답)",
+    "",
+    3
+   ],
+   [
+    "D1d",
+    1,
+    "넘치기 전에 빼면 병이 덜 차고\n공기가 들어가요.",
+    "on bad",
+    4
+   ],
+   [
+    "D1d",
+    2,
+    "아직 차는 중이에요.\n넘칠 때까지 지켜봐요.",
+    "on",
+    4
+   ],
+   [
+    "D1d",
+    3,
+    "넘친 뒤 호스를 빼고 나서\n콕을 잠가요.",
+    "on bad",
+    5
+   ],
+   [
+    "D1d",
+    1,
+    "먼저 넘친 것을 확인해요.",
+    "on",
+    5
+   ],
+   [
+    "D1d",
+    2,
+    "(정답)",
+    "",
+    5
+   ],
+   [
+    "D1e",
+    1,
+    "(정답)",
+    "",
+    5
+   ],
+   [
+    "D1f",
+    1,
+    "호스에서 물이 계속 나와요.\n먼저 물을 멈춰요.",
+    "on bad",
+    6
+   ],
+   [
+    "D1f",
+    2,
+    "다시 넣으면 출렁여\n기포가 생길 수 있어요.",
+    "on bad",
+    7
+   ],
+   [
+    "D1f",
+    3,
+    "(정답)",
+    "",
+    7
+   ],
+   [
+    "D1g",
+    1,
+    "따라 내면 공기가 남아요.\n가득 찬 채로 끼워요.",
+    "on bad",
+    8
+   ],
+   [
+    "D1g",
+    2,
+    "(정답)",
+    "",
+    8
+   ],
+   [
+    "D1h",
+    1,
+    "흔들지 말고\n눈으로만 확인해요.",
+    "on bad",
+    9
+   ],
+   [
+    "D1h",
+    2,
+    "기포가 있으면\n용존산소 값이 달라져요.",
+    "on bad",
+    10
+   ],
+   [
+    "D1h",
+    3,
+    "(정답)",
+    "",
+    10
+   ]
+  ],
+  "errors": []
+ },
+ "new_walk": {
+  "log": [
+   {
+    "kind": "ch",
+    "t": 4748,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 엄지·검지로 눌러 막기",
+     "2병 입구에 호스를 대고 그냥 받기",
+     "3콕부터 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 4929,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕이 열려 호스로 물이 나와요.\n먼저 무엇을 할까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 7675,
+    "s": {
+     "step": 0,
+     "id": "D1a",
+     "miss": 0,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "눌러 막아야 옮기는 동안\n물이 새지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 10220,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스 끝을 병 입구에만 걸치기",
+     "2호스 끝을 병 바닥까지 넣기",
+     "3손가락 먼저 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 10418,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 0,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 11020,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "입구에서 떨어뜨려 받으면\n공기가 섞여 기포가 생겨요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 13879,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 17077,
+    "s": {
+     "step": 1,
+     "id": "D1b",
+     "miss": 1,
+     "busy": true,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "바닥부터 채워야\n공기와 섞이지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 19234,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스 끝을 물 위로 들기",
+     "3손가락 풀기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 19515,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 1,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 병 바닥에 닿았어요.\n이제 물을 받으려면?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 20914,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 2,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "아직 물을 받지 않았어요.\n먼저 손가락을 풀어요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 22040,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 3,
+     "busy": false,
+     "fill": 0,
+     "over": 0,
+     "lever": 0,
+     "pinch": 1,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "끝이 물 밖으로 나오면\n떨어지며 공기가 섞여요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 23507,
+    "s": {
+     "step": 2,
+     "id": "D1c",
+     "miss": 3,
+     "busy": true,
+     "fill": 0.04000000000000001,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "호스 끝이 잠긴 채 채워져\n공기와 닿지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 27576,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 3,
+     "busy": false,
+     "fill": 0.6866599999999993,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1지금 호스 빼기",
+     "2살짝 넘친 것 확인",
+     "3콕 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 27758,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 3,
+     "busy": false,
+     "fill": 0.7066599999999993,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "물이 바닥부터 차올라요.\n언제까지 받을까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 28281,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 4,
+     "busy": false,
+     "fill": 0.7966199999999999,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "넘치기 전에 빼면 병이 덜 차고\n공기가 들어가요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 28838,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 4,
+     "busy": false,
+     "fill": 0.8766399999999996,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "아직 차는 중이에요.\n넘칠 때까지 지켜봐요.",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 29370,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 5,
+     "busy": false,
+     "fill": 0.9499399999999998,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "넘친 뒤 호스를 빼고 나서\n콕을 잠가요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 30417,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 0.7332599999999985,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "먼저 넘친 것을 확인해요.",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 30901,
+    "s": {
+     "step": 3,
+     "id": "D1d",
+     "miss": 5,
+     "busy": true,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "살짝 넘치게 받아야\n병 안에 공기가 남지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 32777,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "texts": [
+     "1호스를 천천히 빼기",
+     "2마개 끼우기",
+     "3호스를 확 잡아 빼기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 32962,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 1,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1000,
+     "tipY": 762,
+     "stopDY": -170
+    },
+    "text": "병이 가득 차 넘치고 있어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 37320,
+    "s": {
+     "step": 4,
+     "id": "D1e",
+     "miss": 5,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "천천히 빼야\n수면이 흔들리지 않아요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 39508,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "texts": [
+     "1마개 끼우기",
+     "2호스를 병에 다시 넣기",
+     "3물통 콕 레버 잠그기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 39812,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 5,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "호스를 병에서 꺼냈어요.\n다음 동작은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 40433,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 6,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "호스에서 물이 계속 나와요.\n먼저 물을 멈춰요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 41960,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 7,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 0,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "다시 넣으면 출렁여\n기포가 생길 수 있어요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 44126,
+    "s": {
+     "step": 5,
+     "id": "D1f",
+     "miss": 7,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1150,
+     "tipY": 650,
+     "stopDY": -170
+    },
+    "text": "콕을 잠가 물을 멈췄어요.\n이제 마개 차례예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 48916,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 7,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "texts": [
+     "1물을 조금 따라 내고 끼우기",
+     "2마개를 수직으로 끼우기",
+     "3마개를 비스듬히 끼우기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 49110,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 7,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "text": "병이 가득 찬 채예요.\n마개는 어떻게 끼울까요?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 50126,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 8,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -170
+    },
+    "text": "따라 내면 공기가 남아요.\n가득 찬 채로 끼워요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 52080,
+    "s": {
+     "step": 6,
+     "id": "D1g",
+     "miss": 8,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": -0.26552107840927874
+    },
+    "text": "넘친 물이 밀려 나오며\n닫혔어요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 55093,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 8,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "1세게 흔들어 보기",
+     "2확인하지 않고 다음 자리로",
+     "3병을 들어 기포 확인하기"
+    ],
+    "dis": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 55279,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 8,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "마개를 끼웠어요.\n마지막으로 할 일은?",
+    "cls": "on"
+   },
+   {
+    "kind": "cap",
+    "t": 55773,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 9,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "흔들지 말고\n눈으로만 확인해요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 56369,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 10,
+     "busy": false,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "기포가 있으면\n용존산소 값이 달라져요.",
+    "cls": "on bad"
+   },
+   {
+    "kind": "cap",
+    "t": 61636,
+    "s": {
+     "step": 7,
+     "id": "D1h",
+     "miss": 10,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "기포가 없어야 녹아 있는\n산소량이 그대로예요.",
+    "cls": "on ok"
+   },
+   {
+    "kind": "ch",
+    "t": 65312,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 10,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "texts": [
+     "②시약 넣기 · 다음 시안"
+    ],
+    "dis": [
+     true
+    ]
+   },
+   {
+    "kind": "cap",
+    "t": 65528,
+    "s": {
+     "step": 8,
+     "id": "end",
+     "miss": 10,
+     "busy": true,
+     "fill": 1,
+     "over": 0,
+     "lever": 1,
+     "pinch": 0,
+     "tipX": 1290,
+     "tipY": 600,
+     "stopDY": 0
+    },
+    "text": "잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.",
+    "cls": "on ok"
+   }
+  ],
+  "state": {
+   "step": 8,
+   "id": "end",
+   "miss": 10,
+   "busy": true,
+   "fill": 1,
+   "over": 0,
+   "lever": 1,
+   "pinch": 0,
+   "tipX": 1290,
+   "tipY": 600,
+   "stopDY": 0
+  },
+  "keys": "step,id,miss,busy,fill,over,lever,pinch,tipX,tipY,stopDY",
+  "end": {
+   "missText": "실수 10",
+   "stepName": "채수 완료",
+   "title": "채수 완료",
+   "tsub": "실수 10번 · 기포 없이 300 mL",
+   "cap": "잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.",
+   "capCls": "on ok",
+   "next": "②시약 넣기 · 다음 시안|disabled=true",
+   "prog": "done,done,done,done,done,done,done,done",
+   "demoOn": false
+  },
+  "head": {
+   "docTitle": "채수 모션그래픽 시안",
+   "brand": "용존산소 · ① 채수",
+   "aria": "채수 장면"
+  },
+  "scroll": {
+   "scrollH": 800,
+   "clientH": 800,
+   "bodyH": 800,
+   "scrollW": 1280,
+   "innerH": 800,
+   "innerW": 1280
+  },
+  "rec": [
+   [
+    "D1a",
+    1,
+    "(정답)",
+    "",
+    0
+   ],
+   [
+    "D1b",
+    1,
+    "입구에서 떨어뜨려 받으면\n공기가 섞여 기포가 생겨요.",
+    "on bad",
+    1
+   ],
+   [
+    "D1b",
+    0,
+    "(안내 복귀) 물을 막았어요.\n호스 끝은 어디에 둘까요?",
+    "on",
+    1
+   ],
+   [
+    "D1b",
+    2,
+    "(정답)",
+    "",
+    1
+   ],
+   [
+    "D1c",
+    1,
+    "아직 물을 받지 않았어요.\n먼저 손가락을 풀어요.",
+    "on bad",
+    2
+   ],
+   [
+    "D1c",
+    2,
+    "끝이 물 밖으로 나오면\n떨어지며 공기가 섞여요.",
+    "on bad",
+    3
+   ],
+   [
+    "D1c",
+    3,
+    "(정답)",
+    "",
+    3
+   ],
+   [
+    "D1d",
+    1,
+    "넘치기 전에 빼면 병이 덜 차고\n공기가 들어가요.",
+    "on bad",
+    4
+   ],
+   [
+    "D1d",
+    2,
+    "아직 차는 중이에요.\n넘칠 때까지 지켜봐요.",
+    "on",
+    4
+   ],
+   [
+    "D1d",
+    3,
+    "넘친 뒤 호스를 빼고 나서\n콕을 잠가요.",
+    "on bad",
+    5
+   ],
+   [
+    "D1d",
+    1,
+    "먼저 넘친 것을 확인해요.",
+    "on",
+    5
+   ],
+   [
+    "D1d",
+    2,
+    "(정답)",
+    "",
+    5
+   ],
+   [
+    "D1e",
+    1,
+    "(정답)",
+    "",
+    5
+   ],
+   [
+    "D1f",
+    1,
+    "호스에서 물이 계속 나와요.\n먼저 물을 멈춰요.",
+    "on bad",
+    6
+   ],
+   [
+    "D1f",
+    2,
+    "다시 넣으면 출렁여\n기포가 생길 수 있어요.",
+    "on bad",
+    7
+   ],
+   [
+    "D1f",
+    3,
+    "(정답)",
+    "",
+    7
+   ],
+   [
+    "D1g",
+    1,
+    "따라 내면 공기가 남아요.\n가득 찬 채로 끼워요.",
+    "on bad",
+    8
+   ],
+   [
+    "D1g",
+    2,
+    "(정답)",
+    "",
+    8
+   ],
+   [
+    "D1h",
+    1,
+    "흔들지 말고\n눈으로만 확인해요.",
+    "on bad",
+    9
+   ],
+   [
+    "D1h",
+    2,
+    "기포가 있으면\n용존산소 값이 달라져요.",
+    "on bad",
+    10
+   ],
+   [
+    "D1h",
+    3,
+    "(정답)",
+    "",
+    10
+   ]
+  ],
+  "errors": []
+ },
+ "steps": [
+  {
+   "id": "D1d",
+   "mode": "look",
+   "s0": {
+    "step": 3,
+    "id": "D1d",
+    "miss": 0,
+    "busy": false,
+    "fill": 0.7033000000000001,
+    "over": 0,
+    "lever": 0,
+    "pinch": 0,
+    "tipX": 1000,
+    "tipY": 762,
+    "stopDY": -170
+   },
+   "prog": "done,done,done,now,,,,",
+   "s1": {
+    "step": 3,
+    "id": "D1d",
+    "miss": 0,
+    "busy": false,
+    "fill": 0.9832800000000005,
+    "over": 0,
+    "lever": 0,
+    "pinch": 0,
+    "tipX": 1000,
+    "tipY": 762,
+    "stopDY": -170
+   },
+   "errors": []
+  },
+  {
+   "id": "D1g",
+   "mode": "demo",
+   "s0": {
+    "step": 6,
+    "id": "D1g",
+    "miss": 0,
+    "busy": false,
+    "fill": 1,
+    "over": 0,
+    "lever": 1,
+    "pinch": 0,
+    "tipX": 1290,
+    "tipY": 600,
+    "stopDY": -170
+   },
+   "prog": "done,done,done,done,done,done,now,",
+   "end": {
+    "missText": "실수 0",
+    "stepName": "채수 완료",
+    "title": "채수 완료",
+    "tsub": "실수 0번 · 기포 없이 300 mL",
+    "cap": "한 번도 틀리지 않았어요.\n다음은 ② 시약 넣기.",
+    "capCls": "on ok",
+    "next": "②시약 넣기 · 다음 시안|disabled=true",
+    "prog": "done,done,done,done,done,done,done,done",
+    "demoOn": false
+   },
+   "log": [
+    {
+     "kind": "ch",
+     "t": 1509,
+     "s": {
+      "step": 6,
+      "id": "D1g",
+      "miss": 0,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": -170
+     },
+     "texts": [
+      "1물을 조금 따라 내고 끼우기",
+      "2마개를 수직으로 끼우기",
+      "3마개를 비스듬히 끼우기"
+     ],
+     "dis": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "kind": "cap",
+     "t": 1812,
+     "s": {
+      "step": 6,
+      "id": "D1g",
+      "miss": 0,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": -170
+     },
+     "text": "병이 가득 찬 채예요.\n마개는 어떻게 끼울까요?",
+     "cls": "on"
+    },
+    {
+     "kind": "cap",
+     "t": 4331,
+     "s": {
+      "step": 6,
+      "id": "D1g",
+      "miss": 0,
+      "busy": true,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": -0.16929695254697208
+     },
+     "text": "넘친 물이 밀려 나오며\n닫혔어요.",
+     "cls": "on ok"
+    },
+    {
+     "kind": "ch",
+     "t": 7401,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 0,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "texts": [
+      "1세게 흔들어 보기",
+      "2확인하지 않고 다음 자리로",
+      "3병을 들어 기포 확인하기"
+     ],
+     "dis": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "kind": "cap",
+     "t": 7594,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 0,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "마개를 끼웠어요.\n마지막으로 할 일은?",
+     "cls": "on"
+    },
+    {
+     "kind": "cap",
+     "t": 14005,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 0,
+      "busy": true,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "기포가 없어야 녹아 있는\n산소량이 그대로예요.",
+     "cls": "on ok"
+    },
+    {
+     "kind": "ch",
+     "t": 17684,
+     "s": {
+      "step": 8,
+      "id": "end",
+      "miss": 0,
+      "busy": true,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "texts": [
+      "②시약 넣기 · 다음 시안"
+     ],
+     "dis": [
+      true
+     ]
+    },
+    {
+     "kind": "cap",
+     "t": 17918,
+     "s": {
+      "step": 8,
+      "id": "end",
+      "miss": 0,
+      "busy": true,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "한 번도 틀리지 않았어요.\n다음은 ② 시약 넣기.",
+     "cls": "on ok"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "id": "D1h",
+   "mode": "key",
+   "s0": {
+    "step": 7,
+    "id": "D1h",
+    "miss": 0,
+    "busy": false,
+    "fill": 1,
+    "over": 0,
+    "lever": 1,
+    "pinch": 0,
+    "tipX": 1290,
+    "tipY": 600,
+    "stopDY": 0
+   },
+   "prog": "done,done,done,done,done,done,done,now",
+   "n": 8,
+   "end": {
+    "missText": "실수 2",
+    "stepName": "채수 완료",
+    "title": "채수 완료",
+    "tsub": "실수 2번 · 기포 없이 300 mL",
+    "cap": "잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.",
+    "capCls": "on ok",
+    "next": "②시약 넣기 · 다음 시안|disabled=true",
+    "prog": "done,done,done,done,done,done,done,done",
+    "demoOn": false
+   },
+   "log": [
+    {
+     "kind": "ch",
+     "t": 1494,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 0,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "texts": [
+      "1세게 흔들어 보기",
+      "2확인하지 않고 다음 자리로",
+      "3병을 들어 기포 확인하기"
+     ],
+     "dis": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "kind": "cap",
+     "t": 1672,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 0,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "마개를 끼웠어요.\n마지막으로 할 일은?",
+     "cls": "on"
+    },
+    {
+     "kind": "cap",
+     "t": 2105,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 1,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "흔들지 말고\n눈으로만 확인해요.",
+     "cls": "on bad"
+    },
+    {
+     "kind": "cap",
+     "t": 2637,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 2,
+      "busy": false,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "기포가 있으면\n용존산소 값이 달라져요.",
+     "cls": "on bad"
+    },
+    {
+     "kind": "cap",
+     "t": 7615,
+     "s": {
+      "step": 7,
+      "id": "D1h",
+      "miss": 2,
+      "busy": true,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "기포가 없어야 녹아 있는\n산소량이 그대로예요.",
+     "cls": "on ok"
+    },
+    {
+     "kind": "ch",
+     "t": 11315,
+     "s": {
+      "step": 8,
+      "id": "end",
+      "miss": 2,
+      "busy": true,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "texts": [
+      "②시약 넣기 · 다음 시안"
+     ],
+     "dis": [
+      true
+     ]
+    },
+    {
+     "kind": "cap",
+     "t": 11533,
+     "s": {
+      "step": 8,
+      "id": "end",
+      "miss": 2,
+      "busy": true,
+      "fill": 1,
+      "over": 0,
+      "lever": 1,
+      "pinch": 0,
+      "tipX": 1290,
+      "tipY": 600,
+      "stopDY": 0
+     },
+     "text": "잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.",
+     "cls": "on ok"
+    }
+   ],
+   "errors": []
+  }
+ ],
+ "mismatch": []
+}

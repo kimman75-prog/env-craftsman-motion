@@ -1,0 +1,70 @@
+# motion_format — 모션그래픽 공통 엔진 + 파트별 장면
+
+`motion_sampling`(① 채수 시안)을 「공통 엔진 + 장면 파일」로 나눈 판. 동작·모양은 시안과 같다.
+`index.html` 을 그대로 열면 된다(file://, 빌드 없음).
+
+```
+index.html              셸(위 띠·진행 막대·무대 SVG 바탕·자막 자리·보기 자리·시연 보기/처음부터)
+css/engine.css          공통 스타일      css/scenes/<장면>.css   장면 고유 스타일
+js/engine.js            공통 엔진        js/scenes/<장면>.js     장면(그림·상태·단계)
+_qa/compare.py          원본 대 새 판 비교(Playwright)
+```
+
+주소: `?step=D1d` 그 단계부터 · `?demo` 시연 보기 켠 채 시작 · `?scene=<id>` 장면 고르기(검사용 바로 가기) ·
+`?run=4,5,7` 파트 번호 순서로 진행 · `?unlock` 첫 연습 잠금 풀기(검사·녹화용). 주소가 없으면 시작 화면(intro).
+`?step=` 만 있으면 처음 등록된 장면(채수)의 그 단계.
+
+## 시작 화면 · 박스 메뉴 · 진행 순서 (`js/menu.js` · `css/menu.css`, 확정 시안 menu_mockups B)
+
+- 시작 화면(intro): 제목·방법·출처(문구는 `intro.js` 의 `SRC` 한 곳) 아래에 단추 3개 —
+  「전체 진행(1–9)」 `?run=1,…,9` · 「실험 진행(4–9)」 `?run=4,…,9` · 「골라서 진행」 박스 메뉴(2×3, 파트 4–9).
+- 박스 메뉴: 박스를 누르면 그 파트만(`?run=n`), 체크 뒤 아래 띠 「고른 것 진행(n개)」 · 「전체 선택」 · 「실험 진행(4–9)」. Esc · 「← 처음으로」로 닫음.
+  장면이 등록되지 않은 파트는 박스가 꺼지고 부제가 「준비 중」. 높이가 모자라면 그림 축소 → 부제 숨김(scale 쓰지 않음).
+- 진행 순서(큐): 장면이 끝나면 「다음」 단추가 큐의 다음 파트 장면으로(주소 유지), 큐 마지막이면 「처음으로」. 등록 안 된 파트는 건너뜀.
+  시연 보기(`?demo`) 중이면 끝 화면 2.5초 뒤 저절로 이어짐(demo 유지). 파트 번호 ↔ 장면은 장면의 `part` 필드로 찾는다.
+- 첫 한 번은 순서대로: `localStorage['lab2d_practice_done']` 가 없으면 「실험 진행」「골라서 진행」이 꺼지고 「전체 진행을 한 번 마치면 열려요」.
+  파트 3(번호표·대기)이 끝나면 저장. `?unlock` 이면 바로 열림.
+- 엔진과의 연결 고리는 `window.MGFlow`(`pick` 처음 장면 · `boot` 시작 화면 세우기 · `after` 끝난 뒤 「다음」 결정) 하나. 단계 번호 목차는 없앰.
+- 검사: `_qa/verify_menu.py`(`verify_toc.py` 는 목차가 없어져 쓰지 않음).
+점검: `window.__mg.state()` → `step,id,miss,busy` + 장면의 `inspect()` 값. `__mg.steps()` 단계 id 목록.
+
+## 새 파트 장면을 추가하는 법
+
+1. `js/scenes/<이름>.js` 를 하나 만든다(`sampling.js` 를 본으로). 안에서 `MG.scene({...})` 을 한 번 부른다.
+2. `index.html` 끝에 `<script src="js/scenes/<이름>.js"></script>` 한 줄(엔진 뒤). 고유 스타일이 있으면 `css/scenes/<이름>.css` 한 줄.
+3. `index.html?scene=<id>` 로 연다. 앞 파트의 `next.scene` 에 이 id 를 적으면 끝 화면의 「다음」 버튼이 켜진다.
+
+엔진이 주는 도구: `MG.tween(obj, key, to, 초, ease)` · `MG.wait(ms)` · `MG.until(fn)` · `MG.later(fn, ms)`(다시 시작하면 무효) ·
+`MG.say(문구, 'ok'|'bad')` · `MG.camTo(이름, 초)` · `MG.ease.io/out/sb/back` · `MG.el(id)`
+
+## MG.scene 에 넘기는 장면 객체
+
+| 필드 | 뜻 |
+|---|---|
+| `id` · `docTitle` · `brand` · `label` | 장면 id · 문서 제목 · 위 띠 글 · SVG aria-label |
+| `defs` · `svg` | 장면 고유 `<defs>` 내용 · 장면 그림(문자열). 엔진이 공통 defs 뒤와 `<g id="scene">` 에 넣는다 |
+| `cams` · `home` | 카메라 이름 → 피사체 상자 `[x0,y0,x1,y1]`(자막 띠는 엔진이 비움) · 여는 화면 카메라 |
+| `title` | `{x, y, h, sub}` 여는 제목 자리와 문구 |
+| `done` | `{label, sub(miss), say(miss)}` 끝 화면 제목 · 부제 · 자막 |
+| `next` | `{k, t, scene?}` 끝 화면의 다음 버튼(`scene` 이 등록돼 있을 때만 눌림) |
+| `mount()` | 그림이 들어간 직후 한 번(고정 path 넣기, 요소 찾아 두기) |
+| `fresh()` | 상태를 처음 값으로(처음부터·시작 때마다) |
+| `render(dt)` | 매 프레임 상태 → 그림. viewBox·배경 시차·제목은 엔진 몫 |
+| `outro()` | 끝난 뒤 정리 움직임(Promise). 없으면 `home` 카메라로만 돌아감 |
+| `inspect()` | `__mg.state()` 에 합쳐질 장면 값 |
+| `steps` | 단계 배열(아래) |
+
+## 단계 객체
+
+| 필드 | 뜻 |
+|---|---|
+| `id` · `name` | 단계 ID(게임 원본과 같게, `?step=` 에 씀) · 이름 |
+| `cam` | 이 단계의 카메라 이름 |
+| `guide` | 안내 자막(두 줄, `\n`) |
+| `ch` | 보기 3개 `{t, ok:true}` / `{t, bad:'이유'}` / `{t, guard(){ return {bad} \| {info} \| null }}`. 정답 자리는 단계마다 다르게 |
+| `enter()` | (선택) 카메라가 옮겨 가는 동안 할 준비 움직임(Promise) |
+| `run()` | 정답을 골랐을 때의 움직임(Promise). 끝나면 다음 단계 |
+| `demoWait()` | (선택) 시연 보기가 정답을 누르기 전에 기다릴 조건 |
+| `setup()` | `?step=` 으로 바로 들어올 때의 시작 상태 만들기(`fresh()` 뒤에 불림, 앞 단계들이 끝난 모습) |
+
+규칙: 오답 = 빨강 이유 자막 + 감점(`miss`) + 2.8초 뒤 안내 복귀, `info` 는 감점 없음. 문구·정답·순서는 게임 원본과 같게.

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>채수 모션그래픽 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="brand-k">환경기능사 실기</span><span class="brand-t">용존산소 · ① 채수</span></div>
+    <ol id="prog" aria-label="진행"></ol>
+    <div class="meta"><span id="stepName"></span><span class="sep"></span><span id="miss">실수 0</span></div>
+  </header>
+
+  <main id="stage">
+    <svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="채수 장면">
+      <defs>
+        <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfe"/><stop offset="1" stop-color="#eef0fb"/></linearGradient>
+        <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe4f6"/><stop offset="1" stop-color="#6fb6de"/></linearGradient>
+        <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#e9ecfa" stop-opacity=".18"/><stop offset="1" stop-color="#c9cdef" stop-opacity=".45"/></linearGradient>
+        <linearGradient id="gTank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceefa"/></linearGradient>
+        <filter id="fSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3d4280" flood-opacity=".12"/></filter>
+        <filter id="fShS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3d4280" flood-opacity=".18"/></filter>
+        <clipPath id="cBottle"><path id="bottleClipPath" d=""/></clipPath>
+        <clipPath id="cWater"><path id="waterClip" d=""/></clipPath>
+        <mask id="mPinch" maskUnits="userSpaceOnUse" x="-800" y="-600" width="3200" height="2100"><rect x="-800" y="-600" width="3200" height="2100" fill="#fff"/><rect id="pinchCut" x="-16" y="-20" width="32" height="40" fill="#000" opacity="0"/></mask>
+        <pattern id="pDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#c9cdec" opacity=".55"/></pattern>
+      </defs>
+
+      <!-- 바탕 -->
+      <rect x="-800" y="-600" width="3200" height="2100" fill="url(#gBg)"/>
+      <g id="bgDots"><rect x="-800" y="-600" width="3200" height="2100" fill="url(#pDots)" opacity=".7"/></g>
+      <g id="bgPar"><circle cx="1320" cy="180" r="260" fill="#e6e8f8" opacity=".55"/>
+      <circle cx="210" cy="760" r="180" fill="#e6e8f8" opacity=".45"/>
+      <circle cx="760" cy="60" r="90" fill="#e6e8f8" opacity=".5"/></g>
+      <line x1="-800" y1="800" x2="2400" y2="800" stroke="#d6d9f0" stroke-width="3"/>
+
+      <!-- 선반 + 물통 -->
+      <g id="tankG" class="pop" style="--d:.05s">
+        <rect x="110" y="268" width="380" height="14" rx="7" fill="#cfd3ec"/>
+        <path d="M150 282 L150 330 L200 282 Z M450 282 L450 330 L400 282 Z" fill="#cfd3ec"/>
+        <g filter="url(#fSh)">
+          <rect x="150" y="62" width="270" height="206" rx="34" fill="url(#gTank)" stroke="#c4c8e8" stroke-width="3"/>
+          <path id="tankWater" d="M153 140 L417 140 L417 234 Q417 265 386 265 L184 265 Q153 265 153 234 Z" fill="url(#gWater)" opacity=".45"/>
+          <path id="tankSurf" d="M153 140 L417 140" stroke="#6fb6de" stroke-width="3" opacity=".6"/>
+          <rect x="230" y="38" width="110" height="32" rx="10" fill="#6e76c8"/>
+        </g>
+        <text x="285" y="118" class="sv-lbl" text-anchor="middle">증류수</text>
+        <text x="285" y="214" class="sv-sub" text-anchor="middle">사이펀 물통</text>
+        <rect x="418" y="220" width="40" height="24" rx="6" fill="#aab0d4"/>
+        <g id="lever"><rect x="436" y="203" width="74" height="16" rx="8"/><circle cx="440" cy="211" r="11" fill="#fff" stroke="#8d93c4" stroke-width="3"/><g id="lvHand" opacity="0" filter="url(#fShS)" transform="translate(514 211) scale(.85) translate(-500 -211)"><rect x="512" y="150" width="70" height="96" rx="24" fill="#fff" stroke="#c9cdec" stroke-width="3" transform="rotate(-25 547 198)"/><path d="M478 186 C500 176 528 182 532 204 C536 226 520 240 498 238 C482 236 470 226 470 210 C470 198 472 190 478 186 Z" class="skin"/><path d="M482 218 q7 6 14 0 M500 222 q7 6 14 0" fill="none" stroke="#dc9f7b" stroke-width="2.5" stroke-linecap="round"/></g></g>
+      </g>
+
+      <ellipse cx="1010" cy="806" rx="230" ry="12" fill="#3d4280" opacity=".08"/>
+      <!-- 수조(뒤) -->
+      <g id="basinBack" class="pop" style="--d:.35s">
+        <rect x="820" y="690" width="380" height="110" rx="16" fill="#e3e8f8" opacity=".85"/>
+        <rect id="basinWater" x="826" y="760" width="368" height="38" rx="10" fill="url(#gWater)" opacity=".75"/>
+        <ellipse id="ripL" cx="884" cy="760" rx="10" ry="2" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0"/><ellipse id="ripR" cx="1116" cy="760" rx="10" ry="2" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0"/>
+      </g>
+
+      <!-- BOD병: 물 -->
+      <g id="bwG" class="pop" style="--d:.25s"><g id="bwFlip">
+        <g clip-path="url(#cBottle)"><path id="water" d="" fill="url(#gWater)"/><path id="surf" d="" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".8"/></g>
+        <ellipse id="dome" cx="1000" cy="478" rx="44" ry="0" fill="#bfe4f6" stroke="#7fbfe3" stroke-width="2"/>
+      </g></g>
+
+      <!-- 손(뒤: 엄지) -->
+      <g id="handBack" class="hand" filter="url(#fShS)"><g class="hf"><g id="thumb"><path d="M-15 0 C-16 30 -13 60 -8 72 C-4 80 8 80 11 72 C16 60 17 30 16 0 Z" class="skin"/><ellipse cx="1.5" cy="66" rx="4.5" ry="6.5" fill="#fbe3d3"/></g></g></g>
+
+      <!-- 호스 -->
+      <g id="hoseG" class="pop" style="--d:.45s">
+      <g id="hoseInner" mask="url(#mPinch)">
+        <path id="hoseOut" d="" fill="none" stroke="#c97b4f" stroke-width="26" stroke-linecap="round"/>
+        <path id="hoseIn" d="" fill="none" stroke="#eca274" stroke-width="18" stroke-linecap="round"/>
+        <path id="hoseHi" d="" fill="none" stroke="#f9d2b4" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+        <path id="hoseFlow" d="" fill="none" stroke="#dff2fc" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 6" pathLength="100" opacity="0"/>
+        <path id="stream" d="" fill="none" stroke="#8fcbec" stroke-width="9" stroke-linecap="round" stroke-dasharray="18 10" opacity="0"/>
+      </g>
+      <g id="pinchSeg" opacity="0"><path id="psOut" d="" fill="#c97b4f"/><path id="psIn" d="" fill="#eca274"/></g>
+      </g>
+      <g id="wetG" clip-path="url(#cWater)"><path id="hoseWet" d="" fill="none" stroke="#bfe4f6" stroke-width="26" stroke-linecap="round" opacity=".3" transform="translate(2 0)"/></g>
+
+      <!-- BOD병: 유리·넘침·마개 -->
+      <g id="bgG" class="pop" style="--d:.25s"><g id="bgFlip">
+        <g id="spillL" opacity="0"><path d="M952 478 L958 489 L958 520 C954 548 888 558 885 606" fill="none" stroke="#9fd3ef" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path class="sflow" d="M952 478 L958 489 L958 520 C954 548 888 558 885 606" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 18" opacity=".9"/></g>
+        <g id="spillR" opacity="0"><path d="M1048 478 L1042 489 L1042 520 C1046 548 1112 558 1115 606" fill="none" stroke="#9fd3ef" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path class="sflow" d="M1048 478 L1042 489 L1042 520 C1046 548 1112 558 1115 606" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 18" opacity=".9"/></g>
+        <path id="glass" d="" fill="url(#gGlass)" stroke="#8f97cf" stroke-width="3.5" stroke-linejoin="round"/>
+        <path id="glassIn" d="" fill="none" stroke="#ffffff" stroke-width="2" opacity=".55" transform="translate(1000 630) scale(.962 .986) translate(-1000 -630)"/>
+        <ellipse cx="1000" cy="772" rx="100" ry="6" fill="none" stroke="#8f97cf" stroke-width="1.5" opacity=".35"/>
+        <path d="M904 640 L904 742" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+        <path d="M972 498 L972 520" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <path d="M962 485 Q1000 478 1038 485" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+        <g id="stopper" opacity="0">
+          <path d="M967 478 L1033 478 L1027 526 L973 526 Z" fill="#eef1fb" stroke="#8f97cf" stroke-width="3" opacity=".95"/>
+          <rect x="956" y="446" width="88" height="34" rx="14" fill="#f4f5fd" stroke="#8f97cf" stroke-width="3"/>
+          <path d="M970 456 L990 456" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </g></g>
+
+      <!-- 수조(앞 테) -->
+      <g class="pop" style="--d:.35s">
+        <rect id="basinWaterF" x="826" y="760" width="368" height="38" rx="10" fill="url(#gWater)" opacity=".28"/>
+        <line id="basinSurf" x1="828" y1="760" x2="1192" y2="760" stroke="#ffffff" stroke-width="1.5" opacity=".85"/>
+        <g id="bottleRip" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"><path id="brL" d=""/><path id="brR" d=""/></g>
+        <rect x="820" y="690" width="380" height="110" rx="16" fill="none" stroke="#b9c0e4" stroke-width="3"/>
+        <rect x="820" y="784" width="380" height="16" rx="8" fill="#d5daf2" opacity=".7"/>
+      </g>
+
+      <!-- 손(앞) -->
+      <g id="handFront" class="hand" filter="url(#fShS)"><g class="hf">
+        <rect x="20" y="-270" width="96" height="132" rx="28" fill="#ffffff" stroke="#c9cdec" stroke-width="3" transform="rotate(18 68 -150)"/>
+        <rect x="30" y="-170" width="92" height="20" rx="10" fill="#e0e3f3" transform="rotate(18 68 -150)"/>
+        <path d="M8 -150 C40 -166 100 -160 110 -124 C118 -96 104 -64 76 -60 C58 -57 40 -60 26 -66 C10 -74 2 -94 2 -116 C2 -134 0 -146 8 -150 Z" class="skin"/>
+        <path d="M34 -72 q9 7 18 0 M58 -68 q9 7 18 0 M82 -74 q8 6 15 -1" fill="none" stroke="#dc9f7b" stroke-width="3" stroke-linecap="round"/>
+        <g id="index"><path d="M-13 -100 C-14 -64 -12 -32 -8 -15 C-6 -6 8 -6 10 -15 C14 -32 17 -64 17 -100 Z" class="skin"/><ellipse cx="1.5" cy="-21" rx="4.5" ry="6.5" fill="#fbe3d3"/></g>
+        <g id="squeeze" opacity="0" stroke="#6e76c8" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M-40 -6 l-16 -8"/><path d="M-42 10 l-17 6"/><path d="M40 -6 l16 -8"/><path d="M42 10 l17 6"/>
+        </g>
+      </g></g>
+
+      <g id="holdHands" opacity="0" filter="url(#fShS)">
+        <g>
+          <rect x="1140" y="380" width="140" height="86" rx="28" fill="#fff" stroke="#c9cdec" stroke-width="3"/>
+          <rect x="1136" y="386" width="16" height="74" rx="8" fill="#e0e3f3"/>
+          <path d="M1100 388 Q1150 382 1156 412 L1156 448 Q1150 470 1112 468 Q1088 464 1088 430 Q1088 394 1100 388 Z" class="skin"/>
+          <path d="M1108 394 L1056 395.5 C1046 395.5 1046 412.5 1056 412.5 L1108 414 Z" class="skin"/><path d="M1108 416 L1052 417.5 C1042 417.5 1042 434.5 1052 434.5 L1108 436 Z" class="skin"/><path d="M1106 439 L1062 440.4 C1052 440.4 1052 455.6 1062 455.6 L1106 457 Z" class="skin"/>
+          <path d="M1052 404 q0 0 0 0 M1060 396 v16 M1062 418 v16 M1068 440 v15" fill="none" stroke="#dc9f7b" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(32.6 2) rotate(-20 1000 600)">
+          <rect x="952" y="578" width="98" height="52" rx="24" fill="#fff" stroke="#c9cdec" stroke-width="3"/>
+          <path d="M968 556 Q1000 546 1032 556 Q1044 576 1030 598 Q1000 606 970 598 Q956 576 968 556 Z" class="skin"/>
+          <path d="M986 572 L987.5 516 C987.5 502 1014.5 502 1014.5 516 L1016 572 Z" class="skin"/><ellipse cx="1001" cy="514" rx="5" ry="7" fill="#fbe3d3"/>
+        </g>
+      </g>
+      <!-- 튀는 물방울 -->
+      <g id="parts"></g>
+
+      <!-- 부피 표시 -->
+      <g id="vol" opacity="0">
+        <text id="volN" x="1236" y="600" class="sv-num" text-anchor="end">0</text>
+        <text x="1246" y="600" class="sv-unit">mL</text>
+        <text id="volS" x="1246" y="634" class="sv-sub2" text-anchor="end">/ 300 mL</text>
+      </g>
+
+      <!-- 기포 확인 -->
+      <g id="lens" opacity="0">
+        <circle cx="0" cy="0" r="62" fill="#ffffff" fill-opacity=".22" stroke="#6e76c8" stroke-width="7"/>
+        <path d="M-30 -30 A42 42 0 0 1 10 -42" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <rect x="42" y="38" width="22" height="78" rx="11" fill="#6e76c8" transform="rotate(-45 53 77)"/>
+      </g>
+      <g id="okG" opacity="0" transform="translate(70 -60)">
+        <circle cx="1240" cy="400" r="46" fill="#ffffff" stroke="#2c7a5b" stroke-width="5" filter="url(#fShS)"/>
+        <path id="okPath" d="M1218 400 L1234 418 L1264 384" fill="none" stroke="#2c7a5b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <text x="1300" y="412" class="sv-ok">기포 없음</text>
+      </g>
+
+      <!-- 부르는 말(콜아웃) -->
+      <g id="callouts">
+        <g class="co" style="--d:1.1s"><path d="M420 110 L520 72 L640 72" pathLength="1"/><text x="530" y="60">증류수 물통</text></g>
+        <g class="co" style="--d:1.3s"><path d="M470 204 L560 160 L620 160" pathLength="1"/><text x="570" y="148">콕 (열림)</text></g>
+        <g class="co" style="--d:1.5s"><path d="M700 330 L760 250 L880 250" pathLength="1"/><text x="770" y="238">고무호스</text></g>
+        <g class="co" style="--d:1.7s"><path d="M1112 620 L1250 540 L1400 540" pathLength="1"/><text x="1260" y="528">BOD병 300 mL</text></g>
+        <g class="co" style="--d:1.9s"><path d="M1200 740 L1300 700 L1420 700" pathLength="1"/><text x="1310" y="688">수조</text></g>
+      </g>
+
+      <!-- 제목 -->
+      <g id="title" opacity="0">
+        <text x="1040" y="176" class="sv-title">① 채수</text>
+        <text x="1044" y="226" class="sv-tsub">사이펀으로 BOD병에 시료 받기</text>
+      </g>
+    </svg>
+    <div id="cap" aria-live="polite"><span id="capT"></span></div>
+  </main>
+
+  <footer id="bar">
+    <div id="choices" role="group" aria-label="동작 고르기"></div>
+    <div class="tools">
+      <button id="btnDemo" class="tl" type="button">시연 보기</button>
+      <button id="btnRe" class="tl" type="button">처음부터</button>
+    </div>
+  </footer>
+</div>
+<script src="js/motion.js"></script>
+</body>
+</html>

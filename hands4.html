@@ -1,0 +1,219 @@
+<title>필러 쥔 손 네 가지</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<style>
+/* Layout: 2×2 plates of the same anatomical grip, each rendered in a different hand technique — single parchment look */
+:root{--bg:#efe6d4;--plate:#f7f0e1;--ink:#4b3424;--muted:#7a5c3c;--line:#d4c09c;--red:#b8382b;
+  --serif:"Gowun Batang","Noto Serif KR",serif;--hand:"Nanum Pen Script","Gowun Batang",serif;--roman:"Cormorant Garamond","Gowun Batang",serif;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:22px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0 0 6px;font-size:clamp(20px,2.6vw,26px);text-wrap:balance}
+.sub{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.6;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--plate);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+svg{display:block;width:100%;height:auto}
+figcaption{display:flex;gap:12px;align-items:baseline;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.n{font-family:var(--roman);font-style:italic;font-size:26px;color:var(--red);min-width:1.4em}
+.t{font-weight:700;font-size:16px}.d{color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.ctrl{margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:9px;border:1.5px solid var(--ink);background:#f6ecd4;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<div class="wrap">
+  <h1>필러를 쥔 오른손 — 네 가지 그리기</h1>
+  <p class="sub">같은 자세(네 손가락이 고무구를 감싸고, 엄지가 위의 A 밸브를 누름)를 손가락 마디 길이·굵기·관절 각도를 실제 손 비율로 잡아 네 가지 방식으로 그렸습니다. 엄지가 A를 눌렀다 떼며 고무구가 살짝 눌립니다.</p>
+  <div class="ctrl"><button id="pp" type="button">멈춤</button></div>
+  <div class="grid" id="g"></div>
+</div>
+<script>
+(function(){
+const f=v=>v.toFixed(1);
+const rad=a=>a*Math.PI/180;
+function crs(P,n){const p=[P[0],...P,P[P.length-1]],o=[];
+  for(let i=1;i<p.length-2;i++){for(let s=0;s<n;s++){const t=s/n,t2=t*t,t3=t2*t,a=p[i-1],b=p[i],c=p[i+1],d=p[i+2];
+    o.push([0,1].map(k=>.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(-a[k]+3*b[k]-3*c[k]+d[k])*t3)));}}
+  o.push(P[P.length-1]);return o;}
+function chain(start,angles,lens){const J=[start];let p=start;angles.forEach((a,i)=>{p=[p[0]+Math.cos(rad(a))*lens[i],p[1]+Math.sin(rad(a))*lens[i]];J.push(p);});return J;}
+// limb outline from joints + widths at joints; returns geometry
+function limb(J,W,opts={}){
+  const back=[J[0][0]-(J[1][0]-J[0][0])*.25,J[0][1]-(J[1][1]-J[0][1])*.25];
+  const P=[back,...J];const Wj=[W[0],...W];
+  const S=7,C=crs(P,S),n=C.length;
+  const wAt=i=>{const seg=Math.min(P.length-2,Math.floor(i/S)),t=(i-seg*S)/S;return Wj[seg]+(Wj[seg+1]-Wj[seg])*t;};
+  const L=[],R=[],D=[],Wd=[];
+  for(let i=0;i<n;i++){const a=C[Math.max(0,i-1)],b=C[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
+    let w=wAt(i)/2;
+    // joint bulges (PIP, DIP)
+    for(let j=2;j<P.length-1;j++){const k=j*S;w*=1+.06*Math.exp(-(((i-k)/2.2)**2));}
+    D.push([dx,dy]);Wd.push(w);L.push([C[i][0]-dy*w,C[i][1]+dx*w]);R.push([C[i][0]+dy*w,C[i][1]-dx*w]);}
+  const e=C[n-1],[dx,dy]=D[n-1],we=Wd[n-1];
+  let d=`M${f(L[0][0])},${f(L[0][1])}`;for(let i=1;i<n;i++)d+=` L${f(L[i][0])},${f(L[i][1])}`;
+  d+=` C${f(L[n-1][0]+dx*we*1.05)},${f(L[n-1][1]+dy*we*1.05)} ${f(e[0]+dx*we*1.1-dy*we*.55)},${f(e[1]+dy*we*1.1+dx*we*.55)} ${f(e[0]+dx*we*1.1)},${f(e[1]+dy*we*1.1)}`;
+  d+=` C${f(e[0]+dx*we*1.1+dy*we*.55)},${f(e[1]+dy*we*1.1-dx*we*.55)} ${f(R[n-1][0]+dx*we*1.05)},${f(R[n-1][1]+dy*we*1.05)} ${f(R[n-1][0])},${f(R[n-1][1])}`;
+  for(let i=n-2;i>=0;i--)d+=` L${f(R[i][0])},${f(R[i][1])}`;d+='Z';
+  // nail on distal segment
+  const ang=Math.atan2(dy,dx)*180/Math.PI;const sh=opts.nailShift||0;
+  const ncx=e[0]-dx*we*.15-dy*we*sh, ncy=e[1]-dy*we*.15+dx*we*sh;
+  const nail={cx:ncx,cy:ncy,rx:we*.95,ry:we*.66,ang};
+  // knuckle wrinkles at PIP & DIP
+  const wr=[];for(let j=2;j<P.length-1;j++){const k=j*S,c=C[k],[ux,uy]=D[k],w=Wd[k];
+    for(let q=-1;q<=1;q++){const o=q*2.6;const a=[c[0]+ux*o-uy*w*.45,c[1]+uy*o+ux*w*.45],b2=[c[0]+ux*o+uy*w*.45,c[1]+uy*o-ux*w*.45],m2=[c[0]+ux*(o+2.2),c[1]+uy*(o+2.2)];
+      wr.push(`M${f(a[0])},${f(a[1])} Q${f(m2[0])},${f(m2[1])} ${f(b2[0])},${f(b2[1])}`);}}
+  return {d,C,L,R,D,Wd,nail,wr,n};
+}
+function blob(P){const n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];const s=m(P[n-1],P[0]);
+  let d=`M${f(s[0])},${f(s[1])}`;for(let i=0;i<n;i++){const q=m(P[i],P[(i+1)%n]);d+=` Q${f(P[i][0])},${f(P[i][1])} ${f(q[0])},${f(q[1])}`;}return d+'Z';}
+const sidePath=(g,A,k,from=2,to)=>{to=to??g.n;let s='';for(let i=from;i<to;i++){const c=g.C[i],p=A[i];s+=(s?' L':'M')+f(c[0]+(p[0]-c[0])*k)+','+f(c[1]+(p[1]-c[1])*k);}return s;};
+
+// ----- the pose (bulb centre 0,0, radius 52) -----
+const FING=[ // MCP, angles, lengths, widths(MCP,PIP,DIP,tip)
+ {m:[52,-18],a:[195,165,138],l:[34,20,12],w:[18,15.5,13.5,11.5]},
+ {m:[58,3],a:[189,160,132],l:[38,22,13],w:[19,16.5,14,12]},
+ {m:[57,23],a:[183,154,126],l:[35,20,12],w:[17.5,15,13,11]},
+ {m:[50,41],a:[176,146,118],l:[27,16,10],w:[15,13,11.5,9.5]}];
+function pose(p){
+  const sq=p; const rx=52*(1-.1*sq), ry=52*(1-.16*sq);
+  const fingers=FING.map((F,j)=>{const m=[F.m[0]-4*sq,F.m[1]*(ry/52)];return limb(chain(m,F.a.map(a=>a+(j<2?-2:0)*sq),F.l),F.w);});
+  const top=-ry-6;
+  const thumbJ=[[108,-4],[84,-38+2*sq],[52,top-10+3*sq],[16,top-4+5*sq]];
+  const thumb=limb(thumbJ,[30,23,19,16],{nailShift:.2});
+  const back=blob([[44,-30],[60,-38],[100,-34],[128,-8],[146,30],[150,62],[136,86],[104,88],[70,70],[46,56],[40,14]]);
+  const thenar=blob([[92,-32],[116,-22],[126,8],[110,20],[92,4]]);
+  const tendons=FING.map(F=>{const y=F.m[1]*(ry/52);return `M${f(F.m[0]+14)},${f(y)} L${f(F.m[0]+34)},${f(y+10+F.m[1]*.15)}`;});
+  const knuckles=FING.map(F=>{const x=F.m[0]+6,y=F.m[1]*(ry/52);return `M${f(x+3)},${f(y-8)} q6,8 0,16`;});
+  return {rx,ry,fingers,thumb,back,thenar,tendons,knuckles,top};
+}
+
+// ----- shared filler drawing -----
+function filler(P,c){const {rx,ry,top}=P;
+  return `<rect x="-9" y="${f(ry-6)}" width="18" height="70" rx="5" fill="${c.rubT}" stroke="${c.ink}" stroke-width="1.5"/>
+  <rect x="9" y="${f(ry+42)}" width="40" height="11" rx="5" fill="${c.rubT}" stroke="${c.ink}" stroke-width="1.3"/>
+  <ellipse cx="0" cy="${f(ry+20)}" rx="12.5" ry="9.5" fill="${c.rub}" stroke="${c.ink}" stroke-width="1.4"/>
+  <ellipse cx="31" cy="${f(ry+47.5)}" rx="10" ry="8" fill="${c.rub}" stroke="${c.ink}" stroke-width="1.4"/>
+  <circle cx="56" cy="${f(ry+47.5)}" r="8" fill="${c.rub}" stroke="${c.ink}" stroke-width="1.4"/>
+  <path d="M-6,${f(ry+62)} L-6,190 M6,${f(ry+62)} L6,190" stroke="${c.ink}" stroke-width="1.5"/>
+  <rect x="-6" y="${f(ry+62)}" width="12" height="${f(190-ry-62)}" fill="${c.glass}"/>
+  <line x1="-3" y1="${f(ry+66)}" x2="-3" y2="188" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+  <ellipse cx="0" cy="0" rx="${f(rx)}" ry="${f(ry)}" fill="${c.rub}" stroke="${c.ink}" stroke-width="2"/>
+  <path d="M${f(-rx*.55)},${f(-ry*.35)} Q${f(-rx*.25)},${f(-ry*.78)} ${f(rx*.08)},${f(-ry*.8)}" stroke="#f6a993" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="0" cy="${f(top+2)}" rx="13.5" ry="8.5" fill="${c.rub}" stroke="${c.ink}" stroke-width="1.4"/>
+  <text x="0" y="${f(top+6)}" text-anchor="middle" font-size="10" font-weight="700" font-family="Gowun Batang,serif" fill="#f9cdbd">A</text>`;}
+
+function sleeve(c,ink){return `<path d="M128,62 L176,114 L250,196 L196,246 L118,160 L98,104Z" fill="${c}" stroke="${ink}" stroke-width="1.7"/>
+  <path d="M116,72 L100,104 M152,92 L106,150" stroke="${ink}" stroke-width="1.1" opacity=".6" fill="none"/>
+  <path d="M186,150 Q200,170 214,176 M160,176 Q176,196 196,204" stroke="${ink}" stroke-width=".9" opacity=".4" fill="none"/>`;}
+
+// ----- four renderers -----
+const STY=[
+ {n:'I',t:'다빈치 해부 스케치',d:'갈색 펜 윤곽에 형태를 따라가는 빗금. 색 없이 선으로만 입체를 냄 — 레오나르도 손 습작 느낌.',
+  bg:'#f1e3c6',ink:'#4a2f17',rub:'#c9b08a',rubT:'#bfa47c',glass:'rgba(255,255,255,.3)',
+  draw(P,id){const c=this;let s='';
+   const fillCol='#f3e7cc';
+   const part=(g,nail)=>{let o=`<path d="${g.d}" fill="${fillCol}"/>`;
+     // contour hatching on the shadow (R) side
+     for(let i=3;i<g.n-1;i+=1){const cc=g.C[i],r=g.R[i],[dx,dy]=g.D[i];const a=[cc[0]+(r[0]-cc[0])*.15,cc[1]+(r[1]-cc[1])*.15];
+       o+=`<path d="M${f(a[0])},${f(a[1])} L${f(r[0]-dx*.8)},${f(r[1]-dy*.8)}" stroke="${c.ink}" stroke-width=".7" opacity=".55"/>`;}
+     o+=`<path d="${g.d}" fill="none" stroke="${c.ink}" stroke-width="1.7" stroke-linejoin="round"/>`;
+     o+=`<path d="${sidePath(g,g.R,1,2)}" fill="none" stroke="${c.ink}" stroke-width="2.4" opacity=".8"/>`;
+     g.wr.forEach(w=>o+=`<path d="${w}" stroke="${c.ink}" stroke-width=".7" fill="none" opacity=".6"/>`);
+     if(nail){const N=g.nail;o+=`<ellipse cx="${f(N.cx)}" cy="${f(N.cy)}" rx="${f(N.rx)}" ry="${f(N.ry)}" transform="rotate(${f(N.ang)} ${f(N.cx)} ${f(N.cy)})" fill="${fillCol}" stroke="${c.ink}" stroke-width="1"/>`;}
+     return o;};
+   s+=sleeve('#f6ecd6',c.ink);
+   s+=`<clipPath id="bk${id}"><path d="${P.back}"/></clipPath><path d="${P.back}" fill="${fillCol}"/><g clip-path="url(#bk${id})"><rect x="60" y="20" width="120" height="100" fill="url(#ht${id})"/></g><path d="${P.back}" fill="none" stroke="${c.ink}" stroke-width="1.8"/>`;
+   P.tendons.forEach(t=>s+=`<path d="${t}" stroke="${c.ink}" stroke-width=".8" opacity=".35" fill="none"/>`);
+   P.knuckles.forEach(t=>s+=`<path d="${t}" stroke="${c.ink}" stroke-width="1" opacity=".6" fill="none"/>`);
+   s+=filler(P,c);
+   for(let j=3;j>=0;j--)s+=part(P.fingers[j],true);
+   s+=`<path d="${P.thenar}" fill="#f3e7cc" stroke="${c.ink}" stroke-width="1.4"/>`;
+   s+=part(P.thumb,true);
+   return s;}},
+ {n:'II',t:'수채 사실풍',d:'살빛 그러데이션과 부드러운 그림자, 손톱 반사광. 실제 손에 가장 가까운 판.',
+  bg:'#f7f0e1',ink:'#5a3b28',rub:'url(#rb{id})',rubT:'#b2402e',glass:'rgba(200,225,235,.45)',
+  draw(P,id){const c=this;let s='';
+   const part=(g,nail)=>{let o=`<path d="${g.d}" fill="url(#sk${id})"/>`;
+     o+=`<path d="${sidePath(g,g.R,.55,1)}" stroke="#c98761" stroke-width="${f(g.Wd[2]*.75)}" fill="none" stroke-linecap="round" opacity=".55" filter="url(#bl${id})"/>`;
+     o+=`<path d="${sidePath(g,g.L,.5,2,g.n-2)}" stroke="#fde9d6" stroke-width="${f(g.Wd[2]*.3)}" fill="none" stroke-linecap="round" opacity=".85" filter="url(#bl${id})"/>`;
+     g.wr.forEach(w=>o+=`<path d="${w}" stroke="#a8694a" stroke-width=".8" fill="none" opacity=".45"/>`);
+     o+=`<path d="${g.d}" fill="none" stroke="${c.ink}" stroke-width="1.1" stroke-linejoin="round" opacity=".85"/>`;
+     if(nail){const N=g.nail;o+=`<g transform="rotate(${f(N.ang)} ${f(N.cx)} ${f(N.cy)})"><ellipse cx="${f(N.cx)}" cy="${f(N.cy)}" rx="${f(N.rx)}" ry="${f(N.ry)}" fill="#f5cdc0" stroke="#a8694a" stroke-width=".8"/><ellipse cx="${f(N.cx-N.rx*.15)}" cy="${f(N.cy-N.ry*.3)}" rx="${f(N.rx*.45)}" ry="${f(N.ry*.18)}" fill="#fff" opacity=".7"/></g>`;}
+     return o;};
+   s+=sleeve('#fbf8f1',c.ink);
+   s+=`<path d="${P.back}" fill="url(#skb${id})" stroke="${c.ink}" stroke-width="1.1"/>`;
+   P.tendons.forEach(t=>s+=`<path d="${t}" stroke="#fbe3cc" stroke-width="2.2" opacity=".6" fill="none" filter="url(#bl${id})"/>`);
+   P.knuckles.forEach(t=>s+=`<path d="${t}" stroke="#b9775a" stroke-width="1.1" opacity=".5" fill="none"/>`);
+   s+=filler(P,{...c,rub:`url(#rb${id})`});
+   for(let j=3;j>=0;j--)s+=part(P.fingers[j],true);
+   s+=`<path d="${P.thenar}" fill="url(#skb${id})" stroke="${c.ink}" stroke-width="1"/>`;
+   s+=part(P.thumb,true);
+   return s;}},
+ {n:'III',t:'파란 니트릴 장갑',d:'③ 흄후드에서 황산을 다룰 때의 손. 얇은 고무의 광택과 관절 주름, 손목에 말린 장갑 끝.',
+  bg:'#eef2f2',ink:'#22374f',rub:'url(#rb{id})',rubT:'#b2402e',glass:'rgba(200,225,235,.45)',
+  draw(P,id){const c=this;let s='';
+   const part=(g)=>{let o=`<path d="${g.d}" fill="url(#gv${id})"/>`;
+     o+=`<path d="${sidePath(g,g.R,.6,1)}" stroke="#244f93" stroke-width="${f(g.Wd[2]*.7)}" fill="none" stroke-linecap="round" opacity=".55" filter="url(#bl${id})"/>`;
+     o+=`<path d="${sidePath(g,g.L,.45,2,g.n-1)}" stroke="#e9f3ff" stroke-width="${f(Math.max(1.6,g.Wd[2]*.22))}" fill="none" stroke-linecap="round" opacity=".8"/>`;
+     g.wr.forEach(w=>o+=`<path d="${w}" stroke="#1d3f78" stroke-width="1" fill="none" opacity=".5"/>`);
+     o+=`<path d="${g.d}" fill="none" stroke="${c.ink}" stroke-width="1.3" stroke-linejoin="round"/>`;
+     const N=g.nail;o+=`<ellipse cx="${f(N.cx)}" cy="${f(N.cy)}" rx="${f(N.rx*.8)}" ry="${f(N.ry*.6)}" transform="rotate(${f(N.ang)} ${f(N.cx)} ${f(N.cy)})" fill="none" stroke="#1d3f78" stroke-width=".7" opacity=".35"/>`;
+     return o;};
+   s+=sleeve('#fbf8f1',c.ink);
+   s+=`<path d="M100,84 Q122,58 150,64 Q168,90 158,118 Q130,128 106,112Z" fill="#4f86d0" stroke="${c.ink}" stroke-width="1.4"/><path d="M106,98 Q130,82 156,92" stroke="#2c5aa0" stroke-width="2" fill="none"/>`;
+   s+=`<path d="${P.back}" fill="url(#gvb${id})" stroke="${c.ink}" stroke-width="1.3"/>`;
+   s+=`<path d="M70,-32 Q100,-36 122,-18" stroke="#eaf4ff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`;
+   P.knuckles.forEach(t=>s+=`<path d="${t}" stroke="#1d3f78" stroke-width="1" opacity=".45" fill="none"/>`);
+   s+=filler(P,{...c,rub:`url(#rb${id})`});
+   for(let j=3;j>=0;j--)s+=part(P.fingers[j]);
+   s+=`<path d="${P.thenar}" fill="url(#gvb${id})" stroke="${c.ink}" stroke-width="1.2"/>`;
+   s+=part(P.thumb);
+   return s;}},
+ {n:'IV',t:'게임용 깔끔한 두 톤',d:'굵기가 일정한 윤곽선과 밝은 면·그늘 면 두 가지 색. 작은 화면·태블릿에서도 손가락이 또렷이 읽힘.',
+  bg:'#fbf7ee',ink:'#3b2a20',rub:'#c8432f',rubT:'#a9382a',glass:'rgba(210,232,240,.6)',
+  draw(P,id){const c=this;let s='';
+   const part=(g,nail)=>{let o=`<path d="${g.d}" fill="#f3c6a1"/>`;
+     let sh=`M${f(g.R[1][0])},${f(g.R[1][1])}`;for(let i=2;i<g.n;i++)sh+=` L${f(g.R[i][0])},${f(g.R[i][1])}`;
+     for(let i=g.n-1;i>=1;i--){const cc=g.C[i],r=g.R[i];sh+=` L${f(cc[0]+(r[0]-cc[0])*.25)},${f(cc[1]+(r[1]-cc[1])*.25)}`;}
+     o+=`<path d="${sh}Z" fill="#df9c76"/>`;
+     o+=`<path d="${g.d}" fill="none" stroke="${c.ink}" stroke-width="2.2" stroke-linejoin="round"/>`;
+     g.wr.slice(1,2).concat(g.wr.slice(4,5)).forEach(w=>o+=`<path d="${w}" stroke="${c.ink}" stroke-width="1.2" fill="none" opacity=".55"/>`);
+     if(nail){const N=g.nail;o+=`<ellipse cx="${f(N.cx)}" cy="${f(N.cy)}" rx="${f(N.rx*.9)}" ry="${f(N.ry*.85)}" transform="rotate(${f(N.ang)} ${f(N.cx)} ${f(N.cy)})" fill="#fbe1d6" stroke="${c.ink}" stroke-width="1.4"/>`;}
+     return o;};
+   s+=sleeve('#ffffff',c.ink);
+   s+=`<path d="${P.back}" fill="#f3c6a1" stroke="${c.ink}" stroke-width="2.2"/><path d="M100,90 Q140,98 160,74 L156,34 Q150,70 104,80Z" fill="#df9c76"/>`;
+   P.knuckles.forEach(t=>s+=`<path d="${t}" stroke="${c.ink}" stroke-width="1.4" opacity=".5" fill="none"/>`);
+   s+=filler(P,c);
+   for(let j=3;j>=0;j--)s+=part(P.fingers[j],true);
+   s+=`<path d="${P.thenar}" fill="#f3c6a1" stroke="${c.ink}" stroke-width="2"/>`;
+   s+=part(P.thumb,true);
+   return s;}}
+];
+
+function defs(id,c){return `<defs>
+ <pattern id="ht${id}" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="${c.ink}" stroke-width=".7" opacity=".45"/></pattern>
+ <radialGradient id="sk${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fbdcc0"/><stop offset=".6" stop-color="#efbf98"/><stop offset="1" stop-color="#d9946d"/></radialGradient>
+ <linearGradient id="skb${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d6b8"/><stop offset=".55" stop-color="#eebb93"/><stop offset="1" stop-color="#cf8a63"/></linearGradient>
+ <radialGradient id="gv${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#8db8ef"/><stop offset=".55" stop-color="#4f86d0"/><stop offset="1" stop-color="#2d5ea8"/></radialGradient>
+ <linearGradient id="gvb${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86b2ea"/><stop offset=".6" stop-color="#4f86d0"/><stop offset="1" stop-color="#2b5aa2"/></linearGradient>
+ <radialGradient id="rb${id}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#e2755f"/><stop offset=".45" stop-color="#b23a29"/><stop offset="1" stop-color="#5e170f"/></radialGradient>
+ <filter id="bl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+ <filter id="gr${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${id+2}"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .12 0"/></filter>
+</defs>`;}
+
+const g=document.getElementById('g');
+const cards=STY.map((c,i)=>{const fig=document.createElement('figure');
+  fig.innerHTML=`<svg viewBox="0 0 460 380" role="img" aria-label="${c.t} 방식으로 그린 필러를 쥔 손">${defs(i,c)}<rect width="460" height="380" fill="${c.bg}"/><rect width="460" height="380" filter="url(#gr${i})"/><g transform="translate(160,150) scale(1.22)" class="h"></g>
+  <text x="444" y="368" text-anchor="end" font-family="Cormorant Garamond, serif" font-style="italic" font-size="15" fill="${c.ink}" opacity=".65">Manus ${c.n}</text></svg>
+  <figcaption><span class="n">${c.n}</span><div><div class="t">${c.t}</div><div class="d">${c.d}</div></div></figcaption>`;
+  g.appendChild(fig);return {c,i,el:fig.querySelector('.h')};});
+function render(p){const P=pose(p);cards.forEach(cd=>{cd.el.innerHTML=cd.c.draw.call(cd.c,P,cd.i);});}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=!reduce,t0=performance.now(),last=0;
+render(.35);
+function tick(now){if(playing&&now-last>40){last=now;const t=(now-t0)/1000;const k=(t%2.6)/2.6;const p=k<.35?Math.sin(k/.35*Math.PI/2):(k<.6?1:Math.cos((k-.6)/.4*Math.PI/2));render(Math.max(0,p));}requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+const pp=document.getElementById('pp');pp.textContent=playing?'멈춤':'재생';
+pp.addEventListener('click',()=>{playing=!playing;pp.textContent=playing?'멈춤':'재생';});
+})();
+</script>
