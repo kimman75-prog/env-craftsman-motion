@@ -12,7 +12,9 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 
 지금 등록된 장면(파트): `intro` 0 시작 · `home` 1 준비물 · `travel` 2 이동 · `waiting` 3 번호표·대기 ·
 `sampling` 4 물 받기 · `reagent` 5 시약 넣기 · `oral` 6 구술평가(원리 카드 7문항, 그림 파일 없이 코드로만) ·
-`sulfuric` 7 황산 넣기(맑은 층 100 mL 확인 → 황산 2 mL → 침전 용해 → 200 mL 분취).
+`sulfuric` 7 황산 넣기(맑은 층 100 mL 확인 → 황산 2 mL → 침전 용해 → 200 mL 분취) ·
+`titration` 8 적정(뷰렛 공기방울 → 황색까지 → 전분 1 mL 청색 → 한 방울씩 무색 종말점 → 눈금 5.00 mL) ·
+`report` 9 보고서(적정량 a 기록 → f·V₁·V₂ → 시약 보정 R → 식 대입 5.03 mg/L → 현장 기록 → 확인 도장).
 그림 목록과 규칙은 [`ASSETS.md`](ASSETS.md)(기계용 `img/assets_manifest.json`), 지난 판 장면은 `_archive/scenes/`.
 
 주소: `?step=D1d` 그 단계부터 · `?demo` 시연 보기 켠 채 시작 · `?scene=<id>` 장면 고르기(검사용 바로 가기) ·
@@ -32,7 +34,9 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 - 엔진과의 연결 고리는 `window.MGFlow`(`pick` 처음 장면 · `boot` 시작 화면 세우기 · `after` 끝난 뒤 「다음」 결정) 하나. 단계 번호 목차는 없앰.
 - 검사: `_qa/verify_menu.py`(`verify_toc.py` 는 목차가 없어져 쓰지 않음).
   파트 7 검사는 `_qa/verify_sulfuric.py` — `--section=sizes|steps|links|mobile|flow` 로 나눠 돌린다(시연 완주가 해상도마다 ~80초).
-  `--section=mobile` 은 1~7번을 390×844 로 열어 무스크롤·보기 줄바꿈을 본다.
+  **9 보고서 검사는 `_qa/verify_report.py`** — `--section=sizes|steps|links|mobile|flow|all`, 캡처는 `_qa/shots_report.py`.
+  `--section=links` 는 `?run=9` · `?run=8,9` · `?run=4,5,6,7,8,9` · `?run=1,2,3,4,5,6,7,8,9` 큐 연결과 8번 끝 「⑤ 보고서」 단추를 본다.
+  `--section=mobile` 은 1~9번을 390×844 로 열어 무스크롤·보기 줄바꿈을 본다.
 점검: `window.__mg.state()` → `step,id,miss,busy` + 장면의 `inspect()` 값. `__mg.steps()` 단계 id 목록.
 
 ## 알려진 문제
@@ -41,6 +45,10 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
   아래 띠가 화면을 넘치던 문제 — 「≤820px 이면 아래 띠를 두 줄로 접고 보기를 세로로 쌓는」 규칙을 `css/scenes/oral.css` 에서
   `css/engine.css` 공통으로 옮겨 1~7번 모두 무스크롤·정상 줄바꿈이 된다(`_qa/verify_sulfuric.py --section=mobile` 로 확인).
   데스크톱·태블릿(>820px) 레이아웃은 그대로다.
+- (해결됨 2026-12-01) 휴대폰에서 9 보고서 용지가 무대의 70%만 차지하고 작게 들어가던 문제 — 아래 띠가 두 줄로 접혀
+  무대 높이가 바뀌는데 엔진은 창 크기가 바뀔 때만 카메라를 다시 맞춘다(장면이 생기는 첫 단계에서 어긋난다).
+  `report.js` 가 무대 크기를 `ResizeObserver` 로 보고 있다가 바뀌면 같은 카메라로 다시 맞춘다(짧은 `camTo`).
+  다른 장면도 자기만의 카메라 표를 쓰면 같은 방식으로 막을 수 있다.
 
 ## 새 파트 장면을 추가하는 법
 

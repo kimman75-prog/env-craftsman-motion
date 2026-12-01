@@ -1,0 +1,198 @@
+{
+ "rows": [
+  {
+   "check": "[오답] R01 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "R01",
+    "miss": 1,
+    "cap": "DO는 a·f·V로 계산한 결과예요.\n계",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] R01 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "적정이 끝났어요. 보고서에 무엇부터\n적을",
+    "guide": "적정이 끝났어요. 보고서에 무엇부터\n적을"
+   }
+  },
+  {
+   "check": "[정답] R01 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "R02",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] R01 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] R02 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "R02",
+    "miss": 1,
+    "cap": "300 mL는 병에 채운 전체 양(V₁)",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] R02 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "계산에 쓸 값을 옮겨 적어요.\n적정에 쓴",
+    "guide": "계산에 쓸 값을 옮겨 적어요.\n적정에 쓴"
+   }
+  },
+  {
+   "check": "[정답] R02 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 2,
+    "next": "R03",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] R02 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] R03 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "R03",
+    "miss": 1,
+    "cap": "시약 2 mL만큼 시료가 줄어\nDO가 조",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] R03 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "병에는 시약 2 mL가 들어갔어요.\n계산",
+    "guide": "병에는 시약 2 mL가 들어갔어요.\n계산"
+   }
+  },
+  {
+   "check": "[정답] R03 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "R04",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] R03 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] R04 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "R04",
+    "miss": 1,
+    "cap": "1000/V₂(=5)를 한 번 더 곱했어",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] R04 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "값을 식에 넣어 계산해요.\n결과는 얼마일",
+    "guide": "값을 식에 넣어 계산해요.\n결과는 얼마일"
+   }
+  },
+  {
+   "check": "[정답] R04 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "R05",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] R04 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] R05 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "R05",
+    "miss": 1,
+    "cap": "mg/L는 시료 1 L에 든 산소의 mg",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] R05 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "계산 결과가 나왔어요.\n결과 칸에 어떻게",
+    "guide": "계산 결과가 나왔어요.\n결과 칸에 어떻게"
+   }
+  },
+  {
+   "check": "[정답] R05 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "R06",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] R05 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] R06 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "R06",
+    "miss": 1,
+    "cap": "수온·기압이 있어야 포화율을 계산하고\n다",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] R06 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "결과와 함께 적어 둘 기록은\n무엇일까요?",
+    "guide": "결과와 함께 적어 둘 기록은\n무엇일까요?"
+   }
+  },
+  {
+   "check": "[정답] R06 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "end",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] R06 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "pass": 24,
+ "total": 24
+}

@@ -202,8 +202,10 @@
       b.type = 'button'; b.className = 'ch ch-one';
       b.innerHTML = '<span class="ch-k"></span><span class="ch-t"></span>';
       b.firstChild.textContent = nx.k; b.lastChild.textContent = nx.t;
-      // 다음 파트 장면이 같은 index 에 등록돼 있을 때만 눌린다(없으면 시안처럼 꺼 둠)
-      var to = fl ? fl.search : (SC.next.scene && sceneById(SC.next.scene) ? '?scene=' + encodeURIComponent(SC.next.scene) : null);
+      // 다음 파트 장면이 같은 index 에 등록돼 있을 때만 눌린다(없으면 시안처럼 꺼 둠). home:true 면 시작 화면으로.
+      var to = fl ? fl.search
+        : (SC.next.scene && sceneById(SC.next.scene) ? '?scene=' + encodeURIComponent(SC.next.scene)
+          : (SC.next.home ? (location.search.indexOf('unlock') >= 0 ? '?unlock' : '?') : null));
       b.disabled = !to;
       if (to) b.addEventListener('click', function () { location.search = to; });
       if (fl && fl.auto) later(function () { location.search = to; }, 2500); // 시연 보기 중: 끝 화면 2.5초 뒤 저절로 다음 장면(demo 주소 유지)

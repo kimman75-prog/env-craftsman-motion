@@ -521,7 +521,7 @@
       sub: function (miss) { return '실수 ' + miss + '번 · a = 5.0 mL'; },
       say: function (miss) { return miss ? '잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.' : '한 번도 틀리지 않았어요.\n다음은 보고서예요.'; }
     },
-    next: { k: '⑤', t: '보고서 · 다음 파트' },
+    next: { k: '⑤', t: '보고서 · 다음 파트', scene: 'report' },
     steps: STEPS,
     fresh: fresh,
     mount: mount,

@@ -1,0 +1,88 @@
+/* 9 보고서 장면 고유 스타일 — 공통은 css/engine.css
+   .sc-rep 는 이 장면이 켜질 때만 #app 에 붙는다(report.js mount) → 다른 장면에는 닿지 않는다.
+   보고서 용지 안의 글자는 모두 SVG <text> 이고, 크기·색은 여기서 한 곳에 정한다. */
+
+/* 보기에 문장이 들어가 길다 — 한 단계 줄이고 두 줄까지 허용한다(띠 높이 안에서) */
+.sc-rep .ch { font-size: 16.5px; line-height: 1.25; padding-top: 8px; padding-bottom: 8px; }
+.sc-rep .ch-k { width: 28px; height: 28px; }
+
+/* 자막은 글자 폭만큼만(공통은 900px 고정 상자) */
+.sc-rep #cap { width: max-content; max-width: min(92%, 900px); }
+
+/* 진행 막대 6칸 — 위 띠 한 줄 유지 */
+.sc-rep #prog li { width: 40px; }
+@media (max-width: 1100px) { .sc-rep #prog li { width: 26px; } }
+
+/* 자막 띠 위로 용지가 비치지 않게 아래 가장자리를 부드럽게 비운다 */
+.sc-rep #sv { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent calc(100% - 66px)); mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent calc(100% - 66px)); }
+
+/* ───────── 용지 위 글자 */
+.sc-rep .p-kick { font-size: 15px; font-weight: 700; fill: #8a90c8; letter-spacing: .01em; }
+.sc-rep .p-h1 { font-size: 30px; font-weight: 800; fill: #34374e; letter-spacing: -.01em; }
+.sc-rep .p-tag { font-size: 13.5px; font-weight: 800; fill: #8a90c8; text-anchor: middle; }
+.sc-rep .p-tag-ok { font-size: 13.5px; font-weight: 800; fill: #2c7a5b; text-anchor: middle; opacity: 0; }
+.sc-rep .p-no { font-size: 18px; font-weight: 800; fill: #c9cdec; letter-spacing: .04em; }
+.sc-rep .p-sec { font-size: 16px; font-weight: 800; fill: #4f57a8; }
+
+.sc-rep .p-lab { font-size: 13.5px; font-weight: 700; fill: #8a90c8; }
+.sc-rep .p-val { font-size: 19px; font-weight: 700; fill: #34374e; opacity: 0; }
+.sc-rep .p-note-v { font-size: 15px; font-weight: 600; fill: #5b5f78; }
+.sc-rep #pFNote { opacity: 0; }
+
+.sc-rep .p-chip-l { font-size: 12.5px; font-weight: 700; fill: #8a90c8; }
+.sc-rep .p-chip-v { font-size: 17px; font-weight: 800; fill: #34374e; }
+
+.sc-rep .p-acard-l { font-size: 14px; font-weight: 800; fill: #4f57a8; }
+.sc-rep .p-small { font-size: 12.5px; font-weight: 600; fill: #8a90c8; }
+.sc-rep .p-big { font-size: 28px; font-weight: 800; fill: #4f57a8; font-variant-numeric: tabular-nums; }
+
+.sc-rep .p-eq { font-size: 22px; font-weight: 700; fill: #34374e; letter-spacing: -.01em; }
+.sc-rep .p-eq-hl { fill: #4f57a8; font-weight: 800; }
+.sc-rep .p-eq2 { font-size: 19px; font-weight: 600; fill: #5b5f78; font-variant-numeric: tabular-nums; }
+.sc-rep .p-res3 { font-size: 28px; font-weight: 800; fill: #4f57a8; font-variant-numeric: tabular-nums; }
+.sc-rep .p-note-b { font-size: 13px; font-weight: 800; fill: #4f57a8; }
+.sc-rep .p-note-s { font-size: 11.5px; font-weight: 600; fill: #8a90c8; }
+
+.sc-rep .p-big-res { font-size: 30px; font-weight: 800; fill: #4f57a8; font-variant-numeric: tabular-nums; }
+.sc-rep .p-note-s2 { font-size: 11.5px; font-weight: 600; fill: #8a90c8; }
+
+.sc-rep .p-stamp { font-size: 21px; font-weight: 800; fill: #c0505a; text-anchor: middle; letter-spacing: .06em; }
+.sc-rep .p-ph { font-size: 15px; font-weight: 600; fill: #c9cdec; text-anchor: middle; }
+.sc-rep .p-badge-note { font-size: 15px; font-weight: 600; fill: #8a90c8; }
+
+/* 좁은 화면: 용지 글자가 작아져도 값·식은 읽히게 조금 키운다(SVG 좌표 기준) */
+@media (max-width: 820px) {
+  .sc-rep .p-kick { font-size: 16px; }
+  .sc-rep .p-h1 { font-size: 32px; }
+  .sc-rep .p-val { font-size: 20px; }
+  .sc-rep .p-eq { font-size: 23px; }
+  .sc-rep .p-eq2 { font-size: 20px; }
+  .sc-rep .p-big { font-size: 30px; }
+  .sc-rep .p-big-res { font-size: 31px; }
+  .sc-rep .p-res3 { font-size: 30px; }
+  .sc-rep .p-note-v { font-size: 16px; }
+  .sc-rep .p-note-s, .sc-rep .p-note-s2 { font-size: 12px; }
+}
+/* 휴대폰(≤560px): 카메라가 용지 폭에 딱 맞춰지는 만큼 배율이 낮아진다 → 글자를 더 키우고 칩을 길게 편다 */
+@media (max-width: 560px) {
+  .sc-rep .p-kick { font-size: 17px; }
+  .sc-rep .p-h1 { font-size: 35px; }
+  .sc-rep .p-sec { font-size: 18px; }
+  .sc-rep .p-no { font-size: 20px; }
+  .sc-rep .p-lab { font-size: 15px; }
+  .sc-rep .p-val { font-size: 22px; }
+  .sc-rep .p-note-v { font-size: 18px; }
+  .sc-rep .p-chip-l { font-size: 14px; }
+  .sc-rep .p-chip-v { font-size: 20px; }
+  .sc-rep .p-acard-l { font-size: 17px; }
+  .sc-rep .p-small { font-size: 14px; }
+  .sc-rep .p-big { font-size: 34px; }
+  .sc-rep .p-eq { font-size: 26px; }
+  .sc-rep .p-eq2 { font-size: 23px; }
+  .sc-rep .p-res3 { font-size: 33px; }
+  .sc-rep .p-big-res { font-size: 35px; }
+  .sc-rep .p-note-b { font-size: 15px; }
+  .sc-rep .p-note-s, .sc-rep .p-note-s2 { font-size: 13px; }
+  .sc-rep .p-badge-note { font-size: 17px; }
+  .sc-rep .p-ph { font-size: 17px; }
+}
