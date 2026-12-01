@@ -34,7 +34,7 @@
     A: 'A(Air)', S: 'S(Suction)', E: 'E(Evacuation)',
     vol: '1 mL',                                                 // 피펫 배에 적힌 용량
     aziTox: '아자이드화소듐',                                    // 둘째 시약의 독성 성분(시약 취급 주의 칩)
-    acid: '황산'                                                 // 다음 파트(③)에서 넣는 시약 — 끝 화면 안내에만 씀
+    acid: '황산'                                                 // 뒤 파트(③ 황산 넣기)에서 넣는 시약 — 5번 화면에는 쓰지 않는다
   };
   NAME.azi = NAME.aziLines.join('');
   function T(s) { return s.replace(/\{(\w+)\}/g, function (m, k) { return NAME[k]; }); }
@@ -1165,9 +1165,9 @@
     done: {
       label: '시약 넣기 완료',
       sub: function (miss) { return '실수 ' + miss + '번 · 시약 두 가지 1 mL씩'; },
-      say: function (miss) { return miss ? '잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.' : T('한 번도 틀리지 않았어요.\n다음은 ③ {hood}에서 {acid}.'); }
+      say: function (miss) { return miss ? '잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.' : '한 번도 틀리지 않았어요.\n다음은 6 구술평가예요.'; }
     },
-    next: { k: '③', t: T('{acid} 넣기 · 다음 파트') },
+    next: { k: '⑥', t: '6 구술평가 · 다음 파트' },
     steps: STEPS,
     mount: mount,
     fresh: fresh,

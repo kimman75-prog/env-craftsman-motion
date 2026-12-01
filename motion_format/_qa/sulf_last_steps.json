@@ -1,0 +1,198 @@
+{
+ "rows": [
+  {
+   "check": "[오답] P01 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "P01",
+    "miss": 1,
+    "cap": "맑은 층이 100 mL 이상이어야\n황산을",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] P01 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "2분 넘게 세워 두었어요.\n황산을 넣어도",
+    "guide": "2분 넘게 세워 두었어요.\n황산을 넣어도"
+   }
+  },
+  {
+   "check": "[정답] P01 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 2,
+    "next": "P02",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] P01 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] P02 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "P02",
+    "miss": 1,
+    "cap": "마개가 닫혀 있으면\n황산이 들어가지 않아",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] P02 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "맑은 층이 100 mL 넘게 생겼어요.\n",
+    "guide": "맑은 층이 100 mL 넘게 생겼어요.\n"
+   }
+  },
+  {
+   "check": "[정답] P02 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "P03",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] P02 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] P03 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "P03",
+    "miss": 1,
+    "cap": "원문은 황산 2 mL예요.\n많이 넣으면 ",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] P03 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "황산은 얼마나, 어떻게 넣을까요?",
+    "guide": "황산은 얼마나, 어떻게 넣을까요?"
+   }
+  },
+  {
+   "check": "[정답] P03 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 3,
+    "next": "P04",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] P03 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] P04 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "P04",
+    "miss": 1,
+    "cap": "마개 없이 흔들면 황산이 튀어요.\n마개부",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] P04 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "황산을 넣자 갈색이 진해졌어요.\n이제 어",
+    "guide": "황산을 넣자 갈색이 진해졌어요.\n이제 어"
+   }
+  },
+  {
+   "check": "[정답] P04 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "P05",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] P04 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] P05 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "P05",
+    "miss": 1,
+    "cap": "시료량을 정확히 알아야 해요.\n200 m",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] P05 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "맑은 황갈색 용액이 됐어요.\n200 mL",
+    "guide": "맑은 황갈색 용액이 됐어요.\n200 mL"
+   }
+  },
+  {
+   "check": "[정답] P05 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 2,
+    "next": "P06",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] P05 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] P06 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "P06",
+    "miss": 1,
+    "cap": "적정은 삼각플라스크에서 해요.\n흔들어 섞",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] P06 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "메스실린더에 200 mL를 맞췄어요.\n다",
+    "guide": "메스실린더에 200 mL를 맞췄어요.\n다"
+   }
+  },
+  {
+   "check": "[정답] P06 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 3,
+    "next": "end",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] P06 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "pass": 24,
+ "total": 24
+}

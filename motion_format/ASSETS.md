@@ -1,10 +1,10 @@
 # 그림(에셋) 정리표 — 환경기능사 실기 모션그래픽
 
 이 저장소의 그림은 **거의 다 코드(SVG)** 다. 사진에서 잘라 낸 파일은 **손 그림 5장 + 자리표 1개**뿐이고,
-그 5장은 ② 시약 넣기(`js/scenes/reagent.js`)만 쓴다. 6 구술평가까지 포함해 1~6번 장면 중 그림 파일을 쓰지 않는 장면은
-`img/` 를 전혀 읽지 않는다.
+그 5장은 ② 시약 넣기(`js/scenes/reagent.js`)와 ⑦ 황산 넣기(`js/scenes/sulfuric.js`)만 쓴다
+(⑦은 그중 `pf_s.png` · `pf_e.png` 두 장). 1~4·6번 장면은 `img/` 를 전혀 읽지 않는다.
 
-- 목록(기계용): [`motion_format/img/assets_manifest.json`](img/assets_manifest.json) — 그림 106개 전부, 크기·픽셀·해시·상태·용도·참조한 파일
+- 목록(기계용): [`motion_format/img/assets_manifest.json`](img/assets_manifest.json) — 그림 107개 전부, 크기·픽셀·해시·상태·용도·참조한 파일
 - 다시 만들기: `python motion_format/_qa/make_assets_manifest.py`
 - 검사: `python motion_format/_qa/check_assets.py` (목록·실제 파일·파트 표·코드 참조가 서로 맞는지)
 
@@ -19,7 +19,7 @@
 | 4 물 받기 | `js/scenes/sampling.js` | `css/scenes/sampling.css` | 없음 | 물통·사이펀·BOD병·손 (코드) |
 | 5 시약 넣기 | `js/scenes/reagent.js` | `css/scenes/reagent.css` | **손 그림 5장 + `pf_poses.json`** | 손에 든 필러·피펫은 사진, 병·꽂이·글자는 코드 |
 | 6 구술평가 | `js/scenes/oral.js` | `css/scenes/oral.css` | 없음 | 면접관·테이블·수험자 + 원리 카드 7장 (전부 코드) |
-| 7 황산 넣기 | (준비 중) | — | — | — |
+| 7 황산 넣기 | `js/scenes/sulfuric.js` | `css/scenes/sulfuric.css` | **`pf_s.png` · `pf_e.png`** (②와 같은 두 장) | 황산병·BOD병·메스실린더·삼각플라스크·손은 코드, 필러를 쥔 손만 그림 |
 | 8 적정 | (준비 중) | — | — | — |
 | 9 보고서 | (준비 중) | — | — | — |
 
@@ -29,8 +29,8 @@
 |---|---|---|---|
 | `img/hands/grip2.png` | PNG 688×1045 · 847 KB | 오른손 하나가 필러를 쥐고 피펫까지 든 그림 — ② 시약 넣기의 기본 손 | `_원본그림/피펫잡은손_v2.png` |
 | `img/hands/grip2_tip.png` | PNG 90×491 · 52 KB | 끝방울 단계에서 검지가 옆관 마개를 덮은 부분만 잘라 낸 그림 | 위와 같음 |
-| `img/hands/pf_s.png` | PNG 926×1698 · 774 KB | 필러 한 손 그립 — 엄지로 **S**(빨아올리기) | `_원본그림/pf-v10/pf-v10-S.png` |
-| `img/hands/pf_e.png` | PNG 926×1698 · 810 KB | 필러 한 손 그립 — 엄지로 **E**(내보내기) | `_원본그림/pf-v10/pf-v10-E.png` |
+| `img/hands/pf_s.png` | PNG 926×1698 · 774 KB | 필러 한 손 그립 — 엄지로 **S**(빨아올리기) · ②·⑦ | `_원본그림/pf-v10/pf-v10-S.png` |
+| `img/hands/pf_e.png` | PNG 926×1698 · 810 KB | 필러 한 손 그립 — 엄지로 **E**(내보내기) · ②·⑦ | `_원본그림/pf-v10/pf-v10-E.png` |
 | `img/hands/pf_d.png` | PNG 926×1698 · 777 KB | 필러 한 손 그립 — **끝방울**(검지로 마개) | `_원본그림/pf-v10/pf-v10-drop.png` |
 
 자리표 `img/hands/pf_poses.json` — 위 세 그림에서 **결속부(필러 줄기)** 와 **고무구**가 그림 안 어디에 있는지

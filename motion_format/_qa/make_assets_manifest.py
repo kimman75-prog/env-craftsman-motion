@@ -15,8 +15,8 @@ IMG_EXT = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'}
 
 # 용도 — 사람이 읽는 설명. 새 그림을 넣으면 여기에 한 줄 적는다.
 PURPOSE = {
-    'motion_format/img/hands/pf_s.png': '피펫필러를 한 손으로 쥔 그림 — 엄지로 S(빨아올리기)를 누르는 자세. 원본 _원본그림/pf-v10/pf-v10-S.png',
-    'motion_format/img/hands/pf_e.png': '피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세. 원본 _원본그림/pf-v10/pf-v10-E.png',
+    'motion_format/img/hands/pf_s.png': '피펫필러를 한 손으로 쥔 그림 — 엄지로 S(빨아올리기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-S.png',
+    'motion_format/img/hands/pf_e.png': '피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-E.png',
     'motion_format/img/hands/pf_d.png': '피펫필러 한 손 그립 — 끝방울: 검지로 옆관 끝 마개를 덮고 당기는 자세. 원본 _원본그림/pf-v10/pf-v10-drop.png',
     'motion_format/img/hands/pf_poses.json': 'pf_s·pf_e·pf_d 그림마다 결속부(필러 줄기)와 고무구의 자리(cx·cy·r) — 화면에 놓을 때 쓴다',
     'motion_format/img/hands/grip2.png': '오른손 하나가 필러를 감싸 쥐고 피펫까지 든 그림(② 시약 넣기에서 실제 사용). 원본 _원본그림/피펫잡은손_v2.png',
@@ -48,8 +48,8 @@ PURPOSE = {
 ACTIVE = {
     'motion_format/img/hands/grip2.png': ['part5'],
     'motion_format/img/hands/grip2_tip.png': ['part5'],
-    'motion_format/img/hands/pf_s.png': ['part5'],
-    'motion_format/img/hands/pf_e.png': ['part5'],
+    'motion_format/img/hands/pf_s.png': ['part5', 'part7'],
+    'motion_format/img/hands/pf_e.png': ['part5', 'part7'],
     'motion_format/img/hands/pf_d.png': ['part5'],
     'motion_format/img/hands/pf_poses.json': ['part5'],
 }
@@ -148,7 +148,9 @@ def main():
                     'motion_format/img/hands/pf_d.png', 'motion_format/img/hands/pf_poses.json'],
          'note': '손에 든 필러는 grip2 그림, 피펫·병·꽂이는 코드 SVG'},
         {'part': 6, 'name': '구술평가', 'scene': 'motion_format/js/scenes/oral.js', 'style': 'motion_format/css/scenes/oral.css', 'images': [], 'note': '면접관·테이블·원리 카드 전부 코드 SVG(그림 파일 0개)'},
-        {'part': 7, 'name': '황산 넣기', 'scene': None, 'style': None, 'images': [], 'note': '준비 중'},
+        {'part': 7, 'name': '황산 넣기', 'scene': 'motion_format/js/scenes/sulfuric.js', 'style': 'motion_format/css/scenes/sulfuric.css',
+         'images': ['motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png'],
+         'note': '황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 손·필러만 그림(②와 같은 pf_s·pf_e)'},
         {'part': 8, 'name': '적정', 'scene': None, 'style': None, 'images': [], 'note': '준비 중'},
         {'part': 9, 'name': '보고서', 'scene': None, 'style': None, 'images': [], 'note': '준비 중'},
     ]

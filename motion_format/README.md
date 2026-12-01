@@ -11,7 +11,8 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 ```
 
 지금 등록된 장면(파트): `intro` 0 시작 · `home` 1 준비물 · `travel` 2 이동 · `waiting` 3 번호표·대기 ·
-`sampling` 4 물 받기 · `reagent` 5 시약 넣기 · `oral` 6 구술평가(원리 카드 7문항, 그림 파일 없이 코드로만).
+`sampling` 4 물 받기 · `reagent` 5 시약 넣기 · `oral` 6 구술평가(원리 카드 7문항, 그림 파일 없이 코드로만) ·
+`sulfuric` 7 황산 넣기(맑은 층 100 mL 확인 → 황산 2 mL → 침전 용해 → 200 mL 분취).
 그림 목록과 규칙은 [`ASSETS.md`](ASSETS.md)(기계용 `img/assets_manifest.json`), 지난 판 장면은 `_archive/scenes/`.
 
 주소: `?step=D1d` 그 단계부터 · `?demo` 시연 보기 켠 채 시작 · `?scene=<id>` 장면 고르기(검사용 바로 가기) ·
@@ -30,13 +31,16 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
   파트 3(번호표·대기)이 끝나면 저장. `?unlock` 이면 바로 열림.
 - 엔진과의 연결 고리는 `window.MGFlow`(`pick` 처음 장면 · `boot` 시작 화면 세우기 · `after` 끝난 뒤 「다음」 결정) 하나. 단계 번호 목차는 없앰.
 - 검사: `_qa/verify_menu.py`(`verify_toc.py` 는 목차가 없어져 쓰지 않음).
+  파트 7 검사는 `_qa/verify_sulfuric.py` — `--section=sizes|steps|links|mobile|flow` 로 나눠 돌린다(시연 완주가 해상도마다 ~80초).
+  `--section=mobile` 은 1~7번을 390×844 로 열어 무스크롤·보기 줄바꿈을 본다.
 점검: `window.__mg.state()` → `step,id,miss,busy` + 장면의 `inspect()` 값. `__mg.steps()` 단계 id 목록.
 
 ## 알려진 문제
 
-- 폭 390px(휴대폰 세로)에서는 1~5번 장면의 보기 3개가 24px 폭으로 눌려 한 글자씩 세로로 쌓이고 아래 띠가 화면을 넘친다
-  (보기 높이 101~288px, 문서 높이 853~1047px > 844px · 2026-12-01 확인). 6 구술평가는 `css/scenes/oral.css` 의
-  「≤820px 이면 띠를 두 줄로」 규칙으로 막았다. 다른 장면에도 적용하려면 같은 규칙을 `css/engine.css` 로 옮긴다.
+- (해결됨 2026-12-01) 폭 390px(휴대폰 세로)에서 1~5번 장면의 보기 3개가 24px 폭으로 눌려 한 글자씩 세로로 쌓이고
+  아래 띠가 화면을 넘치던 문제 — 「≤820px 이면 아래 띠를 두 줄로 접고 보기를 세로로 쌓는」 규칙을 `css/scenes/oral.css` 에서
+  `css/engine.css` 공통으로 옮겨 1~7번 모두 무스크롤·정상 줄바꿈이 된다(`_qa/verify_sulfuric.py --section=mobile` 로 확인).
+  데스크톱·태블릿(>820px) 레이아웃은 그대로다.
 
 ## 새 파트 장면을 추가하는 법
 

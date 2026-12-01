@@ -77,10 +77,13 @@
   {
    "part": 7,
    "name": "황산 넣기",
-   "scene": null,
-   "style": null,
-   "images": [],
-   "note": "준비 중"
+   "scene": "motion_format/js/scenes/sulfuric.js",
+   "style": "motion_format/css/scenes/sulfuric.css",
+   "images": [
+    "motion_format/img/hands/pf_s.png",
+    "motion_format/img/hands/pf_e.png"
+   ],
+   "note": "황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 손·필러만 그림(②와 같은 pf_s·pf_e)"
   },
   {
    "part": 8,
@@ -192,7 +195,9 @@
    "status": "original",
    "purpose": "피펫필러 E 자세 사진 원본",
    "used_by": [],
-   "used_by_tools": []
+   "used_by_tools": [
+    "motion_format/ASSETS.md"
+   ]
   },
   {
    "path": "_원본그림/pf-v10/pf-v10-S.png",
@@ -204,7 +209,9 @@
    "status": "original",
    "purpose": "피펫필러 S 자세 사진 원본",
    "used_by": [],
-   "used_by_tools": []
+   "used_by_tools": [
+    "motion_format/ASSETS.md"
+   ]
   },
   {
    "path": "_원본그림/pf-v10/pf-v10-drop.png",
@@ -218,7 +225,9 @@
    "used_by": [
     "motion_format/js/scenes/reagent.js"
    ],
-   "used_by_tools": []
+   "used_by_tools": [
+    "motion_format/ASSETS.md"
+   ]
   },
   {
    "path": "_원본그림/피펫잡은손.png",
@@ -250,6 +259,7 @@
     "motion_format/js/scenes/reagent.js"
    ],
    "used_by_tools": [
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/cut_grip2.py",
     "motion_format/img/hands/_tools/cut_hand_rig.py",
     "motion_format/img/hands/_tools/vec_hand.py"
@@ -992,6 +1002,7 @@
    "purpose": "손 자르기 결과를 한 장에 늘어놓은 확인 그림(작업용 · 미사용)",
    "used_by": [],
    "used_by_tools": [
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/make_check.py",
     "motion_format/img/hands/_tools/cut_hand_rig.py"
    ]
@@ -1316,6 +1327,7 @@
     "part5"
    ],
    "used_by_tools": [
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/cut_grip2.py"
    ]
   },
@@ -1332,6 +1344,7 @@
     "part5"
    ],
    "used_by_tools": [
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/cut_grip2.py"
    ]
   },
@@ -1388,6 +1401,7 @@
    "purpose": "위와 같은 목적의 엄지 판(미사용)",
    "used_by": [],
    "used_by_tools": [
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/cut_hand_rig.py"
    ]
   },
@@ -1437,6 +1451,7 @@
    ],
    "used_by_tools": [
     "README.md",
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/pf_poses.json"
    ]
   },
@@ -1448,12 +1463,14 @@
    "h": 1698,
    "md5": "d22ec64676fa",
    "status": "active",
-   "purpose": "피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세. 원본 _원본그림/pf-v10/pf-v10-E.png",
+   "purpose": "피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-E.png",
    "used_by": [
-    "part5"
+    "part5",
+    "part7"
    ],
    "used_by_tools": [
     "README.md",
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/pf_poses.json"
    ]
   },
@@ -1465,12 +1482,14 @@
    "h": 1698,
    "md5": "3dadc1a3fd31",
    "status": "active",
-   "purpose": "피펫필러를 한 손으로 쥔 그림 — 엄지로 S(빨아올리기)를 누르는 자세. 원본 _원본그림/pf-v10/pf-v10-S.png",
+   "purpose": "피펫필러를 한 손으로 쥔 그림 — 엄지로 S(빨아올리기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-S.png",
    "used_by": [
-    "part5"
+    "part5",
+    "part7"
    ],
    "used_by_tools": [
     "README.md",
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/pf_poses.json"
    ]
   },
@@ -1485,6 +1504,7 @@
    "purpose": "위와 같은 시안(미사용)",
    "used_by": [],
    "used_by_tools": [
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/cut_poses3.py"
    ]
   },
@@ -1544,6 +1564,7 @@
    "purpose": "오른손 그립 그림 2배 판(미사용)",
    "used_by": [],
    "used_by_tools": [
+    "motion_format/ASSETS.md",
     "motion_format/img/hands/hands.json",
     "motion_format/img/hands/_tools/cut_hands.py"
    ]

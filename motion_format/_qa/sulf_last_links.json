@@ -1,0 +1,137 @@
+{
+ "rows": [
+  {
+   "check": "?run=7 → 황산 넣기 장면",
+   "ok": true,
+   "detail": {
+    "step": 0,
+    "id": "P01",
+    "miss": 0,
+    "busy": false,
+    "seat": 1,
+    "stopX": 0,
+    "wl": 470,
+    "turb": 1,
+    "dark": 0,
+    "amber": 0,
+    "line": 1,
+    "hand": 0,
+    "toolA": 0,
+    "tx": 210,
+    "ty": -150,
+    "lv": 114.6,
+    "press": "",
+    "cylV": 0,
+    "flV": 0,
+    "vol": 0,
+    "cyRot": 0,
+    "y100": 632,
+    "ans": [
+     2,
+     1,
+     3,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "check": "?run=6,7&at=7 → 황산 넣기 장면",
+   "ok": true,
+   "detail": {
+    "step": 0,
+    "id": "P01",
+    "miss": 0,
+    "busy": false,
+    "seat": 1,
+    "stopX": 0,
+    "wl": 470,
+    "turb": 1,
+    "dark": 0,
+    "amber": 0,
+    "line": 1,
+    "hand": 0,
+    "toolA": 0,
+    "tx": 210,
+    "ty": -150,
+    "lv": 114.6,
+    "press": "",
+    "cylV": 0,
+    "flV": 0,
+    "vol": 0,
+    "cyRot": 0,
+    "y100": 632,
+    "ans": [
+     2,
+     1,
+     3,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "check": "?run=5,6,7&at=7 → 황산 넣기 장면",
+   "ok": true,
+   "detail": {
+    "step": 0,
+    "id": "P01",
+    "miss": 0,
+    "busy": false,
+    "seat": 1,
+    "stopX": 0,
+    "wl": 470,
+    "turb": 1,
+    "dark": 0,
+    "amber": 0,
+    "line": 1,
+    "hand": 0,
+    "toolA": 0,
+    "tx": 210,
+    "ty": -150,
+    "lv": 114.6,
+    "press": "",
+    "cylV": 0,
+    "flV": 0,
+    "vol": 0,
+    "cyRot": 0,
+    "y100": 632,
+    "ans": [
+     2,
+     1,
+     3,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "check": "?run=6,7 6번 끝 → 7번 안내",
+   "ok": true,
+   "detail": {
+    "k": "7",
+    "t": "황산 넣기 · 다음 파트",
+    "search": "?run=5,6,7&at=7",
+    "auto": false
+   }
+  },
+  {
+   "check": "박스 메뉴 7번 활성",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "text": "7황산 넣기침전을 녹여 시료 만들기"
+   }
+  },
+  {
+   "check": "주소 연결 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "pass": 6,
+ "total": 6
+}
