@@ -7,6 +7,7 @@
  *      7.2.5 BOD병의 용액 200 mL를 정확히 취하여 황색이 될 때까지 티오황산나트륨용액으로 적정한 다음 …(파트 8)
  *      4.13  황산용액(3 M) — 황산 180 mL 를 정제수 1 L 에 섞으면서 천천히 넣어 식힌다.
  *  - 톤: ② 시약 넣기와 같다. 기구·글자는 코드(SVG), 손·필러만 그림(img/hands/pf_s · pf_e).
+ *    메스실린더를 쥔 손도 그림(img/hands/hand_grip.png — ⑧ 전분 점적병 손과 같은 그림).
  *    피펫은 ②와 같은 홀피펫 기하(PIP_TF 등)를 쓰고 배에 「2 mL」, 표선은 가는 빨간 선.
  *  - 맑은 층 100 mL 선: BOD병 겉모양(props.js BOD)을 회전체로 보고 액면에서 1/3(100 mL) 되는 높이를 계산한다(clearLineY).
  *  - 안전(보안경·장갑, 병목 벽을 따라 천천히): 무대 위 한 줄 칩(#sSafe)과 3단계 자막에 함께 적는다.
@@ -45,6 +46,16 @@
   }
   var PIP_IN = pipD(0);
   var TOOL = { bulb: { rx: 31.1, ry: 31.1 }, mark: { y: uy(LV_MARK) }, tip: { y: 506 } };
+
+  // ───────────────────────────── 메스실린더를 쥔 손 그림 — 자리표는 img/hands/hand_poses.json 의 grip
+  //   원점 = 쥐는 자리(손가락이 감싸는 축). 그림을 좌우로 뒤집어(scale 음수) 소매가 왼쪽 위로 가게 한다 —
+  //   실린더를 기울이면(rotate +70°) 소매가 오른쪽 위로 돌아 삼각플라스크를 가리지 않는다.
+  var CY_HAND = { w: 860, h: 830, ax: 310, ay: 550 };            // hand_grip.png 크기 · 쥐는 자리
+  var CY_AT = { x: 1345, y: 648, s: .26, rot: 45 };               // 실린더 좌표계에 얹는 자리(회전·크기)
+  function cyHandSVG() {
+    return '<image href="img/hands/hand_grip.png" x="' + -CY_HAND.ax + '" y="' + -CY_HAND.ay +
+      '" width="' + CY_HAND.w + '" height="' + CY_HAND.h + '"/>';
+  }
 
   // ───────────────────────────── 손 그림(pf-v10) — 그림마다 고무구 가운데·반지름을 도구 원점·고무구 반지름에 맞춘다
   var POSE3 = { s: { w: 926, h: 1698, cx: 462, cy: 180.5, r: 82 }, e: { w: 926, h: 1698, cx: 462, cy: 181.5, r: 82 } };
@@ -134,14 +145,8 @@
     '<g id="sCyGrp">',
     ' <g clip-path="url(#sCyClip)"><rect id="sCyLiq" x="1268" y="742" width="124" height="24" fill="url(#sgAmber)" opacity="0"/></g>',
     ' <g class="pop" style="--d:.15s">' + cylSVG() + '</g>',
-    // 실린더를 쥔 손(기울여 부을 때) — ② 시약과 같은 손 그림을 작게
-    ' <g id="sCyHand" opacity="0" filter="url(#fShS)"><g transform="translate(1444 606) scale(.72) translate(-1122 -430)">',
-    '  <rect x="1140" y="380" width="140" height="86" rx="28" fill="#fff" stroke="#c9cdec" stroke-width="3"/>',
-    '  <rect x="1136" y="386" width="16" height="74" rx="8" fill="#e0e3f3"/>',
-    '  <path d="M1100 388 Q1150 382 1156 412 L1156 448 Q1150 470 1112 468 Q1088 464 1088 430 Q1088 394 1100 388 Z" class="skin"/>',
-    '  <path d="M1108 394 L1056 395.5 C1046 395.5 1046 412.5 1056 412.5 L1108 414 Z" class="skin"/><path d="M1108 416 L1052 417.5 C1042 417.5 1042 434.5 1052 434.5 L1108 436 Z" class="skin"/><path d="M1106 439 L1062 440.4 C1052 440.4 1052 455.6 1062 455.6 L1106 457 Z" class="skin"/>',
-    '  <path d="M1060 396 v16 M1062 418 v16 M1068 440 v15" fill="none" stroke="#dc9f7b" stroke-width="2.5" stroke-linecap="round"/></g></g>',
-    '</g>',
+    // 실린더를 쥔 손(기울여 부을 때) — 그림(img/hands/hand_grip.png)을 실린더 좌표계에 얹는다(기울면 함께 돈다)
+    ' <g id="sCyHand" opacity="0" filter="url(#fShS)"><g id="sCyHandTf">' + cyHandSVG() + '</g></g>',
 
     // ── 삼각플라스크(속)
     '<g clip-path="url(#sFlClip)"><rect id="sFlLiq" x="' + (FLX - 80) + '" y="' + (FLOOR - 4) + '" width="160" height="20" fill="url(#sgAmber)" opacity="0"/></g>',
@@ -267,6 +272,8 @@
 
   function mount() {
     $('app').classList.add('sc-sulf');
+    $('sCyHandTf').setAttribute('transform', 'translate(' + CY_AT.x + ' ' + CY_AT.y + ') rotate(' + CY_AT.rot +
+      ') scale(' + (-CY_AT.s) + ' ' + CY_AT.s + ')');
     if (!$('sSafe')) {
       var chip = document.createElement('div');
       chip.id = 'sSafe'; chip.setAttribute('role', 'note');

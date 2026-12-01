@@ -19,6 +19,9 @@ PURPOSE = {
     'motion_format/img/hands/pf_e.png': '피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-E.png',
     'motion_format/img/hands/pf_d.png': '피펫필러 한 손 그립 — 끝방울: 검지로 옆관 끝 마개를 덮고 당기는 자세. 원본 _원본그림/pf-v10/pf-v10-drop.png',
     'motion_format/img/hands/pf_poses.json': 'pf_s·pf_e·pf_d 그림마다 결속부(필러 줄기)와 고무구의 자리(cx·cy·r) — 화면에 놓을 때 쓴다',
+    'motion_format/img/hands/hand_grip.png': '무엇이든 감싸 쥐는 오른손(흰 가운 소매·5손가락·도구 없음) — ⑦ 메스실린더를 쥔 손 · ⑧ 전분 점적병을 쥔 손. 원본 _원본그림/손-v2/hand-grip.png',
+    'motion_format/img/hands/hand_cock.png': '엄지·검지 끝으로 집는 손(흰 가운 소매) — ⑧ 뷰렛 코크 손잡이를 돌린다. 원본 _원본그림/손-v2/hand-cock.png',
+    'motion_format/img/hands/hand_poses.json': 'hand_grip·hand_cock 그림마다 쥐는 자리(손가락이 감싸는 축 · 엄지와 검지 사이)의 자리(ax·ay) — 화면에 놓을 때 쓴다',
     'motion_format/img/hands/grip2.png': '오른손 하나가 필러를 감싸 쥐고 피펫까지 든 그림(② 시약 넣기에서 실제 사용). 원본 _원본그림/피펫잡은손_v2.png',
     'motion_format/img/hands/grip2_tip.png': '끝방울 단계에서 검지가 옆관 마개를 덮은 모습만 따로 잘라 낸 그림',
     'motion_format/img/hands/hand_base.png': '코드 SVG 손을 만들 때 쓰려고 잘라 낸 손 그림(지금 손은 코드로 그린다 · 미사용)',
@@ -42,6 +45,8 @@ PURPOSE = {
     '_원본그림/pf-v10/pf-v10-S.png': '피펫필러 S 자세 사진 원본',
     '_원본그림/pf-v10/pf-v10-E.png': '피펫필러 E 자세 사진 원본',
     '_원본그림/pf-v10/pf-v10-drop.png': '피펫필러 끝방울 자세 사진 원본',
+    '_원본그림/손-v2/hand-grip.png': '쥐는 손 그림 원본(흰 바탕 · 소매 포함) — img/hands/hand_grip.png 의 원본',
+    '_원본그림/손-v2/hand-cock.png': '집는 손 그림 원본(흰 바탕 · 소매 포함 · 붉은 코크 없음) — img/hands/hand_cock.png 의 원본',
 }
 
 # 지금 화면이 실제로 쓰는 그림 — 사람이 정한다(코드가 이름을 조립해 참조하는 경우가 있어 글자 검색만으로는 알 수 없다)
@@ -52,6 +57,9 @@ ACTIVE = {
     'motion_format/img/hands/pf_e.png': ['part5', 'part7'],
     'motion_format/img/hands/pf_d.png': ['part5'],
     'motion_format/img/hands/pf_poses.json': ['part5'],
+    'motion_format/img/hands/hand_grip.png': ['part7', 'part8'],
+    'motion_format/img/hands/hand_cock.png': ['part8'],
+    'motion_format/img/hands/hand_poses.json': ['part7', 'part8'],
 }
 
 FOLDER_RULE = [
@@ -149,10 +157,13 @@ def main():
          'note': '손에 든 필러는 grip2 그림, 피펫·병·꽂이는 코드 SVG'},
         {'part': 6, 'name': '구술평가', 'scene': 'motion_format/js/scenes/oral.js', 'style': 'motion_format/css/scenes/oral.css', 'images': [], 'note': '면접관·테이블·원리 카드 전부 코드 SVG(그림 파일 0개)'},
         {'part': 7, 'name': '황산 넣기', 'scene': 'motion_format/js/scenes/sulfuric.js', 'style': 'motion_format/css/scenes/sulfuric.css',
-         'images': ['motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png'],
-         'note': '황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 손·필러만 그림(②와 같은 pf_s·pf_e)'},
+         'images': ['motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png',
+                    'motion_format/img/hands/hand_grip.png', 'motion_format/img/hands/hand_poses.json'],
+         'note': '황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 필러를 쥔 손은 pf_s·pf_e, 실린더를 쥔 손은 hand_grip'},
         {'part': 8, 'name': '적정', 'scene': 'motion_format/js/scenes/titration.js', 'style': 'motion_format/css/scenes/titration.css',
-         'images': [], 'note': '뷰렛·코크·삼각플라스크·전분 점적병·손 전부 코드 SVG(그림 파일 0개)'},
+         'images': ['motion_format/img/hands/hand_cock.png', 'motion_format/img/hands/hand_grip.png',
+                    'motion_format/img/hands/hand_poses.json'],
+         'note': '뷰렛·코크·삼각플라스크·전분 점적병은 코드 SVG, 코크를 집는 손은 hand_cock, 점적병을 쥔 손은 hand_grip'},
         {'part': 9, 'name': '보고서', 'scene': 'motion_format/js/scenes/report.js', 'style': 'motion_format/css/scenes/report.css', 'images': [], 'note': '보고서 용지·기록 칸·계산식·확인 도장 전부 코드 SVG(그림 파일 0개)'},
     ]
 

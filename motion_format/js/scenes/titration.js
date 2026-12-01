@@ -6,8 +6,8 @@
  *            용액이 청색에서 무색이 될 때까지 적정한다.
  *      8.1  DO(mg/L) = a × f × 0.2 × 1000 ÷ V₂   (a = 적정량 mL · f = 역가 · V₂ = 적정에 쓴 시료량 mL)
  *      종말점: 한 번 무색이 되면 다시 청색이 나타나도 더 적정하지 않는다(과적정 방지).
- *  - 톤: ⑦ 황산 넣기와 같다. 기구·글자는 코드(SVG), 손은 코드로 그린 벡터 손(⑦ sCyHand 와 같은 그림).
- *    그림 파일은 쓰지 않는다(ASSETS.md 파트 8 = 그림 0장).
+ *  - 톤: ⑦ 황산 넣기와 같다. 기구·글자는 코드(SVG), 손은 그림(img/hands/hand_cock.png — 코크를 집는 손 ·
+ *    img/hands/hand_grip.png — 전분 점적병을 쥐는 손). 코드 벡터 손은 쓰지 않는다.
  *  - 기하: 뷰렛 50 mL 눈금(0 눈금 y=96, 50 눈금 y=418 → 1 mL = 6.44) · 삼각플라스크 바닥 y=772 · 액면 200 mL y=678.
  *    수위·색은 S.bur · S.yel · S.blue · S.clr 네 값으로만 정해진다(?step= 바로 가기도 같은 값으로 세운다).
  */
@@ -81,24 +81,28 @@
       '</g>';
   }
 
-  // ───────────────────────────── 코드 손(⑦ sCyHand 과 같은 그림) — 원점 = 쥐는 자리
-  var HAND_BODY =
-    '<rect x="90" y="-40" width="140" height="86" rx="28" fill="#fff" stroke="#c9cdec" stroke-width="3"/>' +
-    '<rect x="86" y="-34" width="16" height="74" rx="8" fill="#e0e3f3"/>' +
-    '<path d="M50 -32 Q100 -38 106 -8 L106 28 Q100 50 62 48 Q38 44 38 10 Q38 -26 50 -32 Z" class="skin"/>' +
-    '<path d="M58 -26 L6 -24.5 C-4 -24.5 -4 -7.5 6 -7.5 L58 -6 Z" class="skin"/>' +
-    '<path d="M58 -4 L2 -2.5 C-8 -2.5 -8 14.5 2 14.5 L58 16 Z" class="skin"/>' +
-    '<path d="M56 19 L12 20.4 C2 20.4 2 35.6 12 35.6 L56 37 Z" class="skin"/>' +
-    '<path d="M10 -24 v16 M12 -2 v16 M18 20 v15" fill="none" stroke="#dc9f7b" stroke-width="2.5" stroke-linecap="round"/>';
+  // ───────────────────────────── 그림 손 — 자리표는 img/hands/hand_poses.json
+  //   hand_cock.png : 엄지·검지 끝으로 집는 손(원점 = 집는 자리) — 뷰렛 코크 손잡이를 돌린다
+  //   hand_grip.png : 무엇이든 감싸 쥐는 손(원점 = 쥐는 축) — 전분 점적병 목을 쥔다(⑦ 메스실린더 손과 같은 그림)
+  var HAND_COCK = { w: 806, h: 950, ax: 120, ay: 220 };
+  var HAND_GRIP = { w: 860, h: 830, ax: 310, ay: 550 };
+  var CK_AT = { x: 588, y: 450, s: .30, rot: -28 };     // 코크 손잡이 자리(각도는 S.cock 따라 조금씩 돈다)
+  var ST_AT = { x: 2, y: -88, s: .09, rot: 0 };         // 전분 점적병 목(병 좌표계 · 원점 = 병 바닥 가운데)
+  function handImg(tag, H) {
+    return '<image href="img/hands/hand_' + tag + '.png" x="' + -H.ax + '" y="' + -H.ay +
+      '" width="' + H.w + '" height="' + H.h + '"/>';
+  }
 
-  // ───────────────────────────── 전분 점적병(원점 = 병 바닥 가운데)
-  function starchSVG() {
+  // ───────────────────────────── 전분 점적병(원점 = 병 바닥 가운데) — 유리와 이름표를 나눠 그린다(손이 그 사이에 들어간다)
+  function starchGlassSVG() {
     return '<rect x="-30" y="-78" width="60" height="80" rx="10" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="3"/>' +
       '<rect x="-24" y="-72" width="48" height="68" rx="7" fill="#f7f4e6" opacity=".92"/>' +
       '<rect x="-10" y="-104" width="20" height="28" rx="4" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="2.6"/>' +
       '<rect x="-16" y="-118" width="32" height="16" rx="6" fill="#8a90c8"/>' +
-      '<path d="M-3 -118 L-2 -134 L2 -134 L3 -118 Z" fill="#eef1fb" stroke="#8f97cf" stroke-width="2"/>' +
-      '<rect x="-22" y="-62" width="44" height="34" rx="6" fill="#fff" stroke="#c9cdec" stroke-width="2"/>' +
+      '<path d="M-3 -118 L-2 -134 L2 -134 L3 -118 Z" fill="#eef1fb" stroke="#8f97cf" stroke-width="2"/>';
+  }
+  function starchLabelSVG() {
+    return '<rect x="-22" y="-62" width="44" height="34" rx="6" fill="#fff" stroke="#c9cdec" stroke-width="2"/>' +
       '<text x="0" y="-40" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#4f57a8">전분</text>' +
       '<text x="0" y="-27" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#8a90c8">1 %</text>';
   }
@@ -159,14 +163,15 @@
     ' <path d="M512 700 L512 744" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>',
     '</g>',
 
-    // ── 전분 점적병 + 그 손
+    // ── 전분 점적병(유리 → 손 → 이름표) — 손이 유리 앞, 이름표 뒤에 온다
     '<g id="tStGrp">',
-    ' <g id="tStHand" opacity="0" filter="url(#tShS)" transform="translate(22 -34) scale(.46) rotate(-8)">' + HAND_BODY + '</g>',
-    ' <g class="pop" style="--d:.4s">' + starchSVG() + '</g>',
+    ' <g class="pop" style="--d:.4s">' + starchGlassSVG() + '</g>',
+    ' <g id="tStHand" opacity="0" filter="url(#tShS)">' + handImg('grip', HAND_GRIP) + '</g>',
+    ' <g class="pop" style="--d:.4s">' + starchLabelSVG() + '</g>',
     '</g>',
 
     // ── 뷰렛 코크를 쥔 손
-    '<g id="tCkHand" opacity="0" filter="url(#tShS)">' + HAND_BODY + '</g>',
+    '<g id="tCkHand" opacity="0" filter="url(#tShS)">' + handImg('cock', HAND_COCK) + '</g>',
 
     // ── 떨어지는 방울·줄기
     '<g id="tDrops"></g>',
@@ -270,7 +275,8 @@
 
     // 코크를 쥔 손
     $('tCkHand').style.opacity = r2(S.ck);
-    $('tCkHand').setAttribute('transform', 'translate(' + r1(584 + 16 * (1 - S.ck)) + ' ' + r1(459 + 6 * (1 - S.ck)) + ') scale(.42) rotate(-22)');
+    $('tCkHand').setAttribute('transform', 'translate(' + r1(CK_AT.x + 18 * (1 - S.ck)) + ' ' + r1(CK_AT.y + 7 * (1 - S.ck)) +
+      ') rotate(' + r2(CK_AT.rot - 16 * S.cock) + ') scale(' + CK_AT.s + ')');
 
     // 삼각플라스크를 쥔 손(플라스크와 같이 돈다)
 
@@ -310,7 +316,10 @@
   }
 
   // ───────────────────────────── 원자 동작
-  function mount() { $('app').classList.add('sc-titr'); }
+  function mount() {
+    $('app').classList.add('sc-titr');
+    $('tStHand').setAttribute('transform', 'translate(' + ST_AT.x + ' ' + ST_AT.y + ') rotate(' + ST_AT.rot + ') scale(' + ST_AT.s + ')');
+  }
   function drop(x, y, col, st) {
     S.drops.push({ x: x, y: y, v: 260 + Math.random() * 90, r: 3.4 + Math.random() * 1.6, life: 1.6, col: col, st: st });
   }

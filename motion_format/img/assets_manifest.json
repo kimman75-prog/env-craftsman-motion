@@ -81,17 +81,23 @@
    "style": "motion_format/css/scenes/sulfuric.css",
    "images": [
     "motion_format/img/hands/pf_s.png",
-    "motion_format/img/hands/pf_e.png"
+    "motion_format/img/hands/pf_e.png",
+    "motion_format/img/hands/hand_grip.png",
+    "motion_format/img/hands/hand_poses.json"
    ],
-   "note": "황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 손·필러만 그림(②와 같은 pf_s·pf_e)"
+   "note": "황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 필러를 쥔 손은 pf_s·pf_e, 실린더를 쥔 손은 hand_grip"
   },
   {
    "part": 8,
    "name": "적정",
    "scene": "motion_format/js/scenes/titration.js",
    "style": "motion_format/css/scenes/titration.css",
-   "images": [],
-   "note": "뷰렛·코크·삼각플라스크·전분 점적병·손 전부 코드 SVG(그림 파일 0개)"
+   "images": [
+    "motion_format/img/hands/hand_cock.png",
+    "motion_format/img/hands/hand_grip.png",
+    "motion_format/img/hands/hand_poses.json"
+   ],
+   "note": "뷰렛·코크·삼각플라스크·전분 점적병은 코드 SVG, 코크를 집는 손은 hand_cock, 점적병을 쥔 손은 hand_grip"
   },
   {
    "part": 9,
@@ -227,6 +233,38 @@
    ],
    "used_by_tools": [
     "motion_format/ASSETS.md"
+   ]
+  },
+  {
+   "path": "_원본그림/손-v2/hand-cock.png",
+   "format": "png",
+   "bytes": 1222176,
+   "w": 926,
+   "h": 1698,
+   "md5": "5bca239e5edd",
+   "status": "original",
+   "purpose": "집는 손 그림 원본(흰 바탕 · 소매 포함 · 붉은 코크 없음) — img/hands/hand_cock.png 의 원본",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/ASSETS.md",
+    "motion_format/img/hands/hand_poses.json",
+    "motion_format/img/hands/_tools/cut_grip_cock.py"
+   ]
+  },
+  {
+   "path": "_원본그림/손-v2/hand-grip.png",
+   "format": "png",
+   "bytes": 1115052,
+   "w": 926,
+   "h": 1698,
+   "md5": "8d4318c8fd90",
+   "status": "original",
+   "purpose": "쥐는 손 그림 원본(흰 바탕 · 소매 포함) — img/hands/hand_grip.png 의 원본",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/ASSETS.md",
+    "motion_format/img/hands/hand_poses.json",
+    "motion_format/img/hands/_tools/cut_grip_cock.py"
    ]
   },
   {
@@ -1360,6 +1398,42 @@
    "used_by": [],
    "used_by_tools": [
     "motion_format/img/hands/_tools/cut_hand_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_cock.png",
+   "format": "png",
+   "bytes": 612201,
+   "w": 806,
+   "h": 950,
+   "md5": "799db5b7b600",
+   "status": "active",
+   "purpose": "엄지·검지 끝으로 집는 손(흰 가운 소매) — ⑧ 뷰렛 코크 손잡이를 돌린다. 원본 _원본그림/손-v2/hand-cock.png",
+   "used_by": [
+    "part8"
+   ],
+   "used_by_tools": [
+    "motion_format/ASSETS.md",
+    "motion_format/img/hands/hand_poses.json"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_grip.png",
+   "format": "png",
+   "bytes": 562619,
+   "w": 860,
+   "h": 830,
+   "md5": "9e5a282f3624",
+   "status": "active",
+   "purpose": "무엇이든 감싸 쥐는 오른손(흰 가운 소매·5손가락·도구 없음) — ⑦ 메스실린더를 쥔 손 · ⑧ 전분 점적병을 쥔 손. 원본 _원본그림/손-v2/hand-grip.png",
+   "used_by": [
+    "part7",
+    "part8"
+   ],
+   "used_by_tools": [
+    "motion_format/ASSETS.md",
+    "motion_format/_qa/shot_svghand.py",
+    "motion_format/img/hands/hand_poses.json"
    ]
   },
   {

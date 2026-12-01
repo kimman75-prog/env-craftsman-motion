@@ -1,11 +1,12 @@
 # 그림(에셋) 정리표 — 환경기능사 실기 모션그래픽
 
-이 저장소의 그림은 **거의 다 코드(SVG)** 다. 사진에서 잘라 낸 파일은 **손 그림 5장 + 자리표 1개**뿐이고,
+이 저장소의 그림은 **거의 다 코드(SVG)** 다. 사진에서 잘라 낸 파일은 **손 그림 5장 + 자리표 1개**, 그리고 AI로 그려 잘라 낸 **손 그림 2장 + 자리표 1개**뿐이고,
 그 5장은 ② 시약 넣기(`js/scenes/reagent.js`)와 ⑦ 황산 넣기(`js/scenes/sulfuric.js`)만 쓴다
-(⑦은 그중 `pf_s.png` · `pf_e.png` 두 장). 1~4·6·8·9번 장면은 `img/` 를 전혀 읽지 않는다
-(⑧ 적정의 손 — 코크를 쥔 손·전분 점적병을 든 손 — 은 ⑦ `sCyHand` 와 같은 **코드 벡터 손**이다).
+(⑦은 그중 `pf_s.png` · `pf_e.png` 두 장).
+1~4·6·9번 장면은 `img/` 를 전혀 읽지 않는다.
+**⑦ 메스실린더를 쥔 손과 ⑧ 코크를 집는 손·전분 점적병을 쥔 손은 그림**(`hand_grip.png` · `hand_cock.png`)이다.
 
-- 목록(기계용): [`motion_format/img/assets_manifest.json`](img/assets_manifest.json) — 그림 107개 전부, 크기·픽셀·해시·상태·용도·참조한 파일
+- 목록(기계용): [`motion_format/img/assets_manifest.json`](img/assets_manifest.json) — 그림 110개 전부, 크기·픽셀·해시·상태·용도·참조한 파일
 - 다시 만들기: `python motion_format/_qa/make_assets_manifest.py`
 - 검사: `python motion_format/_qa/check_assets.py` (목록·실제 파일·파트 표·코드 참조가 서로 맞는지)
 
@@ -20,11 +21,11 @@
 | 4 물 받기 | `js/scenes/sampling.js` | `css/scenes/sampling.css` | 없음 | 물통·사이펀·BOD병·손 (코드) |
 | 5 시약 넣기 | `js/scenes/reagent.js` | `css/scenes/reagent.css` | **손 그림 5장 + `pf_poses.json`** | 손에 든 필러·피펫은 사진, 병·꽂이·글자는 코드 |
 | 6 구술평가 | `js/scenes/oral.js` | `css/scenes/oral.css` | 없음 | 면접관·테이블·수험자 + 원리 카드 7장 (전부 코드) |
-| 7 황산 넣기 | `js/scenes/sulfuric.js` | `css/scenes/sulfuric.css` | **`pf_s.png` · `pf_e.png`** (②와 같은 두 장) | 황산병·BOD병·메스실린더·삼각플라스크·손은 코드, 필러를 쥔 손만 그림 |
-| 8 적정 | `js/scenes/titration.js` | `css/scenes/titration.css` | 없음 | 뷰렛·코크·삼각플라스크·전분 점적병·코드 손 (전부 코드) |
+| 7 황산 넣기 | `js/scenes/sulfuric.js` | `css/scenes/sulfuric.css` | **`pf_s.png` · `pf_e.png`** (②와 같은 두 장) · **`hand_grip.png`** (실린더를 쥔 손) | 황산병·BOD병·메스실린더·삼각플라스크·BOD병을 쥔 손은 코드, 필러를 쥔 손·실린더를 쥔 손은 그림 |
+| 8 적정 | `js/scenes/titration.js` | `css/scenes/titration.css` | **`hand_cock.png`** (코크를 집는 손) · **`hand_grip.png`** (전분 점적병을 쥔 손) | 뷰렛·코크·삼각플라스크·전분 점적병은 코드, 손 2개는 그림 |
 | 9 보고서 | `js/scenes/report.js` | `css/scenes/report.css` | 없음 | 보고서 용지·기록 칸·계산식·확인 도장 (전부 코드) |
 
-## 2. 쓰는 그림 (active · 5장)
+## 2. 쓰는 그림 (active · 7장 + 자리표 2개)
 
 | 파일 | 규격 | 용도 | 원본 |
 |---|---|---|---|
@@ -33,9 +34,16 @@
 | `img/hands/pf_s.png` | PNG 926×1698 · 774 KB | 필러 한 손 그립 — 엄지로 **S**(빨아올리기) · ②·⑦ | `_원본그림/pf-v10/pf-v10-S.png` |
 | `img/hands/pf_e.png` | PNG 926×1698 · 810 KB | 필러 한 손 그립 — 엄지로 **E**(내보내기) · ②·⑦ | `_원본그림/pf-v10/pf-v10-E.png` |
 | `img/hands/pf_d.png` | PNG 926×1698 · 777 KB | 필러 한 손 그립 — **끝방울**(검지로 마개) | `_원본그림/pf-v10/pf-v10-drop.png` |
+| `img/hands/hand_grip.png` | PNG 840×810 · 494 KB | 무엇이든 감싸 쥐는 오른손(흰 가운 소매 · 5손가락 · 도구 없음) — ⑦ 메스실린더 · ⑧ 전분 점적병 | `_원본그림/손-v2/hand-grip.png` |
+| `img/hands/hand_cock.png` | PNG 806×950 · 562 KB | 엄지·검지 끝으로 집는 손(흰 가운 소매) — ⑧ 뷰렛 코크 손잡이를 돌린다 | `_원본그림/손-v2/hand-cock.png` |
 
 자리표 `img/hands/pf_poses.json` — 위 세 그림에서 **결속부(필러 줄기)** 와 **고무구**가 그림 안 어디에 있는지
 (`w·h·cx·cy·r`). `reagent.js` 의 `POSE3` 상수가 이 값을 그대로 쓴다(그림을 바꾸면 여기 숫자도 다시 잰다).
+
+자리표 `img/hands/hand_poses.json` — `hand_grip` · `hand_cock` 에서 **쥐는 자리**(손가락이 감싸는 축 · 엄지와 검지 사이)가
+그림 안 어디에 있는지(`w·h·ax·ay`). 장면 코드는 그림을 `x = -ax, y = -ay` 에 놓고 그 자리를 기구에 맞춘다
+(`sulfuric.js` `CY_AT` · `titration.js` `CK_AT` · `ST_AT`). 그림은 `_tools/cut_grip_cock.py` 가 원본에서 잘라 낸다
+(흰 바탕 → 알파 · 실험복 흰 소매는 살림 · 소매 끝은 흐려서 끊음 · 자리표 다시 적기).
 
 필러 조작 이름: **A**(공기 빼기) · **S**(빨아올리기) · **E**(내보내기) · 끝방울은 옆관 끝 마개를 검지로 덮고 당긴다.
 
@@ -58,15 +66,15 @@
 | `motion_format/img/hands/` | 손 그림 + `_tools/`(자르기 스크립트) + `_tools/_probe/`(자르기 실험 산출물 24장) | 일부 |
 | `motion_format/_qa/` | 헤드리스 검사 스크립트(`verify_*.py`)와 확인 캡처 32장 | ❌ |
 | `motion_format/_archive/scenes/` | 지난 판 장면 파일(`reagent.js.*` 3개) — 실행되지 않음 | ❌ |
-| `_원본그림/` | 손·필러 사진 원본 8장(pf-v10 3장 포함). **고치거나 옮기지 않는다** | ❌ (자르기 입력) |
+| `_원본그림/` | 손·필러 사진 원본 8장(pf-v10 3장 포함) + AI로 그린 손 원본 2장(`손-v2/`). **고치거나 옮기지 않는다** | ❌ (자르기 입력) |
 | `hand3d/out/` | 3D 손 실험 렌더 9장 | ❌ |
 | `menu_mockups/` | 목차 화면 시안 a~d 와 캡처 15장 (지금 메뉴의 원본) | ❌ |
 | `motion_sampling/` | ① 채수 원본 장면(옛 판) — 지금은 `scenes/sampling.js` 로 옮김 | ❌ |
 
 ## 5. 규칙
 
-1. **글자·기구·사람은 코드로 그린다.** 새 그림 파일은 사진에서 잘라 낸 손처럼 코드로 못 그리는 것만.
-2. 새 그림은 `motion_format/img/hands/` 에 `<도구>_<자세>.png` 로 넣는다(예: `pf_a.png`).
+1. **글자·기구·사람은 코드로 그린다.** 새 그림 파일은 손처럼 코드로 못 그리는 것만.
+2. 새 그림은 `motion_format/img/hands/` 에 `<도구>_<자세>.png` 로 넣는다(예: `pf_a.png` · `hand_grip.png`). 코드 손을 대신하는 그림은 원본을 `_원본그림/` 에 두고 `_tools/` 의 자르기 스크립트로 만든다.
 3. 넣은 뒤 → `make_assets_manifest.py` → `check_assets.py`. 목록에 용도 한 줄이 비면 검사가 실패한다.
 4. 장면 코드는 `index.html` 기준 상대 경로(`img/hands/…`)를 쓴다. 목록의 `path` 는 저장소 뿌리 기준이다.
 5. `_원본그림/` 은 사진 원본이다. 자르기 스크립트의 입력이므로 옮기거나 덮어쓰지 않는다.
