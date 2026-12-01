@@ -163,11 +163,16 @@ body {
   /* 좁은 세로 화면: 보기 칸과 도구 단추가 한 줄에 다 들어가지 않아 띠가 넘치고 보기가 한 글자씩 쌓인다
      → 아래 띠를 두 줄로 접는다(보기 줄 + 도구 줄). 데스크톱·태블릿(>820px) 레이아웃은 그대로다. */
   #bar { flex-wrap: wrap; height: auto; padding: 8px 12px 6px; row-gap: 2px; }
-  #choices { flex: 1 1 100%; flex-direction: column; }
-  .ch { flex: 0 0 auto; min-height: 46px; padding: 6px 8px; gap: 8px; font-size: 14.5px; }
+  #choices { flex: 1 1 100%; }
+  .ch { min-height: 46px; padding: 6px 8px; gap: 8px; font-size: 14.5px; }
   .ch-k { width: 24px; height: 24px; font-size: 13px; }
   .tools { flex: 1 1 100%; justify-content: flex-end; }
   .tl { min-height: 40px; padding: 6px 10px; }
+}
+/* 휴대폰 폭: 한 줄에 3개를 넣으면 글자가 한 글자씩 쌓인다 → 보기를 세로로 쌓는다(태블릿 768 이상은 한 줄 유지) */
+@media (max-width: 560px) {
+  #choices { flex-direction: column; }
+  .ch { flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .go .pop, .ch, #capT { transition-duration: .01s; }
