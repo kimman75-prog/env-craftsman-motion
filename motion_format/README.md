@@ -32,6 +32,12 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 - 검사: `_qa/verify_menu.py`(`verify_toc.py` 는 목차가 없어져 쓰지 않음).
 점검: `window.__mg.state()` → `step,id,miss,busy` + 장면의 `inspect()` 값. `__mg.steps()` 단계 id 목록.
 
+## 알려진 문제
+
+- 폭 390px(휴대폰 세로)에서는 1~5번 장면의 보기 3개가 24px 폭으로 눌려 한 글자씩 세로로 쌓이고 아래 띠가 화면을 넘친다
+  (보기 높이 101~288px, 문서 높이 853~1047px > 844px · 2026-12-01 확인). 6 구술평가는 `css/scenes/oral.css` 의
+  「≤820px 이면 띠를 두 줄로」 규칙으로 막았다. 다른 장면에도 적용하려면 같은 규칙을 `css/engine.css` 로 옮긴다.
+
 ## 새 파트 장면을 추가하는 법
 
 1. `js/scenes/<이름>.js` 를 하나 만든다(`sampling.js` 를 본으로). 안에서 `MG.scene({...})` 을 한 번 부른다.
