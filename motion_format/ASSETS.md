@@ -4,7 +4,7 @@
 그 5장은 ② 시약 넣기(`js/scenes/reagent.js`)와 ⑦ 황산 넣기(`js/scenes/sulfuric.js`)만 쓴다
 (⑦은 그중 `pf_s.png` · `pf_e.png` 두 장).
 1~4·6·9번 장면은 `img/` 를 전혀 읽지 않는다.
-**⑦ 메스실린더를 쥔 손과 ⑧ 코크를 집는 손·전분 점적병을 쥔 손은 그림**(`hand_grip.png` · `hand_cock.png`)이다.
+**⑦ 메스실린더를 쥔 손·BOD병을 쥔 두 손과 ⑧ 코크를 집는 손·전분 점적병을 쥔 손은 그림**(`hand_grip.png` · `hand_cock.png`)이다.
 
 - 목록(기계용): [`motion_format/img/assets_manifest.json`](img/assets_manifest.json) — 그림 110개 전부, 크기·픽셀·해시·상태·용도·참조한 파일
 - 다시 만들기: `python motion_format/_qa/make_assets_manifest.py`
@@ -20,8 +20,8 @@
 | 3 번호표·대기 | `js/scenes/waiting.js` | `css/engine.css` | 없음 | 감독위원·수험자·비번호·등번호 (코드) |
 | 4 물 받기 | `js/scenes/sampling.js` | `css/scenes/sampling.css` | 없음 | 물통·사이펀·BOD병·손 (코드) |
 | 5 시약 넣기 | `js/scenes/reagent.js` | `css/scenes/reagent.css` | **손 그림 5장 + `pf_poses.json`** | 손에 든 필러·피펫은 사진, 병·꽂이·글자는 코드 |
-| 6 구술평가 | `js/scenes/oral.js` | `css/scenes/oral.css` | 없음 | 면접관·테이블·수험자 + 원리 카드 7장 (전부 코드) |
-| 7 황산 넣기 | `js/scenes/sulfuric.js` | `css/scenes/sulfuric.css` | **`pf_s.png` · `pf_e.png`** (②와 같은 두 장) · **`hand_grip.png`** (실린더를 쥔 손) | 황산병·BOD병·메스실린더·삼각플라스크·BOD병을 쥔 손은 코드, 필러를 쥔 손·실린더를 쥔 손은 그림 |
+| 6 구술평가 | `js/scenes/oral.js` | `css/scenes/oral.css` | 없음 | 면접관·테이블·수험자 + 대기시료채취장치 도식 카드 7장 (전부 코드) |
+| 7 황산 넣기 | `js/scenes/sulfuric.js` | `css/scenes/sulfuric.css` | **`pf_s.png` · `pf_e.png`** (②와 같은 두 장) · **`hand_grip.png`** (실린더를 쥔 손 · BOD병을 쥔 두 손) | 황산병·BOD병·메스실린더·삼각플라스크는 코드, 필러를 쥔 손·실린더와 BOD병을 쥔 손은 그림 |
 | 8 적정 | `js/scenes/titration.js` | `css/scenes/titration.css` | **`hand_cock.png`** (코크를 집는 손) · **`hand_grip.png`** (전분 점적병을 쥔 손) | 뷰렛·코크·삼각플라스크·전분 점적병은 코드, 손 2개는 그림 |
 | 9 보고서 | `js/scenes/report.js` | `css/scenes/report.css` | 없음 | 보고서 용지·기록 칸·계산식·확인 도장 (전부 코드) |
 
@@ -34,7 +34,7 @@
 | `img/hands/pf_s.png` | PNG 926×1698 · 774 KB | 필러 한 손 그립 — 엄지로 **S**(빨아올리기) · ②·⑦ | `_원본그림/pf-v10/pf-v10-S.png` |
 | `img/hands/pf_e.png` | PNG 926×1698 · 810 KB | 필러 한 손 그립 — 엄지로 **E**(내보내기) · ②·⑦ | `_원본그림/pf-v10/pf-v10-E.png` |
 | `img/hands/pf_d.png` | PNG 926×1698 · 777 KB | 필러 한 손 그립 — **끝방울**(검지로 마개) | `_원본그림/pf-v10/pf-v10-drop.png` |
-| `img/hands/hand_grip.png` | PNG 840×810 · 494 KB | 무엇이든 감싸 쥐는 오른손(흰 가운 소매 · 5손가락 · 도구 없음) — ⑦ 메스실린더 · ⑧ 전분 점적병 | `_원본그림/손-v2/hand-grip.png` |
+| `img/hands/hand_grip.png` | PNG 840×810 · 494 KB | 무엇이든 감싸 쥐는 오른손(흰 가운 소매 · 5손가락 · 도구 없음) — ⑦ 메스실린더 · ⑦ BOD병을 쥔 두 손 · ⑧ 전분 점적병 | `_원본그림/손-v2/hand-grip.png` |
 | `img/hands/hand_cock.png` | PNG 806×950 · 562 KB | 엄지·검지 끝으로 집는 손(흰 가운 소매) — ⑧ 뷰렛 코크 손잡이를 돌린다 | `_원본그림/손-v2/hand-cock.png` |
 
 자리표 `img/hands/pf_poses.json` — 위 세 그림에서 **결속부(필러 줄기)** 와 **고무구**가 그림 안 어디에 있는지

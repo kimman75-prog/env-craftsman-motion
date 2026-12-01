@@ -7,7 +7,7 @@
   - `js/menu.js` — 시작 화면 · 박스 메뉴 · 진행 순서(`?run=4,5,6`). 파트 이름은 여기 `NAMES` 한 곳.
   - `js/scenes/` — 파트별 장면
     - `intro.js` 0 시작 화면 · `home.js` 1 준비물 · `travel.js` 2 이동 · `waiting.js` 3 번호표·대기
-    - `sampling.js` 4 물 받기(사이펀) · `reagent.js` 5 시약 넣기(피펫 + 3밸브 필러) · `oral.js` 6 구술평가(원리 카드 7문항)
+    - `sampling.js` 4 물 받기(사이펀) · `reagent.js` 5 시약 넣기(피펫 + 3밸브 필러) · `oral.js` 6 구술평가(대기시료채취장치 카드 7문항)
     - `sulfuric.js` 7 황산 넣기(맑은 층 100 mL → 황산 2 mL → 침전 용해 → 시료 200 mL 분취)
     - `titration.js` 8 적정(뷰렛 0.025 N 티오황산나트륨 → 황색 적정 → 전분 1 mL 청색 → 한 방울씩 무색 종말점 → 눈금 5.0 mL)
     - `report.js` 9 보고서(적정량 a 기록 → 조건 f·V₁·V₂ → 시약 보정 R → 식 대입 5.03 mg/L → 현장 기록 → 확인 도장)

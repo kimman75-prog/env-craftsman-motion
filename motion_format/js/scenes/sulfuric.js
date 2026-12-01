@@ -56,6 +56,12 @@
     return '<image href="img/hands/hand_grip.png" x="' + -CY_HAND.ax + '" y="' + -CY_HAND.ay +
       '" width="' + CY_HAND.w + '" height="' + CY_HAND.h + '"/>';
   }
+  // BOD병을 양손으로 쥘 때(④ 마개 닫고 회전 · ⑤ 200 mL 취하기) — 같은 그림을 좌우로 마주 보게 놓는다
+  var HOLD_S = .24;
+  function holdHandSVG() {
+    return '<image href="img/hands/hand_grip.png" x="' + -CY_HAND.ax + '" y="' + -CY_HAND.ay +
+      '" width="' + CY_HAND.w + '" height="' + CY_HAND.h + '"/>';
+  }
 
   // ───────────────────────────── 손 그림(pf-v10) — 그림마다 고무구 가운데·반지름을 도구 원점·고무구 반지름에 맞춘다
   var POSE3 = { s: { w: 926, h: 1698, cx: 462, cy: 180.5, r: 82 }, e: { w: 926, h: 1698, cx: 462, cy: 181.5, r: 82 } };
@@ -174,15 +180,10 @@
     '  <path d="M970 456 L990 456" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
     ' </g>',
     ' <g id="sHold" opacity="0" filter="url(#fShS)">',
-    '  <g><rect x="1140" y="380" width="140" height="86" rx="28" fill="#fff" stroke="#c9cdec" stroke-width="3"/>',
-    '   <rect x="1136" y="386" width="16" height="74" rx="8" fill="#e0e3f3"/>',
-    '   <path d="M1100 388 Q1150 382 1156 412 L1156 448 Q1150 470 1112 468 Q1088 464 1088 430 Q1088 394 1100 388 Z" class="skin"/>',
-    '   <path d="M1108 394 L1056 395.5 C1046 395.5 1046 412.5 1056 412.5 L1108 414 Z" class="skin"/><path d="M1108 416 L1052 417.5 C1042 417.5 1042 434.5 1052 434.5 L1108 436 Z" class="skin"/><path d="M1106 439 L1062 440.4 C1052 440.4 1052 455.6 1062 455.6 L1106 457 Z" class="skin"/>',
-    '   <path d="M1060 396 v16 M1062 418 v16 M1068 440 v15" fill="none" stroke="#dc9f7b" stroke-width="2.5" stroke-linecap="round"/></g>',
-    '  <g transform="translate(32.6 2) rotate(-20 1000 600)">',
-    '   <rect x="952" y="578" width="98" height="52" rx="24" fill="#fff" stroke="#c9cdec" stroke-width="3"/>',
-    '   <path d="M968 556 Q1000 546 1032 556 Q1044 576 1030 598 Q1000 606 970 598 Q956 576 968 556 Z" class="skin"/>',
-    '   <path d="M986 572 L987.5 516 C987.5 502 1014.5 502 1014.5 516 L1016 572 Z" class="skin"/><ellipse cx="1001" cy="514" rx="5" ry="7" fill="#fbe3d3"/></g>',
+    // BOD병을 쥔 두 손 — 코드 벡터 손 대신 그림(img/hands/hand_grip.png · ⑦ 메스실린더·⑧ 전분 점적병과 같은 그림).
+    //  오른손은 병 오른쪽에서(소매 오른쪽 위), 왼손은 좌우를 뒤집어 병 왼쪽에서(소매 왼쪽 위). 병 변환 안에 있어 돌리면 함께 돈다.
+    '  <g transform="translate(1090 600) scale(' + HOLD_S + ')">' + holdHandSVG() + '</g>',
+    '  <g transform="translate(910 610) scale(' + (-HOLD_S) + ' ' + HOLD_S + ')">' + holdHandSVG() + '</g>',
     ' </g>',
     '</g>',
 
@@ -602,7 +603,7 @@
       neck: [870, 350, 1170, 815],
       acid: [40, 260, 940, 800],
       mouth: [700, 140, 1300, 660],
-      mix: [790, 230, 1250, 815],
+      mix: [640, 230, 1160, 815],                                      // ④ 마개 닫고 회전: 두 손으로 든 병(bx -170 → 830)을 화면 가운데
       pour: [1030, 280, 1520, 815],
       flask: [1180, 360, 1800, 815]
     },

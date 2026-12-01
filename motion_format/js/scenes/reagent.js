@@ -918,7 +918,7 @@
       ok: { t: 'E를 살짝살짝 눌러 한 방울씩', act: 'dripToMark', goal: function () { return near(tl(0).lv, LV_MARK, .05); } },
       traps: [{ t: 'E를 끝까지 꾹 누르기', act: 'holdE', why: T('{mark} 아래로 내려가 버려요.\nS로 다시 올려 맞춰야 해요.') },
         { t: T('{mark} 위인 채로 병에 넣기'), act: 'giveOver', why: T('아직 {mark}보다 위예요.\nE로 한 방울씩 내려요.') }] },
-    { id: 'K05a', name: '병 입구 위에 대기', cam: 'camL', pos: 1,
+    { id: 'K05a', name: '병 입구 위에 대기', cam: 'carry1', pos: 1,
       guide: T('1 mL를 정확히 맞췄어요.\n{pip} 끝은 어디에 둘까요?'),
       ok: { t: T('{bod} 입구 바로 위에 대기'), act: 'toMouth', goal: function () { return near(tl(0).x, BODX, 1) && tl(0).y + 506 < 479 && tl(0).y + 506 > 450; } },
       traps: [{ t: T('{bod} 안 시료 속까지 넣기'), act: 'dipInSample', why: R_INSIDE1 },
@@ -938,7 +938,7 @@
       ok: { t: T('{smallBulb} 누르기'), act: 'trigger', goal: function () { return tl(0).hang === 0 && tl(0).lv === LV0; } },
       traps: [{ t: 'E를 한 번 더 누르기', act: 'pressEAgain', why: 'E로는 끝에 남은 방울이\n나오지 않아요.' },
         { t: T('{pip} 끝을 시료에 담가 떼기'), act: 'dipTip', why: R_INSIDE1 }] },
-    { id: 'D2a', name: '피펫 제자리', cam: 'camL', pos: 3,    // 쓴 도구는 제 피펫꽂이로(구술 44행). 함정은 게임 D2a 와 같다
+    { id: 'D2a', name: '피펫 제자리', cam: 'holdL', pos: 3,    // 쓴 도구는 제 피펫꽂이로(구술 44행). 함정은 게임 D2a 와 같다
       guide: T('{mn} 1 mL를 넣었어요.\n쓴 {pip}은 어떻게 할까요?'),
       ok: { t: T('{rack}에 다시 꽂기'), act: 'rackIn', goal: function () { return inRack(0) && S.hand < .05; } },
       traps: [{ t: T('같은 {pip}으로 {second} 뜨기'), act: 'reuse', why: T('다른 시약이 섞여 {bottle}이\n오염돼요. 시약마다 제 {pip}.') },
@@ -953,7 +953,7 @@
       ok: { t: '눈높이 수평 · E 살짝살짝', act: 'mark2', goal: function () { return near(tl(1).lv, LV_MARK, .05) && Math.abs(S.eye) < .12; } },
       traps: [{ t: '위에서 내려다보며 E 끝까지 꾹', act: 'eyeUpHoldE', eye: -1, why: T('시차로 눈금이 틀리고\n{mark} 아래로 내려가 버려요.') },
         { t: '아래에서 올려다보며 E 살짝살짝', act: 'eyeDownDrip', eye: 1, why: '아래에서 올려다보면 시차로\n눈금이 틀리게 읽혀요.' }] },
-    { id: 'D2bc', name: '둘째 시약 넣기', cam: 'camR', pos: 1,
+    { id: 'D2bc', name: '둘째 시약 넣기', cam: 'holdS', pos: 1,
       guide: T('{second}도 1 mL를 맞췄어요.\n{bod}에는 어떻게 넣을까요?'),
       ok: { t: T('입구 위 E 끝까지 → {smallBulb}'), act: 'give2', goal: function () { return S.cloud > .9 && inRack(1) && tl(1).lv === LV0; } },
       traps: [{ t: '시료 속 E 끝까지 → 흔들어 털기', act: 'insideShake', why: R_INSIDE },
@@ -1027,9 +1027,9 @@
     },
     // 1 mL 를 맞춘 도구는 아직 시약병 위에 있다 → 시약병에서 꺼내 BOD병 입구 바로 위로
     K05a: function () {
-      return ACT.setY(0, Y_CARRY, .9)
-        .then(function () { return ACT.moveTo(0, BODX, 1.4); })
-        .then(function () { return Promise.all([camTo('mouth', 1.2), ACT.setY(0, BODY, 1.1)]); })
+      return Promise.all([camTo('carry1', .9), ACT.setY(0, Y_CARRY, .9)])
+        .then(function () { return Promise.all([camTo('mouth', 1.4), ACT.moveTo(0, BODX, 1.4)]); })
+        .then(function () { return ACT.setY(0, BODY, 1.1); })
         .then(function () { say(T('입구 위에서 떨어뜨려야\n병 안 시료가 묻지 않아요.'), 'ok'); return wait(1900); });
     },
     K05b: function () {
@@ -1075,9 +1075,9 @@
         .then(function () { return lensOff(); });
     },
     D2bc: function () {
-      return ACT.setY(1, Y_CARRY, .9)
-        .then(function () { return ACT.moveTo(1, BODX, 1.5); })
-        .then(function () { return Promise.all([camTo('give', 1.2), ACT.setY(1, BODY, 1.1)]); })
+      return Promise.all([camTo('holdS', .9), ACT.setY(1, Y_CARRY, .9)])
+        .then(function () { return Promise.all([camTo('give', 1.5), ACT.moveTo(1, BODX, 1.5)]); })
+        .then(function () { return ACT.setY(1, BODY, 1.1); })
         .then(function () {
           say('입구 위에서 끝방울까지\n내보내야 1 mL가 다 들어가요.', 'ok');
           MG.later(function () { tween(S, 'cloud', 1, 3.4); tween(S, 'wl', 498, 2.6); }, 700);
@@ -1143,20 +1143,25 @@
     label: '시약 넣기 장면',
     defs: DEFS,
     svg: SVG,
-    // 피사체 상자 [x0, y0, x1, y1]. 가까이 보는 상자는 도구를 화면 왼쪽 1/3 에 세운다(자막 가로 폭 밖)
+    // 카메라 상자 [x0, y0, x1, y1] — 상자의 **가운데**가 화면 가운데로 온다(fit).
+    //  2026-12-01 민부장님: 「시약 넣을 때 피펫이 왼쪽으로 쏠려 있어서 안 보임 → 중앙으로」
+    //  → 손에 든 피펫(도구 x)이 화면 가운데(45~50 %)에 오도록 상자 가운데를 도구 자리에 맞췄다. 확대 창(표선·끝방울)은 피펫 오른쪽(+225 · +350)에 있으므로 상자 폭을 그만큼 넓혀 잘리지 않게 했다.
     cams: {
       wide: [40, 60, 1800, 815],                  // 여는·끝 화면: 왼쪽 위 제목(x 40~)까지
       bod: [800, 380, 1290, 815],
       camL: [280, -235, 1250, 815], camR: [740, -235, 1820, 815],   // 들고 옮기는 장면(위로 든 도구의 머리까지): 왼쪽 시약병~BOD병 / BOD병~오른쪽 시약병
+      carry1: [-160, -235, 1040, 815],                              // ⑤ 병 입구 위로 옮기기: 피펫(440)을 가운데, BOD병(969)은 오른쪽에
+      holdL: [620, -130, 1320, 815],                                // ⑤ 쓴 피펫을 든 채(969) — 꽂이로 돌려놓기 전
+      holdS: [1310, -130, 2010, 815],                               // ⑤ 둘째 시약 1 mL 를 맞춘 채(1660) — BOD병으로 옮기기 전
       t1g: [315, 80, 1285, 815], t2g: [850, 80, 1790, 815],         // 도구가 꽂이에 꽂혀 있는 모습(안내)
-      fil1: [415, -200, 975, 230], fil2: [1635, -200, 2195, 230],   // 공기 빼기: 필러와 두 손
-      dip1: [135, 240, 625, 815], dip2: [135, 300, 625, 875],       // 피펫 끝과 시약 액면(화면 위 끝은 손과 배 사이의 줄기를 지난다 — 담글 때 같이 내려감)
-      t1: [290, -70, 910, 815], t2: [1190, -70, 1810, 815],         // 빨아올리기: 도구 전체 + 시약병
-      markS: [462, -60, 1022, 430],
-      mark1: [462, -110, 1022, 384], mark2: [1682, -110, 2242, 384],
+      fil1: [240, -200, 800, 230], fil2: [1300, -200, 1860, 230],   // 공기 빼기: 필러와 두 손(도구 440 · 1660 을 가운데)
+      dip1: [195, 240, 685, 815], dip2: [195, 300, 685, 875],       // 피펫 끝과 시약 액면(화면 위 끝은 손과 배 사이의 줄기를 지난다 — 담글 때 같이 내려감)
+      t1: [130, -70, 750, 815], t2: [1350, -70, 1970, 815],         // 빨아올리기: 도구 전체 + 시약병(피펫을 가운데)
+      markS: [160, -60, 780, 430],
+      mark1: [160, -110, 780, 384], mark2: [1350, -110, 1990, 384],  // 표선 확대: 피펫 가운데 + 창(오른쪽)
       give: [690, -120, 1310, 815],               // 아래 끝을 바닥(815)까지 — 병·피펫이 자막 띠 위에 든다
       mouth: [850, 380, 1150, 815],
-      fil: [960, -130, 1520, 250],                // 끝방울: 필러(검지·작은 구)와 두 손을 가까이. 피펫 끝은 「피펫 끝」 확대 창이 보여 준다
+      fil: [660, -130, 1440, 250],                // 끝방울: 필러(검지·작은 구)를 가운데 가까이. 피펫 끝은 「피펫 끝」 확대 창이 보여 준다
       flipc: [700, 130, 1300, 815]
     },
     home: 'wide',

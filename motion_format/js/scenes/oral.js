@@ -1,14 +1,23 @@
-/* 파트 6 구술평가(O01~O07) — 실기 구술 시험장: 평가위원 테이블 + 수험자 + 원리 도식 카드
+/* 파트 6 구술평가(O01~O07) — 실기 구술 시험장: 평가위원 테이블 + 수험자 + 대기시료채취장치 도식 카드
  *  - 엔진(js/engine.js)의 MG.scene({...}) 으로 등록한다. 카메라·자막·3지선다·감점은 엔진이 맡는다.
  *  - 그림은 모두 코드(SVG)로 그린다 — 이 장면이 쓰는 그림 파일은 없다.
  *  - 카드 7장은 한 줄로 이어 붙인 띠(#oStrip)이고, 정답을 고르면 다음 카드로 미끄러져 넘어간다.
- *    카드마다 그 원리의 도식(기포 · 갈색 침전 · 아지드 · 황산 · 전분 · 종말점 · 계산)이 들어 있다.
+ *    카드마다 그 원리의 도식(설치 순서 · 삼방코크 · 여과지 · 건조탑·가스미터 · 관 길이 · 흡수액·세척액)이 들어 있다.
  *  - 카드를 볼 때는 장면 앞에 옅은 막(#oVeil)을 덮어 카드만 또렷하게 남긴다(면접 장면은 흐려짐).
- *  - 문항 근거: 수질오염공정시험기준 ES 04308.1f 용존산소-적정법(2024)
- *      7.2.1 시약 1 mL 씩 넣고 기포 없게 마개 · 7.2.2 2분 이상 정치 · 7.2.3 맑은 층 100 mL 이상이면 황산 2 mL
- *      7.2.4 갈색 침전이 완전히 용해할 때까지 회전 · 7.2.5 200 mL 를 황색이 될 때까지 적정 → 전분 1 mL → 청색이 무색이 될 때까지
- *      8.1 DO(mg/L) = a × f × 0.2 × 1000 ÷ V₂ (a = 적정량 mL, f = 역가, V₂ = 적정에 쓴 시료량 mL · 시약 2 mL 보정은 (V₁−R)/V₁)
- *    아질산이온 방해와 아지드화나트륨 제거: 참고자료 9.1 Standard Methods 23rd ed. 4500-O(간섭물질)
+ *
+ *  ★ 2026-12-01 민부장님: 「구술평가는 대기시료 측정에 관한 거임 — 지금 용존산소 같은 건 나오지 않음」
+ *    → 용존산소 원리 문항을 걷어 내고 **대기시료채취장치** 구술평가로 전면 교체했다.
+ *  문항 내용(환경기능사 실기 구술평가 · 대기시료채취장치):
+ *    ① 설치 순서: 시료채취관 → 여과지홀더 → 삼방코크(바이패스병) → 흡수병 → 건조탑(미스트트랩) → 흡인펌프 → 가스미터
+ *    ② 삼방코크: 먼저 바이패스병(세척병) 방향으로 열어 배관 속 공기를 시료 가스로 치환한 뒤 흡수병으로 돌려 채취
+ *    ③ 여과지: 입자상 물질 제거(여과 솜은 흐름에 밀려 빠지지 않게)
+ *    ④ 건조탑·미스트트랩: 실리카겔 등으로 수분을 없애 펌프·가스미터 부식 방지 / 가스미터: 채취 시료량 측정
+ *    ⑤ 관 길이: 들어오는 관(굴뚝 쪽)은 길게 바닥 가까이, 나가는 관(가스미터 쪽)은 짧게 위쪽
+ *    ⑥⑦ 가스별 흡수액·세척액:
+ *        암모니아  흡수 붕산용액(0.5 W/V%)   · 세척 황산용액(10%)
+ *        염화수소  흡수 수산화나트륨(0.1 N)  · 세척 수산화나트륨(20 W/V%)
+ *        황산화물  흡수 과산화수소수(1+9)    · 세척 과산화수소수(1+9)
+ *        황화수소  흡수 아연아민착염용액      · 세척 수산화나트륨(20 W/V%)
  *  - 톤: menu.js 파트 6 아이콘(#3a3d55 · #5b5f78 · #c9cdec · #eef0fb)과 같은 라벤더·차콜 계열. 새 색을 만들지 않는다.
  */
 (function (MG) {
@@ -16,7 +25,6 @@
 
   var $ = MG.el, tween = MG.tween, wait = MG.wait, say = MG.say, camTo = MG.camTo;
   var easeIO = MG.ease.io, easeOut = MG.ease.out, easeBack = MG.ease.back;
-  var PR = window.MGP;
   function r1(v) { return Math.round(v * 10) / 10; }
   function r2(v) { return Math.round(v * 100) / 100; }
 
@@ -24,67 +32,336 @@
   var CARD_W = 620, CARD_PITCH = 636, CARD_X0 = 880, CARD_Y0 = 208;
   var WIN_X = 872, WIN_Y = 206, WIN_W = 636, WIN_H = 432;
 
+  // ───────────────────────────── 색·글자(장면 한 곳)
+  var INK = '#34374e', SUB = '#5b5f78', ACC = '#6e76c8', ACC2 = '#4f57a8', SOFT = '#eef0fb', LINE = '#c9cdec';
+  var GLASS = '#8a90c8', WATC = '#6fb6de', WARMC = '#c0505a', GRNC = '#2c7a5b';
+
+  function R(x, y, w, h, r, fill, stroke, sw) {
+    return '<rect x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(r) + '" fill="' + fill + '"' +
+      (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2) + '"' : '') + '/>';
+  }
+  function T(x, y, s, size, wt, fill, anchor) {
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') +
+      ' style="font-size:' + size + 'px;font-weight:' + wt + ';fill:' + fill + '">' + s + '</text>';
+  }
+  function LN(x1, y1, x2, y2, col, w, dash) {
+    return '<path d="M' + r1(x1) + ' ' + r1(y1) + ' L' + r1(x2) + ' ' + r1(y2) + '" fill="none" stroke="' + col + '" stroke-width="' + (w || 2) + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
+  }
+  /** 화살표(끝에 촉) */
+  function ARR(x1, y1, x2, y2, col, w) {
+    w = w || 2.5;
+    var a = Math.atan2(y2 - y1, x2 - x1), h = 10;
+    return LN(x1, y1, x2, y2, col, w) +
+      '<path d="M' + r1(x2 - h * Math.cos(a - .45)) + ' ' + r1(y2 - h * Math.sin(a - .45)) + ' L' + r1(x2) + ' ' + r1(y2) +
+      ' L' + r1(x2 - h * Math.cos(a + .45)) + ' ' + r1(y2 - h * Math.sin(a + .45)) + '" fill="none" stroke="' + col +
+      '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function DOT(cx, cy, r, fill, stroke) {
+    return '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + r1(r) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '"' : '') + '/>';
+  }
+  function CHK(x, y, col) {
+    return '<path d="M' + r1(x) + ' ' + r1(y) + ' l6 7 l12 -15" fill="none" stroke="' + (col || GRNC) + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+
   // ───────────────────────────── defs(장면 고유 그라데이션·자르기)
   var DEFS = [
     '<linearGradient id="oGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#e9ecfa" stop-opacity=".18"/><stop offset="1" stop-color="#c9cdef" stop-opacity=".45"/></linearGradient>',
     '<linearGradient id="oWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe4f6"/><stop offset="1" stop-color="#6fb6de"/></linearGradient>',
-    '<linearGradient id="oBrownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a271"/><stop offset="1" stop-color="#9c6535"/></linearGradient>',
-    '<linearGradient id="oGoldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e9ad"/><stop offset="1" stop-color="#e2bd55"/></linearGradient>',
-    '<linearGradient id="oBlueG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9ad8"/><stop offset="1" stop-color="#3c4a92"/></linearGradient>'
+    '<linearGradient id="oGas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe6f8"/><stop offset="1" stop-color="#bfe4f6"/></linearGradient>'
   ];
 
-  /** BOD병 모양을 그림 좌표에 놓는 자르기(안쪽 그림을 병 모양으로 자른다) */
-  function bodClip(id, cx, cy, sc) {
-    return '<clipPath id="' + id + '" clipPathUnits="userSpaceOnUse"><path d="' + PR.BOD +
-      '" transform="translate(' + cx + ' ' + cy + ') scale(' + sc + ') translate(-1000 -630)"/></clipPath>';
+  // ───────────────────────────── 기구 글리프(카드 안에서 쓰는 작은 그림)
+  /** 흡수병·바이패스병: 병(윗면 cx, 바닥 by) · 들어오는 관(길게)·나가는 관(짧게) */
+  function impinger(cx, by, w, h, o) {
+    o = o || {};
+    var top = by - h, half = w / 2, liq = top + h * .42;
+    var s = '<g clip-path="url(#' + (o.clip || 'oNone') + ')">';
+    // 병 속 액
+    s = R(cx - half, liq, w, by - liq - 3, 0, o.fill || '#cfe4f6', null) +
+      '<path d="M' + r1(cx - half) + ' ' + r1(liq) + ' H' + r1(cx + half) + '" stroke="#9ec9e2" stroke-width="1.6"/>';
+    // 유리
+    s += '<path d="M' + r1(cx - half) + ' ' + r1(top + 12) + ' Q' + r1(cx - half) + ' ' + r1(top) + ' ' + r1(cx - half + 10) + ' ' + r1(top) +
+      ' H' + r1(cx + half - 10) + ' Q' + r1(cx + half) + ' ' + r1(top) + ' ' + r1(cx + half) + ' ' + r1(top + 12) +
+      ' V' + r1(by - 6) + ' Q' + r1(cx + half) + ' ' + r1(by) + ' ' + r1(cx + half - 8) + ' ' + r1(by) +
+      ' H' + r1(cx - half + 8) + ' Q' + r1(cx - half) + ' ' + r1(by) + ' ' + r1(cx - half) + ' ' + r1(by - 6) + ' Z" fill="url(#oGlass)" stroke="' + GLASS + '" stroke-width="2.2"/>';
+    // 마개
+    s += R(cx - half + 6, top - 7, w - 12, 8, 3, '#d8dcef', GLASS, 1.8);
+    if (o.tubes !== false) {
+      // 들어오는 관(길게 — 바닥 가까이) · 나가는 관(짧게 — 위쪽)
+      s += LN(cx - 12, top - 26, cx - 12, by - 12, o.inCol || ACC2, 3) +
+        LN(cx + 12, top - 26, cx + 12, top + 22, o.outCol || '#9aa2cf', 3);
+      s += T(cx - 12, top - 32, o.inT || '', 10.5, 700, o.inCol || ACC2, 'middle');
+      s += T(cx + 12, top - 32, o.outT || '', 10.5, 700, o.outCol || '#8a90c8', 'middle');
+    }
+    return s;
   }
-  /** 병 윤곽(자르기 밖에서 테두리·광택을 그린다) */
-  function bodLine(cx, cy, sc) {
-    return '<g transform="translate(' + cx + ' ' + cy + ') scale(' + sc + ') translate(-1000 -630)">' +
-      '<path d="' + PR.BOD + '" fill="url(#oGlass)" stroke="#8a90c8" stroke-width="4.5" stroke-linejoin="round"/>' +
-      '<path d="M904 640 L904 742" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>' +
-      '<path d="M960 496 L960 520" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>';
+  /** 삼방코크: (cx, cy) 가운데 · 열린 쪽 = 'in'|'by'|'ab' — 가운데 마개가 열린 길을 향한다 */
+  function cock3(cx, cy, open) {
+    var s = '';
+    // 세 갈래 관: 왼쪽(여과지에서) · 오른쪽(바이패스병) · 아래(흡수병)
+    s += LN(cx - 34, cy, cx - 16, cy, '#b9bfe2', 7) + LN(cx + 16, cy, cx + 34, cy, '#b9bfe2', 7) +
+      LN(cx, cy + 16, cx, cy + 34, '#b9bfe2', 7);
+    s += DOT(cx, cy, 17, '#f4f5fd', ACC);
+    // 가운데 마개(막대) — 열린 두 갈래를 잇는다
+    var d = open === 'by' ? [cx - 12, cy, cx + 12, cy] : [cx - 12, cy, cx, cy + 12];
+    s += LN(d[0], d[1], d[2], d[3], open === 'by' ? GRNC : ACC2, 6);
+    s += DOT(cx, cy, 5, '#ffffff', ACC);
+    return s;
   }
-  /** 시약병(작은 흰 병 · by = 바닥 y) */
-  function vial(cx, by, w, h, label) {
-    return '<g transform="translate(' + cx + ' ' + by + ')">' +
-      '<rect x="' + (-w / 2 - 4) + '" y="' + (-h - 13) + '" width="' + (w + 8) + '" height="13" rx="4" fill="#e0e3f3"/>' +
-      '<rect x="' + (-w / 2) + '" y="' + (-h) + '" width="' + w + '" height="' + h + '" rx="9" fill="#fff" stroke="#c9cdec" stroke-width="2.5"/>' +
-      '<rect x="' + (-w / 2 + 7) + '" y="' + (-h + 9) + '" width="' + (w - 14) + '" height="' + (h * .5) + '" rx="5" fill="#f4f5fd"/>' +
-      '<text x="0" y="' + (-h + 36) + '" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#4f57a8">' + label + '</text>' +
-      '</g>';
+  /** 여과지 홀더 옆모습: (cx, cy) 가운데 · 여과지(세로 선) · 앞뒤 고정 테 */
+  function filterHolder(cx, cy) {
+    return R(cx - 16, cy - 40, 10, 80, 4, '#eef0fb', '#b9bfe2', 2) +
+      R(cx + 6, cy - 40, 10, 80, 4, '#eef0fb', '#b9bfe2', 2) +
+      '<path d="M' + r1(cx - 2) + ' ' + r1(cy - 34) + ' V' + r1(cy + 34) + '" stroke="' + WARMC + '" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>' +
+      T(cx, cy - 50, '여과지', 12, 700, WARMC, 'middle');
   }
-  /** 삼각플라스크(0,0 = 바닥 가운데 · 높이 약 100 × sc). 액은 클립(같은 변환의 path)으로 자른다 */
-  var FLASK_D = 'M-14 -66 L-34 -10 Q-37 0 -27 0 L27 0 Q37 0 34 -10 L14 -66 Z';
-  function flask(cx, by, sc, clipId) {
-    return '<clipPath id="' + clipId + '" clipPathUnits="userSpaceOnUse"><path d="' + FLASK_D +
-      '" transform="translate(' + cx + ' ' + by + ') scale(' + sc + ')"/></clipPath>' +
-      '<g transform="translate(' + cx + ' ' + by + ') scale(' + sc + ')">' +
-      '<path d="' + FLASK_D + '" fill="url(#oGlass)" stroke="#8a90c8" stroke-width="2.8" stroke-linejoin="round"/>' +
-      '<path d="M-12 -100 L-12 -64 L12 -64 L12 -100 Z" fill="url(#oGlass)" stroke="#8a90c8" stroke-width="2.8"/>' +
-      '<rect x="-15" y="-104" width="30" height="7" rx="3.5" fill="#c9cdec"/>' +
-      '</g>';
+  /** 건조탑: (cx, by) 바닥 · w × h · 속에 실리카겔 알갱이 */
+  function dryTower(cx, by, w, h) {
+    var top = by - h, half = w / 2, s = '';
+    s += '<rect x="' + r1(cx - half) + '" y="' + r1(top) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="10" fill="url(#oGlass)" stroke="' + GLASS + '" stroke-width="2.4"/>';
+    for (var i = 0; i < 12; i++) {
+      var gx = cx - half + 10 + (i % 3) * (w - 20) / 2.4, gy = top + 22 + Math.floor(i / 3) * (h - 30) / 3.2;
+      s += DOT(gx, gy, 4.2, i % 3 === 0 ? '#9fc3e8' : '#c9d8ef');
+    }
+    s += R(cx - half + 4, top - 8, w - 8, 8, 3, '#d8dcef', GLASS, 1.6);
+    return s;
   }
+  /** 가스미터: (cx, cy) 가운데 · 눈금판 + 지침 + 적산 창 */
+  function gasMeter(cx, cy, r) {
+    var s = DOT(cx, cy, r, '#ffffff', ACC, ) ;
+    s = '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + r1(r) + '" fill="#ffffff" stroke="' + ACC + '" stroke-width="3"/>';
+    for (var i = 0; i < 8; i++) {
+      var a = Math.PI * (1 + i / 7), x1 = cx + Math.cos(a) * (r - 10), y1 = cy - Math.sin(a) * (r - 10) * -1;
+      s += LN(cx + Math.cos(a) * (r - 12), cy + Math.sin(a) * (r - 12), cx + Math.cos(a) * (r - 5), cy + Math.sin(a) * (r - 5), '#b9bfe2', 1.8);
+    }
+    s += LN(cx, cy, cx + r * .5, cy - r * .55, ACC2, 3);
+    s += DOT(cx, cy, 3.4, ACC2);
+    s += R(cx - r * .55, cy + r * .45, r * 1.1, r * .4, 4, '#f4f5fd', LINE, 1.4);
+    return s;
+  }
+  /** 작은 병 글리프(카드 6·7) — 액 색만 다르게 */
+  function vial2(cx, cy, col) {
+    return R(cx - 11, cy - 12, 22, 24, 5, '#ffffff', LINE, 1.6) +
+      R(cx - 9, cy + 1, 18, 10, 3, col, null) + R(cx - 6, cy - 16, 12, 5, 2, '#d8dcef', null);
+  }
+
   /** 카드 한 장(620×428) — q = 문항 번호, title = 카드 제목, body = 도식, foot = 아래 한 줄 */
   function card(i, q, title, body, foot) {
     return '<g id="oC' + i + '" transform="translate(' + (CARD_X0 + i * CARD_PITCH) + ' ' + CARD_Y0 + ')">' +
       '<rect width="' + CARD_W + '" height="428" rx="18" fill="#fff" stroke="#e0e3f3" stroke-width="2"/>' +
       '<rect x="22" y="18" width="56" height="28" rx="9" fill="#eef0fb"/>' +
-      '<text x="50" y="38" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#4f57a8">Q' + q + '</text>' +
-      '<text x="92" y="40" style="font-size:24px;font-weight:800;fill:#34374e">' + title + '</text>' +
+      T(50, 38, 'Q' + q, 15, 800, ACC2, 'middle') +
+      T(92, 40, title, 24, 800, INK) +
       '<rect id="oBar' + i + '" x="22" y="58" width="576" height="3" rx="1.5" fill="#6e76c8" opacity="0"/>' +
+      '<rect id="oOpaque' + i + '" x="22" y="72" width="576" height="266" rx="12" fill="#ffffff"/>' +
       body +
       '<rect x="22" y="346" width="576" height="62" rx="12" fill="#f4f5fd"/>' +
       '<text x="310" y="384" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#4f57a8">' + foot + '</text>' +
       '</g>';
   }
-  /** 갈색 침전(솜구름 모양) — 카드 좌표 */
-  function sediment(id, cx, cy, s) {
-    return '<g id="' + id + '" transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')" fill="url(#oBrownG)">' +
-      '<ellipse cx="-26" cy="4" rx="17" ry="9"/><ellipse cx="0" cy="0" rx="24" ry="12"/>' +
-      '<ellipse cx="26" cy="5" rx="16" ry="9"/><ellipse cx="0" cy="9" rx="30" ry="8"/>' +
-      '<ellipse cx="-10" cy="-8" rx="11" ry="7"/><ellipse cx="14" cy="-7" rx="10" ry="6"/></g>';
+
+  // ───────────────────────────── 카드 1 — 설치 순서(굴뚝 → 가스미터)
+  function deviceBox(x, y, n, name, glyph) {
+    return '<g>' + R(x, y, 100, 74, 12, '#f7f8fd', '#e0e3f3', 2) +
+      DOT(x + 14, y + 14, 11, '#eef0fb') + T(x + 14, y + 18.5, String(n), 12.5, 800, ACC2, 'middle') +
+      glyph(x + 50, y + 40) +
+      T(x + 50, y + 65, name, 12.2, 700, INK, 'middle') + '</g>';
   }
+  var GL = {
+    probe: function (cx, cy) {
+      return R(cx - 46, cy - 14, 8, 30, 2, '#eef0fb', '#b9bfe2', 1.8) +
+        R(cx - 40, cy, 30, 7, 3, '#eef0fb', '#b9bfe2', 1.8) + LN(cx - 10, cy + 3.5, cx + 4, cy + 3.5, ACC, 3) +
+        DOT(cx + 12, cy + 3.5, 2.6, ACC);
+    },
+    filter: function (cx, cy) {
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#eef0fb" stroke="#b9bfe2" stroke-width="1.8"/>' +
+        '<path d="M' + (cx - 11) + ' ' + (cy - 8) + ' V' + (cy + 8) + '" stroke="' + WARMC + '" stroke-width="2.6" opacity=".75"/>' +
+        DOT(cx - 8, cy + 5, 2.2, '#b9bfe2') + DOT(cx - 7, cy - 4, 1.8, '#b9bfe2') + DOT(cx + 7, cy + 2, 2, '#dfe6f8');
+    },
+    cock: function (cx, cy) {
+      return LN(cx - 15, cy, cx + 15, cy, '#b9bfe2', 4) + LN(cx, cy, cx, cy + 15, '#b9bfe2', 4) +
+        DOT(cx, cy, 8, '#f4f5fd', ACC) + LN(cx - 5, cy, cx + 5, cy, ACC2, 3);
+    },
+    impp: function (cx, cy) {
+      return R(cx - 11, cy - 12, 22, 26, 5, '#ffffff', LINE, 1.6) + R(cx - 9, cy + 1, 18, 11, 3, '#cfe4f6', null) +
+        LN(cx - 5, cy - 16, cx - 5, cy + 8, ACC2, 2) + LN(cx + 5, cy - 16, cx + 5, cy - 4, '#9aa2cf', 2);
+    },
+    tower: function (cx, cy) {
+      var s = R(cx - 9, cy - 15, 18, 30, 5, '#eef0fb', '#b9bfe2', 1.8);
+      for (var i = 0; i < 4; i++) s += DOT(cx - 4 + (i % 2) * 8, cy - 9 + Math.floor(i / 2) * 10, 2.6, '#9fc3e8');
+      return s;
+    },
+    pump: function (cx, cy) {
+      return R(cx - 15, cy - 11, 30, 24, 5, '#eef0fb', '#b9bfe2', 1.8) +
+        DOT(cx, cy + 1, 7, '#ffffff', ACC) + LN(cx, cy + 1, cx + 5, cy - 3, ACC2, 2);
+    },
+    meter: function (cx, cy) {
+      return DOT(cx, cy, 13, '#ffffff', ACC) + LN(cx, cy, cx + 6, cy - 7, ACC2, 2.4) + DOT(cx, cy, 2.6, ACC2);
+    }
+  };
+  var CARD1 =
+    // 굴뚝
+    '<path d="M42 96 V168" stroke="#c9cdec" stroke-width="9" stroke-linecap="round" opacity=".85"/>' +
+    T(42, 186, '굴뚝', 12, 700, SUB, 'middle') + ARR(52, 128, 88, 128, '#b9bfe2', 2.4) +
+    // 1단(4개) · 2줄(3개)
+    deviceBox(96, 88, 1, '시료채취관', GL.probe) +
+    deviceBox(216, 88, 2, '여과지 홀더', GL.filter) +
+    deviceBox(336, 88, 3, '삼방코크', GL.cock) +
+    deviceBox(456, 88, 4, '흡수병', GL.impp) +
+    ARR(198, 125, 214, 125, ACC2) + ARR(318, 125, 334, 125, ACC2) + ARR(438, 125, 454, 125, ACC2) +
+    // 4 → 5 로 꺾여 내려간다
+    '<path id="oFl1" d="M506 162 V188 H266 V208" fill="none" stroke="' + ACC + '" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>' +
+    '<path d="M266 212 l-5 -9 h10 z" fill="' + ACC + '"/>' +
+    deviceBox(216, 214, 5, '건조탑', GL.tower) +
+    deviceBox(336, 214, 6, '흡인펌프', GL.pump) +
+    deviceBox(456, 214, 7, '가스미터', GL.meter) +
+    ARR(318, 251, 334, 251, ACC2) + ARR(438, 251, 454, 251, ACC2) +
+    // 흐름 설명
+    T(30, 302, '굴뚝 쪽에서 들어와 가스미터로 나간다', 13, 700, SUB) +
+    T(30, 324, '여과지·삼방코크·흡수병을 건너뛰면 시료가 아니에요', 12.2, 600, '#8a90c8');
+
+  // ───────────────────────────── 카드 2 — 삼방코크(바이패스 먼저)
+  function cockPanel(x0, open, step, title, sub) {
+    var cx = x0 + 92, s = '';
+    s += R(x0, 84, 268, 178, 14, open === 'by' ? '#f7faf8' : '#f7f8fd', open === 'by' ? '#c9e2d6' : '#e0e3f3', 2);
+    s += DOT(x0 + 20, 104, 12, open === 'by' ? '#e5f2ea' : '#eef0fb') + T(x0 + 20, 108.5, step, 12.5, 800, open === 'by' ? GRNC : ACC2, 'middle');
+    s += T(x0 + 40, 109, title, 13.6, 800, INK);
+    // 여과지에서 들어오는 관
+    s += LN(x0 + 12, 150, cx - 34, 150, '#b9bfe2', 6) + T(x0 + 10, 136, '여과지', 10.5, 700, SUB);
+    // 코크
+    s += cock3(cx, 150, open);
+    // 흡수병(아래) · 바이패스병(오른쪽)
+    s += impinger(cx, 232, 46, 50, { tubes: false, fill: open === 'ab' ? '#cfe4f6' : '#eef2f8' });
+    s += T(cx, 250, '흡수병', 10.5, 700, open === 'ab' ? ACC2 : '#8a90c8', 'middle');
+    s += impinger(cx + 96, 228, 42, 46, { tubes: false, fill: open === 'by' ? '#cfe4f6' : '#eef2f8' });
+    s += T(cx + 96, 246, '바이패스병', 10.5, 700, open === 'by' ? ACC2 : '#8a90c8', 'middle');
+    s += LN(cx + 34, 150, cx + 74, 150, '#b9bfe2', 6) + LN(cx + 74, 150, cx + 74, 182, '#b9bfe2', 6);
+    // 지금 지나는 길(색)
+    if (open === 'by') s += ARR(cx - 40, 150, cx + 62, 150, GRNC, 3) + '<path d="M' + (cx + 74) + ' 158 V178" stroke="' + GRNC + '" stroke-width="3" fill="none" stroke-dasharray="6 5"/>';
+    else s += '<path d="M' + (cx - 46) + ' 150 H' + cx + ' V184" fill="none" stroke="' + ACC2 + '" stroke-width="3" stroke-dasharray="6 5"/>' +
+      '<path d="M' + cx + ' 188 l-5 -9 h10 z" fill="' + ACC2 + '"/>';
+    s += T(x0 + 134, 284, sub, 12.4, 600, SUB, 'middle');
+    return s;
+  }
+  var CARD2 =
+    cockPanel(24, 'by', '①', '바이패스로 열기', '배관 속 공기를 시료 가스로 바꿔요') +
+    cockPanel(324, 'ab', '②', '흡수병으로 돌리기', '이제 시료를 받아요') +
+    T(310, 320, '코크를 돌려 길을 바꾼다 — 세척병으로 한 번, 흡수병으로 한 번', 12.4, 600, '#8a90c8', 'middle');
+
+  // ───────────────────────────── 카드 3 — 여과지
+  var CARD3 =
+    T(34, 118, '굴뚝 가스', 12.5, 700, SUB) +
+    ARR(34, 154, 146, 154, '#b9bfe2', 3) +
+    // 여과지 홀더(가로관) — 여과지(빨간 선) · 여과 솜
+    R(146, 124, 206, 60, 12, 'url(#oGlass)', GLASS, 2.4) +
+    LN(240, 130, 240, 178, WARMC, 4.5) +
+    (function () {
+      var s = '';
+      for (var k = 0; k < 6; k++) s += '<circle id="oDust' + k + '" cx="' + (156 + k * 13) + '" cy="' + (138 + (k % 3) * 12) + '" r="' + (3.2 + (k % 2) * .9) + '" fill="#b9bfe2"/>';
+      return s;
+    })() +
+    (function () {
+      var s = '';
+      for (var k = 0; k < 9; k++) s += DOT(254 + (k % 3) * 11, 134 + Math.floor(k / 3) * 11, 4.6, k % 2 ? '#dfe6f8' : '#eef2f8', '#c9cdec');
+      return s;
+    })() +
+    ARR(352, 154, 430, 154, ACC, 3) + T(430, 140, '흡수병으로', 12.5, 700, ACC2) +
+    T(240, 116, '여과지', 11.4, 700, WARMC, 'middle') +
+    T(284, 200, '여과 솜', 11, 700, '#8a90c8') +
+    // 설명
+    R(34, 214, 236, 68, 12, '#fdf3f4', '#e8b8bd', 1.8) +
+    T(152, 238, '입자상 물질(먼지)을 막아요', 12.8, 700, '#8a5a60', 'middle') +
+    T(152, 258, '먼지가 흡수액에 들어가면 값이 틀려요', 11.2, 600, '#a06a70', 'middle') +
+    R(288, 214, 302, 68, 12, '#f4f5fd', '#e0e3f3', 1.6) +
+    T(304, 238, '여과 솜은 흐름에 밀려 빠지지 않게 채워요', 11.6, 700, INK) +
+    T(304, 258, '여과지는 홀더 가운데에 똑바로 끼워요', 11.2, 600, SUB);
+
+  // ───────────────────────────── 카드 4 — 건조탑 · 가스미터
+  var CARD4 =
+    // 건조탑
+    dryTower(96, 258, 54, 128) +
+    ARR(96, 96, 96, 122, '#b9bfe2', 3) +
+    (function () {
+      var s = '';
+      for (var k = 0; k < 3; k++) s += '<circle id="oWtr' + k + '" cx="' + (96 + (k - 1) * 9) + '" cy="' + (104 + k * 6) + '" r="4" fill="#6fb6de"/>';
+      return s;
+    })() +
+    T(96, 282, '건조탑 · 미스트트랩', 12.6, 700, INK, 'middle') + T(96, 302, '실리카겔로 수분 제거', 11.6, 600, SUB, 'middle') +
+    // 사이 화살표
+    ARR(140, 200, 244, 200, ACC, 3) + T(192, 188, '마른 가스', 12, 700, ACC2, 'middle') +
+    // 가스미터
+    gasMeter(352, 186, 62) + T(352, 282, '가스미터', 12.6, 700, INK, 'middle') +
+    T(352, 302, '채취한 시료량(L)을 잰다', 11.6, 600, SUB, 'middle') +
+    T(352, 160, '12.5 L', 15, 800, ACC2, 'middle') +
+    // 오른쪽 설명
+    R(452, 108, 140, 170, 14, '#f7f8fd', '#e0e3f3', 2) +
+    T(522, 132, '왜 말리나요?', 12.6, 800, INK, 'middle') +
+    CHK(468, 152, GRNC) + T(486, 160, '펌프 부식', 12, 700, SUB) +
+    CHK(468, 184, GRNC) + T(486, 192, '가스미터 막힘', 12, 700, SUB) +
+    CHK(468, 216, GRNC) + T(486, 224, '눈금 오차', 12, 700, SUB) +
+    T(522, 254, '수분은 기구를 상하게 해요', 11.4, 600, '#8a90c8', 'middle');
+
+  // ───────────────────────────── 카드 5 — 관 길이
+  var CARD5 =
+    (function () {
+      var cx = 196, by = 296, half = 58, top = by - 142, liq = top + 86;
+      var s = '<path d="M' + (cx - half) + ' ' + (top + 14) + ' Q' + (cx - half) + ' ' + top + ' ' + (cx - half + 12) + ' ' + top +
+        ' H' + (cx + half - 12) + ' Q' + (cx + half) + ' ' + top + ' ' + (cx + half) + ' ' + (top + 14) +
+        ' V' + (by - 8) + ' Q' + (cx + half) + ' ' + by + ' ' + (cx + half - 10) + ' ' + by +
+        ' H' + (cx - half + 10) + ' Q' + (cx - half) + ' ' + by + ' ' + (cx - half) + ' ' + (by - 8) + ' Z" fill="url(#oGlass)" stroke="' + GLASS + '" stroke-width="2.6"/>';
+      s += R(cx - half + 2, liq, half * 2 - 4, by - liq - 4, 0, '#cfe4f6', null) +
+        '<path d="M' + (cx - half + 6) + ' ' + liq + ' H' + (cx + half - 6) + '" stroke="#9ec9e2" stroke-width="2"/>';
+      s += R(cx - half + 6, top - 8, half * 2 - 12, 9, 3, '#d8dcef', GLASS, 1.8);
+      // 들어오는 관(길게 — 바닥 가까이)
+      s += '<path d="M' + (cx - 22) + ' ' + (top - 42) + ' V' + (by - 18) + '" stroke="' + ACC2 + '" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        ARR(cx - 22, by - 32, cx - 22, by - 20, ACC2, 3);
+      // 나가는 관(짧게 — 위쪽)
+      s += '<path d="M' + (cx + 22) + ' ' + (top - 42) + ' V' + (top + 30) + '" stroke="#8a90c8" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      // 기포
+      for (var k = 0; k < 5; k++) s += '<circle id="oBub' + k + '" cx="' + (cx - 22 + (k % 2 ? 12 : -4)) + '" cy="' + (by - 24 - k * 10) + '" r="' + (3 + (k % 3)) + '" fill="#ffffff" stroke="#9ec9e2" stroke-width="1.4"/>';
+      return s;
+    })() +
+    // 이름표 — 관 바깥쪽으로 벌려 붙인다
+    T(150, 100, '들어오는 관', 12.6, 800, ACC2, 'end') + T(150, 116, '굴뚝 쪽 · 길게', 11.4, 600, ACC2, 'end') +
+    T(242, 100, '나가는 관', 12.6, 800, '#8a90c8') + T(242, 116, '가스미터 쪽 · 짧게', 11.4, 600, '#8a90c8') +
+    // 오른쪽 설명
+    R(330, 152, 262, 146, 14, '#f7f8fd', '#e0e3f3', 2) +
+    CHK(346, 178, GRNC) + T(366, 186, '들어오는 관 = 바닥 가까이', 12.4, 700, INK) + T(366, 204, '가스가 액 속을 지나야 잡혀요', 11.4, 600, SUB) +
+    CHK(346, 232, GRNC) + T(366, 240, '나가는 관 = 위쪽에 짧게', 12.4, 700, INK) + T(366, 258, '액이 딸려 나가지 않아요', 11.4, 600, SUB) +
+    T(461, 286, '두 관을 바꿔 꽂으면 채취가 안 돼요', 11.4, 700, WARMC, 'middle');
+
+  // ───────────────────────────── 카드 6·7 — 가스별 흡수액·세척액
+  function gasRow(y, gas, sub, abs, wash) {
+    return R(30, y, 132, 62, 12, '#f4f5fd', '#e0e3f3', 2) +
+      T(96, y + 28, gas, 19, 800, INK, 'middle') + T(96, y + 48, sub, 11.6, 600, SUB, 'middle') +
+      // 흡수액
+      R(172, y, 200, 62, 12, '#f2f7fb', '#c3d8e8', 2) + vial2(190, y + 31, '#8fc4e0') +
+      T(208, y + 22, '흡수병', 11.4, 800, '#3b6f8c') + T(208, y + 40, abs[0], 12.6, 700, INK) + T(208, y + 56, abs[1] || '', 11.4, 600, '#5b7c8f') +
+      // 세척액
+      R(384, y, 206, 62, 12, '#f6faf7', '#c9e2d6', 2) + vial2(402, y + 31, '#a9cdbd') +
+      T(420, y + 22, '바이패스(세척)병', 11.4, 800, '#2c7a5b') + T(420, y + 40, wash[0], 12.6, 700, INK) + T(420, y + 56, wash[1] || '', 11.4, 600, '#4f7a68');
+  }
+  var CARD6 =
+    gasRow(84, '암모니아', 'NH₃', ['붕산용액', '0.5 W/V%'], ['황산용액', '10 %']) +
+    gasRow(178, '염화수소', 'HCl', ['수산화나트륨', '0.1 N'], ['수산화나트륨', '20 W/V%']) +
+    T(30, 286, '흡수액은 잡을 액, 세척액은 앞단에서 씻는 액', 12.6, 600, '#8a90c8') +
+    T(30, 310, '두 병의 액을 바꾸면 시료가 잡히지 않아요', 12.6, 700, WARMC);
+  var CARD7 =
+    gasRow(84, '황산화물', 'SO₂ · SO₃', ['과산화수소수', '1 + 9'], ['과산화수소수', '1 + 9']) +
+    gasRow(178, '황화수소', 'H₂S', ['아연아민착염용액', ''], ['수산화나트륨', '20 W/V%']) +
+    T(30, 286, '황산화물은 흡수·세척 모두 같은 과산화수소수', 12.6, 600, '#8a90c8') +
+    T(30, 310, '황화수소만 아연아민착염용액 — 나머지와 달라요', 12.6, 700, WARMC);
+
+  // ───────────────────────────── 카드 묶음
+  var CARDS =
+    card(0, 1, '설치 순서', CARD1, '굴뚝 → 여과지 → 삼방코크 → 흡수병 → 건조탑 → 펌프 → 가스미터') +
+    card(1, 2, '삼방코크', CARD2, '바이패스로 공기를 바꾼 뒤 흡수병으로') +
+    card(2, 3, '여과지', CARD3, '여과지는 입자상 물질을 걸러요') +
+    card(3, 4, '건조탑 · 가스미터', CARD4, '수분을 없애고, 채취량은 가스미터로') +
+    card(4, 5, '관 길이', CARD5, '들어오는 관은 길게 · 나가는 관은 짧게') +
+    card(5, 6, '암모니아 · 염화수소', CARD6, '흡수액과 세척액을 바꾸지 않아요') +
+    card(6, 7, '황산화물 · 황화수소', CARD7, '황화수소는 아연아민착염용액');
 
   // ───────────────────────────── 사람
   function person(id, x, sc, body, head, extra) {
@@ -97,134 +374,6 @@
   }
   var SUPPLY = '<path d="M-8 -72 L0 -56 L8 -72" stroke="#c9cdec" stroke-width="2.5" fill="none"/><rect x="-6" y="-58" width="12" height="15" rx="2" fill="#eef0fb"/>';
 
-  // ───────────────────────────── 카드 1~7
-  var CARDS =
-    // 1 · 채수와 기포 — 병 안 기포(공기)에서 산소가 녹아 값이 높아진다
-    card(0, 1, '채수 · 기포',
-      '<text x="150" y="98" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#5b5f78">공기 중 산소 21 %</text>' +
-      '<path d="M196 110 C224 118 236 126 246 138" fill="none" stroke="#c0505a" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>' +
-      '<path d="M238 136 L252 143 L240 150" fill="none" stroke="#c0505a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
-      bodLine(230, 216, .52) +
-      '<g clip-path="url(#oClip1)"><rect x="170" y="150" width="130" height="150" fill="url(#oWater)" opacity=".62"/>' +
-      '<g fill="#f2fbff" stroke="#8fc4e2" stroke-width="2">' +
-      '<circle id="oBub0" cx="215" cy="250" r="7"/><circle id="oBub1" cx="232" cy="265" r="5"/>' +
-      '<circle id="oBub2" cx="246" cy="242" r="8"/><circle id="oBub3" cx="222" cy="228" r="4.5"/>' +
-      '<circle id="oBub4" cx="240" cy="212" r="6"/><circle id="oBub5" cx="228" cy="196" r="4.5"/></g></g>' +
-      '<path d="M300 196 H352" stroke="#c0505a" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M344 189 L356 196 L344 203" fill="none" stroke="#c0505a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<rect x="366" y="150" width="212" height="96" rx="14" fill="#fdf3f4" stroke="#e8b8bd" stroke-width="2"/>' +
-      '<text x="472" y="184" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#8a5a60">측정값</text>' +
-      '<text x="472" y="222" text-anchor="middle" style="font-size:27px;font-weight:800;fill:#c0505a">DO 높게</text>' +
-      '<text x="230" y="330" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#5b5f78">기포 = 공기 방울</text>',
-      '기포 → 산소가 더 녹아 값이 높아져요') +
-
-    // 2 · 산소 고정 — Mn(OH)₂ → MnO(OH)₂ 갈색 침전
-    card(1, 2, '산소 고정',
-      '<text x="400" y="104" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#5b5f78">갈색 침전이 생기며 산소를 붙잡아요</text>' +
-      bodLine(400, 250, .5) +
-      '<g clip-path="url(#oClip2)"><rect x="320" y="176" width="160" height="140" fill="url(#oWater)" opacity=".5"/>' +
-      sediment('oBrown', 400, 300, 1) + '</g>' +
-      vial(104, 306, 78, 96, 'MnSO₄') +
-      vial(214, 306, 78, 96, 'KI·NaN₃') +
-      '<text x="104" y="330" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#666a85">황산망간</text>' +
-      '<text x="214" y="330" text-anchor="middle" style="font-size:12.5px;font-weight:600;fill:#666a85">알칼리성 KI</text>' +
-      '<path d="M126 190 C200 154 300 146 366 160" fill="none" stroke="#6e76c8" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>' +
-      '<path d="M236 190 C280 158 328 150 372 164" fill="none" stroke="#6e76c8" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>' +
-      '<path d="M358 153 L372 161 L359 170" fill="none" stroke="#6e76c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<text x="530" y="292" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#8a5a60">갈색</text>' +
-      '<text x="530" y="314" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#8a5a60">침전</text>',
-      'Mn(OH)₂ + ½O₂ → MnO(OH)₂↓') +
-
-    // 3 · 아지드화나트륨 — 아질산이온 제거(요오드 헛소모 방지)
-    card(2, 3, '아지드의 역할',
-      '<rect x="40" y="150" width="118" height="86" rx="14" fill="#fdf3f4" stroke="#e8b8bd" stroke-width="2"/>' +
-      '<text x="99" y="184" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#8a5a60">아질산이온</text>' +
-      '<text x="99" y="216" text-anchor="middle" style="font-size:21px;font-weight:800;fill:#c0505a">NO₂⁻</text>' +
-      '<path d="M166 193 H240" stroke="#8a90c8" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M232 186 L244 193 L232 200" fill="none" stroke="#8a90c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="M310 126 L360 156 L360 230 L310 260 L260 230 L260 156 Z" fill="#eef0fb" stroke="#6e76c8" stroke-width="3" stroke-linejoin="round"/>' +
-      '<text x="310" y="184" text-anchor="middle" style="font-size:19px;font-weight:800;fill:#4f57a8">NaN₃</text>' +
-      '<text x="310" y="212" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#666a85">분해</text>' +
-      '<path d="M362 193 H404" stroke="#c0505a" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>' +
-      '<path d="M374 176 L402 210 M402 176 L374 210" stroke="#c0505a" stroke-width="4" stroke-linecap="round"/>' +
-      '<rect x="416" y="150" width="164" height="86" rx="14" fill="#f1f7f3" stroke="#a9cdbd" stroke-width="2"/>' +
-      '<text x="498" y="184" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#2c7a5b">요오드</text>' +
-      '<text x="498" y="216" text-anchor="middle" style="font-size:19px;font-weight:800;fill:#2c7a5b">I⁻ 그대로</text>' +
-      '<text x="99" y="276" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">요오드를 헛되이</text>' +
-      '<text x="99" y="298" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">되살려요</text>' +
-      '<text x="498" y="276" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">헛소모 없이</text>' +
-      '<text x="498" y="298" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">적정할 수 있어요</text>',
-      'HN₃ + NO₂⁻ → N₂ + N₂O + H₂O') +
-
-    // 4 · 황산 — 갈색 침전 용해 → 요오드 유리(노란색)
-    card(3, 4, '황산의 역할',
-      '<text x="400" y="104" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#5b5f78">침전이 녹으며 요오드가 나와요</text>' +
-      bodLine(400, 250, .5) +
-      '<g clip-path="url(#oClip4)"><rect x="320" y="176" width="160" height="140" fill="url(#oWater)" opacity=".45"/>' +
-      '<rect id="oAmber" x="320" y="176" width="160" height="140" fill="url(#oGoldG)" opacity="0"/>' +
-      sediment('oBrown4', 400, 300, 1) + '</g>' +
-      vial(108, 306, 80, 92, 'H₂SO₄') +
-      '<text x="108" y="330" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#666a85">황산 2 mL</text>' +
-      '<path d="M140 200 C210 158 300 150 366 162" fill="none" stroke="#6e76c8" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>' +
-      '<path d="M356 154 L370 162 L357 171" fill="none" stroke="#6e76c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<text x="528" y="244" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#8a6a20">노란색</text>' +
-      '<text x="528" y="270" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">= 유리된 요오드</text>' +
-      '<text x="528" y="296" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">양 = 산소량</text>',
-      'MnO(OH)₂ + 2I⁻ + 4H⁺ → Mn²⁺ + I₂') +
-
-    // 5 · 전분 — 담황색에서 넣는다
-    card(4, 5, '전분 투입 시점',
-      flask(126, 332, 1.4, 'oFlA') +
-      '<g clip-path="url(#oFlA)"><rect x="72" y="258" width="108" height="74" fill="#efdc95"/></g>' +
-      flask(310, 332, 1.4, 'oFlB') +
-      '<g clip-path="url(#oFlB)"><rect x="256" y="258" width="108" height="74" fill="#efdc95"/>' +
-      '<rect id="oBlue" x="256" y="258" width="108" height="74" fill="url(#oBlueG)" opacity="0"/></g>' +
-      flask(494, 332, 1.4, 'oFlC') +
-      '<g clip-path="url(#oFlC)"><rect x="440" y="258" width="108" height="74" fill="#f4f7fd"/></g>' +
-      '<path d="M182 224 H232" stroke="#8a90c8" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M224 217 L236 224 L224 231" fill="none" stroke="#8a90c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<text x="208" y="208" text-anchor="middle" style="font-size:14.5px;font-weight:700;fill:#4f57a8">전분 1 mL</text>' +
-      '<path d="M366 224 H416" stroke="#8a90c8" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M408 217 L420 224 L408 231" fill="none" stroke="#8a90c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<text x="391" y="208" text-anchor="middle" style="font-size:14.5px;font-weight:700;fill:#4f57a8">청색</text>' +
-      '<text x="126" y="150" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5b5f78">적정 중 · 담황색</text>' +
-      '<text x="494" y="150" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5b5f78">무색</text>',
-      '황색이 옅어질 때 전분 1 mL') +
-
-    // 6 · 종말점 — 청색이 완전히 사라질 때
-    card(5, 6, '종말점',
-      '<g transform="translate(250 78)">' +
-      '<rect x="-12" y="0" width="24" height="80" rx="5" fill="url(#oGlass)" stroke="#8a90c8" stroke-width="3"/>' +
-      '<rect x="-9" y="16" width="18" height="60" fill="#e9ecfa"/>' +
-      '<path d="M-12 12 H-5 M-12 32 H-8 M-12 52 H-5 M-12 70 H-8" stroke="#8a90c8" stroke-width="2" stroke-linecap="round"/>' +
-      '<rect x="-15" y="80" width="30" height="10" rx="4" fill="#8a90c8"/>' +
-      '<path d="M-5 90 L0 102 L5 90" fill="none" stroke="#8a90c8" stroke-width="2.5"/>' +
-      '<path d="M0 104 q5 6 0 12 q-5 -6 0 -12Z" fill="#9fb6d8"/>' +
-      '</g>' +
-      flask(250, 332, 1.3, 'oFlD') +
-      '<g clip-path="url(#oFlD)"><rect x="203" y="250" width="94" height="82" fill="#f4f7fd"/>' +
-      '<rect id="oEndIn" x="203" y="250" width="94" height="82" fill="url(#oBlueG)" opacity="1"/></g>' +
-      '<rect x="372" y="150" width="176" height="54" rx="12" fill="#eef1fa" stroke="#8a90c8" stroke-width="2"/>' +
-      '<text x="460" y="185" text-anchor="middle" style="font-size:20px;font-weight:800;fill:#4f57a8">청색</text>' +
-      '<path d="M460 210 v26" stroke="#8a90c8" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M453 228 L460 240 L467 228" fill="none" stroke="#8a90c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<rect x="372" y="248" width="176" height="54" rx="12" fill="#fff" stroke="#6e76c8" stroke-width="2" stroke-dasharray="7 5"/>' +
-      '<text x="460" y="283" text-anchor="middle" style="font-size:20px;font-weight:800;fill:#34374e">무색</text>' +
-      '<text x="460" y="326" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">색이 완전히 빠지면 끝</text>',
-      '청색이 완전히 사라질 때 = 종말점') +
-
-    // 7 · 계산 — a × f × 0.2 × 1000 ÷ V₂
-    card(6, 7, '계산 · 보고',
-      '<text x="310" y="120" text-anchor="middle" style="font-size:29px;font-weight:800;fill:#34374e">DO = a × f × 0.2 × 1000 ÷ V₂</text>' +
-      '<text x="310" y="152" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">1 mL 0.025 N 티오황산나트륨 ≙ 0.2 mg O₂</text>' +
-      '<rect x="40" y="176" width="150" height="42" rx="10" fill="#f4f5fd"/><text x="115" y="203" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#34374e">a = 5.0 mL</text>' +
-      '<rect x="205" y="176" width="150" height="42" rx="10" fill="#f4f5fd"/><text x="280" y="203" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#34374e">f = 1.00</text>' +
-      '<rect x="370" y="176" width="150" height="42" rx="10" fill="#f4f5fd"/><text x="445" y="203" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#34374e">V₂ = 200 mL</text>' +
-      '<rect x="120" y="238" width="380" height="58" rx="14" fill="#eef0fb" stroke="#6e76c8" stroke-width="2"/>' +
-      '<text x="310" y="277" text-anchor="middle" style="font-size:26px;font-weight:800;fill:#4f57a8">DO = 5.0 mg/L</text>' +
-      '<text x="310" y="326" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#666a85">시약 2 mL 를 뺀 보정까지 하면 약 5.03 mg/L</text>',
-      '보고서에는 적정량 · 시료량 · 역가를 적어요');
-
   // ───────────────────────────── 장면 그림
   var SVG =
     '<rect x="-200" y="740" width="2200" height="16" rx="8" fill="#e0e3f3"/>' +
@@ -233,7 +382,7 @@
     '<g filter="url(#fSh)"><rect x="170" y="666" width="440" height="20" rx="10" fill="#8a90c8"/>' +
     '<rect x="192" y="686" width="396" height="54" rx="8" fill="#e0e3f3"/>' +
     '<rect x="300" y="700" width="180" height="26" rx="6" fill="#f4f5fd" stroke="#c9cdec" stroke-width="2"/>' +
-    '<text x="390" y="719" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#4f57a8;letter-spacing:.1em">평가위원</text></g>' +
+    T(390, 719, '평가위원', 14, 700, ACC2, 'middle') + '</g>' +
     // 테이블 위: 평가표 · 마이크 · 질문 카드
     '<g transform="translate(236 664) rotate(-6)"><rect x="-42" y="-24" width="84" height="30" rx="5" fill="#fff" stroke="#c9cdec" stroke-width="2"/>' +
     '<rect x="-32" y="-16" width="34" height="4" rx="2" fill="#c9cdec"/><rect x="-32" y="-6" width="52" height="4" rx="2" fill="#e0e3f3"/>' +
@@ -247,7 +396,7 @@
       '<path d="M0 -70 L0 -20" stroke="#e0e3f3" stroke-width="2"/>' +
       '<rect x="-16" y="-72" width="32" height="50" rx="14" fill="none" stroke="#c9cdec" stroke-width="2.5"/>' +
       '<rect x="-13" y="-56" width="26" height="18" rx="3" fill="#fff" stroke="#6e76c8" stroke-width="1.6"/>' +
-      '<text x="0" y="-42" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#1a1a1a">12</text>') +
+      T(0, -42, '12', 12, 800, '#1a1a1a', 'middle')) +
     // 카드를 볼 때 장면을 덮는 옅은 막
     '<rect id="oVeil" x="-800" y="-600" width="3200" height="2100" fill="#f7f8fd" opacity="0"/>' +
     // 원리 도식판(스탠드 + 흰 판 + 머리 + 카드 띠)
@@ -255,24 +404,24 @@
     '<rect x="1136" y="730" width="100" height="12" rx="6" fill="#c9cdec"/>' +
     '<g filter="url(#fSh)"><rect x="860" y="92" width="660" height="560" rx="26" fill="#fff" stroke="#d6d9f0" stroke-width="2"/></g>' +
     '<rect x="884" y="104" width="92" height="30" rx="10" fill="#eef0fb"/>' +
-    '<text x="930" y="125" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#4f57a8">원리 도식</text>' +
-    '<text id="oTitle" x="884" y="176" style="font-size:30px;font-weight:800;fill:#34374e">채수 · 기포</text>' +
+    T(930, 125, '원리 도식', 15, 800, ACC2, 'middle') +
+    '<text id="oTitle" x="884" y="176" style="font-size:30px;font-weight:800;fill:#34374e">설치 순서</text>' +
     '<path d="M884 194 H1496" stroke="#e0e3f3" stroke-width="2"/>' +
     (function () { var s = '', i; for (i = 0; i < 7; i++) s += '<circle id="oDot' + i + '" cx="' + (1400 + i * 16) + '" cy="122" r="5" fill="#e0e3f3"/>'; return s; })() +
-    '<g clip-path="url(#oWin)"><g id="oStrip">' + CARDS + '</g></g>';
+    '<g clip-path="url(#oWin)"><g id="oStrip">' + CARDS + '</g></g>' +
+    // 판 위 머리글: 대기시료채취장치
+    T(884, 82, '', 1, 400, '#fff');
 
   var DEFS_ALL = DEFS.concat([
-    bodClip('oClip1', 230, 216, .52), bodClip('oClip2', 400, 250, .5), bodClip('oClip4', 400, 250, .5),
     '<clipPath id="oWin"><rect x="' + WIN_X + '" y="' + WIN_Y + '" width="' + WIN_W + '" height="' + WIN_H + '" rx="14"/></clipPath>'
   ]).join('');
 
   // ───────────────────────────── 상태
   var S;
   function fresh() {
-    S = { card: 0, ask: 0, veil: 0, tick: 0, brown: 0, dissolve: 0, starch: 0, end: 0 };
+    S = { card: 0, ask: 0, veil: 0, tick: 0 };
   }
 
-  var BUBX = [215, 232, 246, 222, 240, 228];
   function render(dt) {
     S.tick += dt;
     $('oStrip').setAttribute('transform', 'translate(' + r1(-S.card * CARD_PITCH) + ' 0)');
@@ -282,37 +431,46 @@
       var d = $('oDot' + i);
       if (d) { d.setAttribute('r', r1(5 + w * 2)); d.setAttribute('fill', w > .5 ? '#6e76c8' : '#e0e3f3'); }
     }
-    // 카드 1 기포: 병 안에서 떠오른다
-    for (var k = 0; k < 6; k++) {
-      var el = $('oBub' + k); if (!el) continue;
-      var p = (S.tick * .3 + k / 6) % 1;
-      el.setAttribute('cy', r1(268 - p * 96));
-      el.setAttribute('opacity', r2(p > .82 ? (1 - p) / .18 : .95));
-    }
-    // 카드 2·4·5·6
-    $('oBrown').setAttribute('opacity', r2(Math.min(1, S.brown)));
-    $('oAmber').setAttribute('opacity', r2(S.dissolve));
-    $('oBrown4').setAttribute('opacity', r2(Math.max(0, 1 - S.dissolve)));
-    $('oBlue').setAttribute('opacity', r2(S.starch));
-    $('oEndIn').setAttribute('opacity', r2(Math.max(0, 1 - S.end)));
     $('oVeil').setAttribute('opacity', r2(S.veil * .72));
-    // 질문 카드가 살짝 들린다
     $('oAsk').setAttribute('opacity', r2(.4 + .6 * S.ask));
     $('oAsk').setAttribute('transform', 'translate(566 ' + r1(668 + (1 - S.ask) * 10) + ') rotate(-7)');
+    // 카드 1: 꺾여 내려가는 흐름 점선
+    var f1 = $('oFl1'); if (f1) f1.setAttribute('stroke-dashoffset', r1(-(S.tick * 26) % 13));
+    // 카드 3: 먼지가 여과지 앞에서 멈춘다
+    for (var k = 0; k < 6; k++) {
+      var du = $('oDust' + k); if (!du) continue;
+      var p = ((S.tick * .22 + k / 6) % 1);
+      du.setAttribute('cx', r1(120 + p * 96));
+      du.setAttribute('opacity', r2(p > .9 ? (1 - p) / .1 : 1));
+    }
+    // 카드 4: 물방울이 건조탑으로 떨어진다
+    for (var m = 0; m < 3; m++) {
+      var wt = $('oWtr' + m); if (!wt) continue;
+      var q = ((S.tick * .5 + m / 3) % 1);
+      wt.setAttribute('cy', r1(96 + q * 30));
+      wt.setAttribute('opacity', r2(q > .85 ? (1 - q) / .15 : 1));
+    }
+    // 카드 5: 기포가 액 속을 떠오른다
+    for (var n = 0; n < 5; n++) {
+      var bb = $('oBub' + n); if (!bb) continue;
+      var r = ((S.tick * .32 + n / 5) % 1);
+      bb.setAttribute('cy', r1(272 - r * 70));
+      bb.setAttribute('opacity', r2(r > .85 ? (1 - r) / .15 : .95));
+    }
   }
 
   // ───────────────────────────── 단계별 시작 상태(?step= 바로 가기)
   var SETUP = {
     O01: function () { S.card = 0; S.veil = 0; },
-    O02: function () { S.card = 1; S.veil = 1; S.brown = 0; },
-    O03: function () { S.card = 2; S.veil = 1; S.brown = 1; },
-    O04: function () { S.card = 3; S.veil = 1; S.dissolve = 0; },
-    O05: function () { S.card = 4; S.veil = 1; S.dissolve = 1; S.starch = 0; },
-    O06: function () { S.card = 5; S.veil = 1; S.starch = 1; S.end = 0; },
-    O07: function () { S.card = 6; S.veil = 1; S.end = 1; }
+    O02: function () { S.card = 1; S.veil = 1; },
+    O03: function () { S.card = 2; S.veil = 1; },
+    O04: function () { S.card = 3; S.veil = 1; },
+    O05: function () { S.card = 4; S.veil = 1; },
+    O06: function () { S.card = 5; S.veil = 1; },
+    O07: function () { S.card = 6; S.veil = 1; }
   };
 
-  var TITLES = ['채수 · 기포', '산소 고정', '아지드의 역할', '황산의 역할', '전분 투입 시점', '종말점', '계산 · 보고'];
+  var TITLES = ['설치 순서', '삼방코크', '여과지', '건조탑 · 가스미터', '관 길이', '암모니아 · 염화수소', '황산화물 · 황화수소'];
 
   function ask(n) {
     $('oAskN').textContent = 'Q' + n;
@@ -335,115 +493,110 @@
 
   var RULES = [
     {
-      id: 'O01', n: 1, name: '채수 · 기포', cam: 'talk', pos: 2,
-      guide: '채수할 때 기포가 생기면\n어떤 문제가 생길까요?',
-      ok: '산소가 더 녹아 실제보다 높게 나와요',
+      id: 'O01', n: 1, name: '설치 순서', cam: 'talk', pos: 2,
+      guide: '굴뚝에서 시료를 받을 때\n장치를 어떤 순서로 이어 붙일까요?',
+      ok: '채취관→여과지→삼방코크→흡수병→건조탑→펌프→가스미터',
       wrong: [
-        ['산소가 빠져나가 낮게 나와요', '기포는 공기 방울이에요.\n산소가 시료로 녹아 들어요.'],
-        ['기포는 값에 영향을 주지 않아요', '공기 중 산소가 21 %라\n시료보다 훨씬 진해요.']
+        ['채취관→흡수병→여과지→펌프→가스미터', '여과지가 흡수병 뒤면\n먼지가 흡수액으로 들어가요.'],
+        ['가스미터→펌프→흡수병→여과지→채취관', '거꾸로 놓으면 시료가 묻고\n채취량도 잴 수 없어요.']
       ],
       run: function () {
-        // 면접 장면에서 답한 뒤, 원리 카드로 자리를 옮겨 설명한다
         var v = tween(S, 'veil', 1, .7, easeIO);
         return camTo('card', 1.1).then(function () {
           return to(0).then(function () {
-            say('기포 안은 공기예요. 산소가 21 %라\n시료에 더 녹아 값이 커져요.', 'ok');
-            return Promise.all([v, wait(1800)]);
+            say('굴뚝 쪽에서 들어와 가스미터로 나가는\n한 줄기예요.', 'ok');
+            return Promise.all([v, wait(1900)]);
           });
         });
       }
     },
     {
-      id: 'O02', n: 2, name: '산소 고정', cam: 'card', pos: 3,
-      guide: '황산망간과 알칼리성 KI-NaN₃를 넣으면\n시료의 산소는 어떻게 될까요?',
-      ok: '갈색 침전으로 산소를 붙잡아 둬요',
+      id: 'O02', n: 2, name: '삼방코크', cam: 'card', pos: 3,
+      guide: '삼방코크는 어느 쪽부터\n열어 둘까요?',
+      ok: '바이패스병으로 열어 배관 공기를 시료 가스로 바꾼 뒤 흡수병으로 돌려요',
       wrong: [
-        ['시료에서 산소가 빠져나가요', '마개를 닫아 두므로\n산소는 그대로 남아요.'],
-        ['산소가 바로 요오드로 바뀌어요', '요오드가 유리되는 것은\n황산을 넣은 뒤예요.']
+        ['처음부터 흡수병으로 열어 두고 채취해요', '배관 속 공기가 흡수액에 들어가\n값이 낮게 나와요.'],
+        ['삼방코크는 채취가 끝난 뒤에 열어요', '코크를 열지 않으면\n시료가 흡수액을 지나지 않아요.']
       ],
       run: function () {
         var v = tween(S, 'veil', 1, .7, easeIO);
         return to(1).then(function () {
-          tween(S, 'brown', 1, 1, easeOut);
-          say('수산화제일망간이 갈색 수산화제이망간이 되며\n산소를 고정해요.', 'ok');
+          say('먼저 바이패스로 배관을 채운 뒤\n흡수병으로 돌려요.', 'ok');
           return Promise.all([v, wait(1900)]);
         });
       }
     },
     {
-      id: 'O03', n: 3, name: '아지드의 역할', cam: 'card', pos: 1,
-      guide: '아지드화나트륨(NaN₃)은\n무슨 일을 할까요?',
-      ok: '아질산이온을 없애 헛소모를 막아요',
+      id: 'O03', n: 3, name: '여과지', cam: 'card', pos: 1,
+      guide: '여과지 홀더는\n무엇을 막을까요?',
+      ok: '입자상 물질(먼지)을 걸러 흡수액으로 못 가게 해요',
       wrong: [
-        ['산소와 먼저 반응해 산소를 없애요', '아지드는 산소와 반응하지 않아요.\n산소는 망간이 붙잡아요.'],
-        ['티오황산나트륨의 역가를 맞춰요', '역가는 표정으로 정해요.\n아지드는 방해물질을 없애요.']
+        ['수분을 없애 펌프를 지켜요', '수분은 건조탑·미스트트랩이\n맡아요.'],
+        ['가스의 양을 재요', '양은 가스미터가 재요.\n여과지는 먼지를 걸러요.']
       ],
       run: function () {
         return to(2).then(function () {
-          say('아질산이온이 남으면 요오드를 되살려\n종말점이 사라져요.', 'ok');
+          say('먼지가 흡수액에 들어가면\n시료가 아니게 돼요.', 'ok');
           return wait(1900);
         });
       }
     },
     {
-      id: 'O04', n: 4, name: '황산의 역할', cam: 'card', pos: 3,
-      guide: '갈색 침전이 생긴 뒤\n황산을 넣는 까닭은?',
-      ok: '침전을 녹여 요오드를 유리시켜요',
+      id: 'O04', n: 4, name: '건조탑 · 가스미터', cam: 'card', pos: 3,
+      guide: '흡수병을 지난 가스가\n건조탑을 거치는 까닭은?',
+      ok: '수분을 없애 펌프·가스미터가 상하지 않게 해요',
       wrong: [
-        ['시료를 산성으로 만들어 세균을 죽여요', '세균을 죽이려는 것이 아니라\n침전을 녹이려는 거예요.'],
-        ['남은 산소를 다시 고정해요', '산소 고정은 이미 끝났어요.\n이제 요오드를 꺼내는 차례예요.']
+        ['가스를 차갑게 식혀 농도를 높여요', '건조탑은 수분만 없애요.\n농도는 흡수액이 정해요.'],
+        ['남은 가스를 한 번 더 잡아요', '잡는 일은 흡수병이 해요.\n건조탑은 물만 빼요.']
       ],
       run: function () {
         return to(3).then(function () {
-          tween(S, 'dissolve', 1, 1.2, easeOut);
-          say('산성에서 침전이 요오드화이온을 산화해\n산소량만큼 요오드가 나와요.', 'ok');
+          say('물이 들어가면 펌프가 삭고\n가스미터 눈금도 틀려요.', 'ok');
           return wait(1900);
         });
       }
     },
     {
-      id: 'O05', n: 5, name: '전분 투입 시점', cam: 'card', pos: 1,
-      guide: '전분 지시약은\n언제 넣을까요?',
-      ok: '황색이 옅어질 때 넣어요',
+      id: 'O05', n: 5, name: '관 길이', cam: 'card', pos: 1,
+      guide: '흡수병의 두 관은\n어떻게 꽂을까요?',
+      ok: '들어오는 관은 길게 바닥 가까이, 나가는 관은 짧게 위쪽',
       wrong: [
-        ['적정을 시작할 때 바로 넣어요', '전분은 요오드를 붙잡아 두어\n종말점이 늦어져요.'],
-        ['적정이 끝난 뒤에 넣어요', '끝난 뒤에는 색 변화를\n볼 수 없어요.']
+        ['들어오는 관은 짧게, 나가는 관은 길게', '가스가 액 속을 지나지 않아\n잡히지 않아요.'],
+        ['두 관 모두 짧게 위쪽에 꽂아요', '가스가 액에 닿지 않고\n그냥 지나가요.']
       ],
       run: function () {
         return to(4).then(function () {
-          tween(S, 'starch', 1, .7, easeOut);
-          say('황색이 옅어지면 전분 1 mL를 넣고\n청색이 사라질 때까지 적정해요.', 'ok');
+          say('가스가 액 속을 지나야\n시료가 잡혀요.', 'ok');
           return wait(1900);
         });
       }
     },
     {
-      id: 'O06', n: 6, name: '종말점', cam: 'card', pos: 2,
-      guide: '티오황산나트륨 적정의\n종말점은 언제일까요?',
-      ok: '청색이 완전히 사라질 때예요',
+      id: 'O06', n: 6, name: '암모니아 · 염화수소', cam: 'card', pos: 2,
+      guide: '암모니아를 채취할 때\n흡수병과 세척병에는?',
+      ok: '흡수병 붕산용액(0.5 W/V%) · 세척병 황산용액(10%)',
       wrong: [
-        ['청색이 가장 짙어질 때예요', '짙어진 때는 아직 요오드가\n많이 남아 있어요.'],
-        ['노란색이 남아 있을 때예요', '노란색이 남으면 요오드가\n다 적정되지 않은 거예요.']
+        ['흡수병 수산화나트륨(0.1 N) · 세척병 황산용액(10%)', '수산화나트륨은\n염화수소 흡수액이에요.'],
+        ['흡수병 붕산용액 · 세척병 수산화나트륨(20 W/V%)', '암모니아 세척액은\n황산용액이에요.']
       ],
       run: function () {
         return to(5).then(function () {
-          tween(S, 'end', 1, 1.4, easeIO);
-          say('청색이 완전히 없어져야\n쓴 양이 산소량과 맞아요.', 'ok');
+          say('암모니아는 붕산에 잡고\n세척병은 황산으로 씻어요.', 'ok');
           return wait(1900);
         });
       }
     },
     {
-      id: 'O07', n: 7, name: '계산 · 보고', cam: 'card', pos: 3,
-      guide: '0.025 N 티오황산나트륨 5.0 mL를 썼어요.\n시료 200 mL의 DO는?',
-      ok: '5.0 mg/L',
+      id: 'O07', n: 7, name: '황산화물 · 황화수소', cam: 'card', pos: 3,
+      guide: '황화수소를 채취할 때\n흡수액은 무엇일까요?',
+      ok: '아연아민착염용액 (세척액은 수산화나트륨 20 W/V%)',
       wrong: [
-        ['0.5 mg/L', '1 mL가 0.2 mg이니 5 mL는 1 mg.\n200 mL로 나눠 1000을 곱해요.'],
-        ['50 mg/L', '1000을 곱한 뒤 시료량으로\n나누는 차례를 빠뜨렸어요.']
+        ['과산화수소수(1+9)', '과산화수소수는\n황산화물 흡수액이에요.'],
+        ['수산화나트륨(0.1 N)', '그건 염화수소 흡수액이에요.\n황화수소는 아연아민착염이에요.']
       ],
       run: function () {
         return to(6).then(function () {
-          say('5.0 × 1 × 0.2 × 1000 ÷ 200\n= 5.0 mg/L 예요.', 'ok');
+          say('황산화물은 과산화수소수,\n황화수소는 아연아민착염용액이에요.', 'ok');
           return wait(2100);
         });
       }
@@ -456,22 +609,22 @@
   MG.scene({
     id: 'oral',
     part: 6,
-    docTitle: '구술평가 모션그래픽',
-    brand: '실기 구술 · 6 구술평가',
-    label: '구술평가 장면',
+    docTitle: '대기시료채취 구술평가 모션그래픽',
+    brand: '실기 구술 · ⑥ 대기시료 채취',
+    label: '대기시료채취장치 구술평가 장면',
     defs: DEFS_ALL,
     svg: SVG,
     cams: {
       wide: [-60, 40, 1600, 815],       // 여는·끝 화면: 왼쪽 위 제목까지
       talk: [160, 460, 780, 740],       // 평가위원·수험자·테이블(도식판은 화면 밖)
-      card: [852, 72, 1528, 664]        // 원리 도식 카드
+      card: [852, 72, 1528, 664]        // 도식 카드
     },
     home: 'wide',
-    title: { x: 60, y: 168, h: '6 구술평가', sub: '면접관 질문에 원리와 주의점 답하기' },
+    title: { x: 60, y: 168, h: '⑥ 대기시료 채취 구술평가', sub: '채취장치 순서·역할·흡수액 답하기' },
     done: {
       label: '구술평가 완료',
-      sub: function (miss) { return '실수 ' + miss + '번 · 원리 문항 7개'; },
-      say: function (miss) { return miss ? '잘했어요. 틀린 원리는\n카드로 다시 확인해 봐요.' : '한 번도 틀리지 않았어요.\n이제 황산을 넣을 차례예요.'; }
+      sub: function (miss) { return '실수 ' + miss + '번 · 대기시료 문항 7개'; },
+      say: function (miss) { return miss ? '잘했어요. 틀린 부분은\n카드로 다시 확인해 봐요.' : '한 번도 틀리지 않았어요.\n채취장치 순서가 머리에 남았어요.'; }
     },
     next: { k: '③', t: '황산 넣기 · 다음 파트' },
     steps: STEPS,
@@ -481,7 +634,7 @@
     outro: function () { tween(S, 'ask', 0, .4); tween(S, 'veil', 0, .8); return camTo('wide', 1.6); },
     inspect: function () {
       return {
-        card: r2(S.card), veil: r2(S.veil), brown: r2(S.brown), dissolve: r2(S.dissolve), starch: r2(S.starch), end: r2(S.end),
+        card: r2(S.card), veil: r2(S.veil),
         // 검사용: 단계별 정답 자리(1부터) — 화면에는 쓰지 않는다
         ans: STEPS.map(function (s) { var k = 0; s.ch.forEach(function (c, j) { if (c.ok) k = j + 1; }); return k; })
       };

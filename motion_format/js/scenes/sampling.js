@@ -515,6 +515,8 @@
       return Promise.all([tween(S, 'flip', 0, 1.1, easeIO), camTo('wide', 1.6)])
         .then(function () { return tween(S, 'lift', 0, .8, easeIO); });
     },
-    inspect: function () { return { fill: S.fill, over: S.over, lever: S.lever, pinch: S.pinch, tipX: S.tipX, tipY: S.tipY, stopDY: S.stopDY }; }
+    inspect: function () { return {
+        // 검사용: 단계별 정답 자리(1부터) — 화면에는 쓰지 않는다
+        ans: STEPS.map(function (s) { var k = 0; s.ch.forEach(function (c, j) { if (c.ok) k = j + 1; }); return k; }), fill: S.fill, over: S.over, lever: S.lever, pinch: S.pinch, tipX: S.tipX, tipY: S.tipY, stopDY: S.stopDY }; }
   });
 })(window.MG);

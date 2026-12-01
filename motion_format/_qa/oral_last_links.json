@@ -10,10 +10,6 @@
     "busy": false,
     "card": 0,
     "veil": 0,
-    "brown": 0,
-    "dissolve": 0,
-    "starch": 0,
-    "end": 0,
     "ans": [
      2,
      3,
@@ -35,10 +31,6 @@
     "busy": false,
     "card": 0,
     "veil": 0,
-    "brown": 0,
-    "dissolve": 0,
-    "starch": 0,
-    "end": 0,
     "ans": [
      2,
      3,
@@ -65,7 +57,7 @@
    "ok": true,
    "detail": {
     "disabled": false,
-    "text": "6구술평가원리와 주의점 답하기"
+    "text": "6구술평가대기시료 채취장치 순서·역할 답하기"
    }
   },
   {

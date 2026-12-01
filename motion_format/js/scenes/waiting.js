@@ -156,6 +156,8 @@
     steps: STEPS,
     fresh: fresh,
     render: render,
-    inspect: function () { return { coat: S.coat, bib: S.bib, biNo: S.biNo, bibNo: S.bibNo }; }
+    inspect: function () { return {
+        // 검사용: 단계별 정답 자리(1부터) — 화면에는 쓰지 않는다
+        ans: STEPS.map(function (s) { var k = 0; s.ch.forEach(function (c, j) { if (c.ok) k = j + 1; }); return k; }), coat: S.coat, bib: S.bib, biNo: S.biNo, bibNo: S.bibNo }; }
   });
 })();

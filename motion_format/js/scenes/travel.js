@@ -115,6 +115,8 @@
     render: render,
     /** 끝 화면: 학교 문 앞에 다시 세워 도착을 보여 준다 */
     outro: function () { S.wx = 1350; S.door = 1; tween(S, 'wv', 1, .5); return MG.camTo('wide', 1.6); },
-    inspect: function () { return { wx: Math.round(S.wx), wv: +S.wv.toFixed(2), bx: Math.round(S.bx) }; }
+    inspect: function () { return {
+        // 검사용: 단계별 정답 자리(1부터) — 화면에는 쓰지 않는다
+        ans: STEPS.map(function (s) { var k = 0; s.ch.forEach(function (c, j) { if (c.ok) k = j + 1; }); return k; }), wx: Math.round(S.wx), wv: +S.wv.toFixed(2), bx: Math.round(S.bx) }; }
   });
 })();

@@ -16,10 +16,17 @@ out = []
 QUICK = 'quick' in sys.argv   # 시연 두 번은 건너뛰고 나머지 항목만(결과는 last_run_reagent_quick.txt)
 def say(*a):
     line = ' '.join(str(x) for x in a); out.append(line); print(line, flush=True)
+def find_exe():
+    """윈도우(LOCALAPPDATA)에서 돌던 검사를 리눅스에서도 돌린다 — 설정돼 있지 않으면 기본 설치본을 쓴다"""
+    base = os.environ.get('LOCALAPPDATA')
+    if not base:
+        return None
+    hits = [x for x in glob.glob(os.path.join(base, 'ms-playwright', '**', '*.exe'), recursive=True)
+            if 'headless' in os.path.basename(x).lower() or os.path.basename(x).lower() == 'chrome.exe']
+    return hits[0] if hits else None
+
 with sync_playwright() as p:
-    base = os.path.join(os.environ['LOCALAPPDATA'], 'ms-playwright')
-    exe = [x for x in glob.glob(os.path.join(base, '**', '*.exe'), recursive=True) if 'headless' in os.path.basename(x).lower() or os.path.basename(x).lower() == 'chrome.exe'][0]
-    b = p.chromium.launch(executable_path=exe)
+    b = p.chromium.launch(executable_path=find_exe())
     try:
         pg = b.new_page(viewport={'width': 1600, 'height': 900})
         errs = []; pg.on('console', lambda m: m.type == 'error' and errs.append(m.text)); pg.on('pageerror', lambda e: errs.append(str(e)))
