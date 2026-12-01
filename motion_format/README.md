@@ -11,7 +11,7 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 ```
 
 지금 등록된 장면(파트): `intro` 0 시작 · `home` 1 준비물 · `travel` 2 이동 · `waiting` 3 번호표·대기 ·
-`sampling` 4 물 받기 · `reagent` 5 시약 넣기 · `oral` 6 구술평가(대기시료채취장치 카드 7문항 — 설치 순서·삼방코크·여과지·건조탑·관 길이·흡수액, 그림 파일 없이 코드로만) ·
+`sampling` 4 물 받기 · `reagent` 5 시약 넣기 · `oral` 6 구술평가(대기시료채취장치 카드 7문항 — 연결 순서(8단계)·삼방콕·여과재·가스건조탑·대롱 길이·흡수액/바이패스액 — 용어·순서는 책(Win-Q 환경기능사 실기 대기시료측정) 기준, 그림 파일 없이 코드로만) ·
 `sulfuric` 7 황산 넣기(맑은 층 100 mL 확인 → 황산 2 mL → 침전 용해 → 200 mL 분취) ·
 `titration` 8 적정(뷰렛 공기방울 → 황색까지 → 전분 1 mL 청색 → 한 방울씩 무색 종말점 → 눈금 5.00 mL) ·
 `report` 9 보고서(적정량 a 기록 → f·V₁·V₂ → 시약 보정 R → 식 대입 5.03 mg/L → 현장 기록 → 확인 도장).
@@ -37,6 +37,8 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
   **9 보고서 검사는 `_qa/verify_report.py`** — `--section=sizes|steps|links|mobile|flow|all`, 캡처는 `_qa/shots_report.py`.
   `--section=links` 는 `?run=9` · `?run=8,9` · `?run=4,5,6,7,8,9` · `?run=1,2,3,4,5,6,7,8,9` 큐 연결과 8번 끝 「⑤ 보고서」 단추를 본다.
   `--section=mobile` 은 1~9번을 390×844 로 열어 무스크롤·보기 줄바꿈을 본다.
+  **6 구술평가 글자 점검**: `_qa/probe_oral_text.py [기준px] ["1280,폰 세로"]`(화면 5종에서 카드 글자 크기·가려짐·보기 줄수) · `_qa/shot_oral.py phone|desk O01 …`(사람 눈 확인용 사진) · `_qa/verify_oral_demo.py`(시연 완주·오류·넘침).
+  카드 안 글자는 18단위 이상만 둔다(폰 폭 390px 에서 배율 ≈0.59 → 약 10px). 폰에서 보기 띠가 접히면 무대 높이가 줄어 카메라가 어긋나므로 `oral.js` 도 `report.js` 처럼 무대 크기를 감시해 다시 맞춘다.
 점검: `window.__mg.state()` → `step,id,miss,busy` + 장면의 `inspect()` 값. `__mg.steps()` 단계 id 목록.
 
 ## 알려진 문제
