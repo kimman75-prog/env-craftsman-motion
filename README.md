@@ -4,7 +4,10 @@
 
 - `motion_format/` — 공통 엔진 + 파트별 장면. `index.html` 을 브라우저로 열면 됩니다(`?scene=reagent` = ② 시약 넣기).
   - `js/scenes/reagent.js` — ② 시약 넣기(피펫 + 3밸브 필러). `reagent_hand.js` = 손 벡터 데이터(자동 생성)
-  - `img/hands/` — 손 그림과 자르기·벡터화 도구(`_tools/`)
+  - `img/hands/` — 손 그림과 자르기·벡터화 도구(`_tools/`). 손에 든 도구 = 한 손 그립 그림 3장
+    `pf_s.png`(엄지로 S) · `pf_e.png`(엄지로 E) · `pf_d.png`(끝방울: 검지로 E 끝 마개) — 자리표 `pf_poses.json`,
+    잘라 내는 스크립트 `_tools/cut_pf_v10.py`(원본 `_원본그림/pf-v10/` → 흰 바탕 알파 컷 · 소매 살리기 · 유리 피펫 지우기).
+    필러 아래 유리 피펫과 액면·메니스커스는 장면 코드가 그린다.
   - `_qa/` — 헤드리스 검사 스크립트와 확인 캡처
 - `motion_sampling/` — ① 채수 시안
 - `menu_mockups/` — 목차 화면 시안

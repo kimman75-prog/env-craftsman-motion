@@ -46,7 +46,7 @@
   // 2026-11-30: 손에 든 도구 = 제미나이 그림 img/hands/grip2.png(손·필러·피펫 한 덩어리, 부장님 확정). 아래 치수는 그 그림 실측(배율 GK)
   var PIP_TF = 'translate(-54.4 118.4) scale(3.4)';
   var BY0 = 40.35, BY1 = 51.97, TAPER = 95.2, TIPU = 113.9; // 배 위 끝 · 아래 끝 · 끝이 가늘어지기 시작하는 곳 · 끝(피펫 단위 y)
-  var SHW = 1.56, BHW = 3.35, PTOP = -6;                  // 안쪽 반폭: 줄기 · 배 가운데 · 피펫 위 끝(필러에 물린 곳)
+  var SHW = 1.15, BHW = 2.6, PTOP = -6;                  // 안쪽 반폭: 줄기 · 배 가운데 · 피펫 위 끝(필러에 물린 곳)
   var LV0 = 114.6, LV_MARK = 30.68, LV_OVER = 27.7, LV_LAST = 113; // 액면(피펫 단위 y): 빔 · 표선 · 표선 조금 위 · 끝에 한 방울
   function uy(u) { return 118.4 + 3.4 * u; }             // 피펫 단위 y → 도구 좌표 y
   /** 그 높이의 안쪽 반폭(피펫 단위) — 줄기는 곧고, 배는 사인 곡선으로 불룩, 끝은 곧게 가늘어진다 */
@@ -310,16 +310,18 @@
     $('rHRtd').setAttribute('transform', 'rotate(' + r2(q.td) + ' ' + RIG.td[0] + ' ' + RIG.td[1] + ')');
     $('rHRix').setAttribute('transform', 'translate(' + r2(q.ixx) + ' 0) rotate(' + r2(q.ix) + ' ' + RIG.ix[0] + ' ' + RIG.ix[1] + ')');
   }
-  // ───────────────────────────── 손 + 필러 = 부장님 그림 3장(2026-11-30 21:16) · 필러 아래 피펫은 코드
-  //  img/hands/pose_s.png(엄지로 S) · pose_e.png(엄지로 E) · pose_d.png(끝방울: 검지로 E 끝 마개) — 자르기 img/hands/_tools/cut_poses3.py
-  //  그림마다 고무구 가운데(cx, cy)·반지름(r)을 도구 원점·고무구 반지름에 맞추고(축은 자를 때 수직으로 세움), 동작이 바뀌면 부드럽게 바꿔 끼운다
+  // ───────────────────────────── 손 + 필러 = 부장님과 함께 만든 한 손 그립 그림 3장(pf-v10, 2026-12-01) · 필러 아래 피펫은 코드
+  //  img/hands/pf_s.png(엄지로 S) · pf_e.png(엄지로 E) · pf_d.png(끝방울: 검지로 E 끝 마개를 덮어 당김) — 자르기 img/hands/_tools/cut_pf_v10.py
+  //  pf-v10-drop.png 의 유리관(1ml 인쇄)을 결속부 기준으로 삼아 세 그림을 1 px 안에서 맞췄다(상호상관 0.97).
+  //  그림마다 고무구 가운데(cx, cy)·반지름(r)을 도구 원점·고무구 반지름(rx)에 맞추고, 동작이 바뀌면 부드럽게 바꿔 끼운다.
+  //  그림의 유리 피펫은 잘라 냈다 → 액면·메니스커스·표선은 코드 피펫이 그대로 맡는다(수위·좌표·모션 안 바뀜).
   var USE_POSE = true;
-  var POSE3 = { s: { w: 968, h: 1468, cx: 380, cy: 284.5, r: 152.5 }, e: { w: 828, h: 1409, cx: 277.1, cy: 297, r: 164 }, d: { w: 762, h: 1387, cx: 248.8, cy: 325.5, r: 153 } };   // img/hands/poses3.json
+  var POSE3 = { s: { w: 926, h: 1698, cx: 462, cy: 180.5, r: 82 }, e: { w: 926, h: 1698, cx: 462, cy: 181.5, r: 82 }, d: { w: 926, h: 1698, cx: 463, cy: 181.5, r: 82 } };   // img/hands/pf_poses.json — cx = 결속부(필러 줄기) 가운데, cy = 고무구 가운데
   function poseSVG() {
     var s = '<g id="rPose" opacity="0" style="pointer-events:none;display:none">';
     ['s', 'e', 'd'].forEach(function (k) {
-      var P = POSE3[k], f = TOOL.bulb.rx / P.r;
-      s += '<image id="rPose' + k + '" href="img/hands/pose_' + k + '.png" x="' + r2(-P.cx * f) + '" y="' + r2(-P.cy * f) + '" width="' + r2(P.w * f) + '" height="' + r2(P.h * f) + '" opacity="0"/>';
+      var P = POSE3[k], f = TOOL.bulb.rx / P.r;   // 크기는 고무구 반지름을 도구의 고무구(rx)에 맞춘다
+      s += '<image id="rPose' + k + '" href="img/hands/pf_' + k + '.png" x="' + r2(-P.cx * f) + '" y="' + r2(-P.cy * f) + '" width="' + r2(P.w * f) + '" height="' + r2(P.h * f) + '" opacity="0"/>';
     });
     return s + '</g>';
   }
