@@ -151,7 +151,8 @@ def main():
         {'part': 7, 'name': '황산 넣기', 'scene': 'motion_format/js/scenes/sulfuric.js', 'style': 'motion_format/css/scenes/sulfuric.css',
          'images': ['motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png'],
          'note': '황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 손·필러만 그림(②와 같은 pf_s·pf_e)'},
-        {'part': 8, 'name': '적정', 'scene': None, 'style': None, 'images': [], 'note': '준비 중'},
+        {'part': 8, 'name': '적정', 'scene': 'motion_format/js/scenes/titration.js', 'style': 'motion_format/css/scenes/titration.css',
+         'images': [], 'note': '뷰렛·코크·삼각플라스크·전분 점적병·손 전부 코드 SVG(그림 파일 0개)'},
         {'part': 9, 'name': '보고서', 'scene': None, 'style': None, 'images': [], 'note': '준비 중'},
     ]
 

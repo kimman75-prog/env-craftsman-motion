@@ -606,7 +606,7 @@
       sub: function (miss) { return '실수 ' + miss + '번 · 황산 2 mL · 시료 200 mL'; },
       say: function (miss) { return miss ? '잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.' : '한 번도 틀리지 않았어요.\n다음은 적정이에요.'; }
     },
-    next: { k: '④', t: '적정 · 다음 파트' },
+    next: { k: '④', t: '적정 · 다음 파트', scene: 'titration' },
     steps: STEPS,
     fresh: fresh,
     mount: mount,

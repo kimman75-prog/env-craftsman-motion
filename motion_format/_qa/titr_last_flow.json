@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "check": "?run=7,8 시연 → 7번 뒤 8번 자동 연결",
+   "ok": true,
+   "detail": {
+    "step": -1,
+    "id": "end",
+    "miss": 0,
+    "busy": true,
+    "bur": 0,
+    "cock": 0,
+    "flow": 0,
+    "bubA": 0,
+    "yel": 0,
+    "blue": 0,
+    "clr": 0,
+    "swirl": 0,
+    "read": 0,
+    "ep": 0,
+    "res": 0,
+    "chk": 0,
+    "ck": 0,
+    "stHand": 0,
+    "lvl": 678,
+    "ans": [
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "check": "7→8 이어짐 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "pass": 2,
+ "total": 2
+}

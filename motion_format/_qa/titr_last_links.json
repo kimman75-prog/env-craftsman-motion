@@ -1,0 +1,141 @@
+{
+ "rows": [
+  {
+   "check": "?run=8 → 적정 장면",
+   "ok": true,
+   "detail": {
+    "step": 0,
+    "id": "T01",
+    "miss": 0,
+    "busy": false,
+    "bur": 0,
+    "cock": 0,
+    "flow": 0,
+    "bubA": 0,
+    "yel": 0,
+    "blue": 0,
+    "clr": 0,
+    "swirl": 0,
+    "read": 0,
+    "ep": 0,
+    "res": 0,
+    "chk": 0,
+    "ck": 0,
+    "stHand": 0,
+    "lvl": 678,
+    "ans": [
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "check": "?run=7,8&at=8 → 적정 장면",
+   "ok": true,
+   "detail": {
+    "step": 0,
+    "id": "T01",
+    "miss": 0,
+    "busy": false,
+    "bur": 0,
+    "cock": 0,
+    "flow": 0,
+    "bubA": 0,
+    "yel": 0,
+    "blue": 0,
+    "clr": 0,
+    "swirl": 0,
+    "read": 0,
+    "ep": 0,
+    "res": 0,
+    "chk": 0,
+    "ck": 0,
+    "stHand": 0,
+    "lvl": 678,
+    "ans": [
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "check": "?run=6,7,8&at=8 → 적정 장면",
+   "ok": true,
+   "detail": {
+    "step": 0,
+    "id": "T01",
+    "miss": 0,
+    "busy": false,
+    "bur": 0,
+    "cock": 0,
+    "flow": 0,
+    "bubA": 0,
+    "yel": 0,
+    "blue": 0,
+    "clr": 0,
+    "swirl": 0,
+    "read": 0,
+    "ep": 0,
+    "res": 0,
+    "chk": 0,
+    "ck": 0,
+    "stHand": 0,
+    "lvl": 678,
+    "ans": [
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "check": "?run=7,8 7번 끝 → 8번 안내",
+   "ok": true,
+   "detail": {
+    "k": "8",
+    "t": "적정 · 다음 파트",
+    "search": "?run=6,7,8&at=8",
+    "auto": false
+   }
+  },
+  {
+   "check": "7번 끝 화면 「다음 파트」 단추 활성",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "text": "④적정 · 다음 파트"
+   }
+  },
+  {
+   "check": "7번 끝 「다음 파트」 → 8번 열림",
+   "ok": true,
+   "detail": "?scene=titration"
+  },
+  {
+   "check": "박스 메뉴 8번 활성",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "text": "8적정티오황산소듐으로 적정"
+   }
+  },
+  {
+   "check": "주소 연결 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "pass": 8,
+ "total": 8
+}

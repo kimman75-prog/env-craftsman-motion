@@ -2,7 +2,8 @@
 
 이 저장소의 그림은 **거의 다 코드(SVG)** 다. 사진에서 잘라 낸 파일은 **손 그림 5장 + 자리표 1개**뿐이고,
 그 5장은 ② 시약 넣기(`js/scenes/reagent.js`)와 ⑦ 황산 넣기(`js/scenes/sulfuric.js`)만 쓴다
-(⑦은 그중 `pf_s.png` · `pf_e.png` 두 장). 1~4·6번 장면은 `img/` 를 전혀 읽지 않는다.
+(⑦은 그중 `pf_s.png` · `pf_e.png` 두 장). 1~4·6·8번 장면은 `img/` 를 전혀 읽지 않는다
+(⑧ 적정의 손 — 코크를 쥔 손·전분 점적병을 든 손 — 은 ⑦ `sCyHand` 와 같은 **코드 벡터 손**이다).
 
 - 목록(기계용): [`motion_format/img/assets_manifest.json`](img/assets_manifest.json) — 그림 107개 전부, 크기·픽셀·해시·상태·용도·참조한 파일
 - 다시 만들기: `python motion_format/_qa/make_assets_manifest.py`
@@ -20,7 +21,7 @@
 | 5 시약 넣기 | `js/scenes/reagent.js` | `css/scenes/reagent.css` | **손 그림 5장 + `pf_poses.json`** | 손에 든 필러·피펫은 사진, 병·꽂이·글자는 코드 |
 | 6 구술평가 | `js/scenes/oral.js` | `css/scenes/oral.css` | 없음 | 면접관·테이블·수험자 + 원리 카드 7장 (전부 코드) |
 | 7 황산 넣기 | `js/scenes/sulfuric.js` | `css/scenes/sulfuric.css` | **`pf_s.png` · `pf_e.png`** (②와 같은 두 장) | 황산병·BOD병·메스실린더·삼각플라스크·손은 코드, 필러를 쥔 손만 그림 |
-| 8 적정 | (준비 중) | — | — | — |
+| 8 적정 | `js/scenes/titration.js` | `css/scenes/titration.css` | 없음 | 뷰렛·코크·삼각플라스크·전분 점적병·코드 손 (전부 코드) |
 | 9 보고서 | (준비 중) | — | — | — |
 
 ## 2. 쓰는 그림 (active · 5장)
