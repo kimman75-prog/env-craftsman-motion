@@ -10,6 +10,10 @@ js/engine.js            공통 엔진        js/scenes/<장면>.js     장면(�
 _qa/compare.py          원본 대 새 판 비교(Playwright)
 ```
 
+지금 등록된 장면(파트): `intro` 0 시작 · `home` 1 준비물 · `travel` 2 이동 · `waiting` 3 번호표·대기 ·
+`sampling` 4 물 받기 · `reagent` 5 시약 넣기 · `oral` 6 구술평가(원리 카드 7문항, 그림 파일 없이 코드로만).
+그림 목록과 규칙은 [`ASSETS.md`](ASSETS.md)(기계용 `img/assets_manifest.json`), 지난 판 장면은 `_archive/scenes/`.
+
 주소: `?step=D1d` 그 단계부터 · `?demo` 시연 보기 켠 채 시작 · `?scene=<id>` 장면 고르기(검사용 바로 가기) ·
 `?run=4,5,7` 파트 번호 순서로 진행 · `?unlock` 첫 연습 잠금 풀기(검사·녹화용). 주소가 없으면 시작 화면(intro).
 `?step=` 만 있으면 처음 등록된 장면(채수)의 그 단계.

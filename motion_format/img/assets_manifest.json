@@ -1,0 +1,1552 @@
+{
+ "version": 2,
+ "updated": "2026-12-01",
+ "root": "repo",
+ "rules": {
+  "vector_first": "기구·사람·글자는 코드(SVG)로 그린다. 그림 파일은 사진에서 잘라 낸 손뿐이다.",
+  "new_image": "새 그림은 motion_format/img/hands/ 에 넣고 이름을 <도구>_<자세>.png 로. 넣은 뒤 make_assets_manifest.py → check_assets.py.",
+  "originals": "_원본그림/ 은 사진 원본이다. 자르기 스크립트의 입력이므로 옮기거나 고치지 않는다.",
+  "unused": "쓰지 않게 된 그림도 지우지 않고 status: unused 로 남긴다(다시 쓸 수 있고, 지우면 원본에서 다시 잘라야 한다).",
+  "paths": "장면 코드는 index.html 기준 상대 경로(img/hands/…)를 쓴다. 이 목록의 path 는 저장소 뿌리 기준이다.",
+  "qa": "검사는 _qa/verify_*.py. 그림이 늘거나 줄면 _qa/check_assets.py 가 목록과 실제 파일을 맞춘다."
+ },
+ "parts": [
+  {
+   "part": 0,
+   "name": "시작 화면",
+   "scene": "motion_format/js/scenes/intro.js",
+   "style": "motion_format/css/menu.css",
+   "images": [],
+   "note": "문구 표(MG.src)만 · 그림 없음"
+  },
+  {
+   "part": 1,
+   "name": "준비물",
+   "scene": "motion_format/js/scenes/home.js",
+   "style": "motion_format/css/engine.css",
+   "images": [],
+   "note": "가방·물건 5종은 코드 SVG"
+  },
+  {
+   "part": 2,
+   "name": "이동",
+   "scene": "motion_format/js/scenes/travel.js",
+   "style": "motion_format/css/engine.css",
+   "images": [],
+   "note": "집·버스·학교는 코드 SVG"
+  },
+  {
+   "part": 3,
+   "name": "번호표·대기",
+   "scene": "motion_format/js/scenes/waiting.js",
+   "style": "motion_format/css/engine.css",
+   "images": [],
+   "note": "사람·비번호·등번호는 코드 SVG"
+  },
+  {
+   "part": 4,
+   "name": "물 받기",
+   "scene": "motion_format/js/scenes/sampling.js",
+   "style": "motion_format/css/scenes/sampling.css",
+   "images": [],
+   "note": "사이펀·BOD병·손은 코드 SVG"
+  },
+  {
+   "part": 5,
+   "name": "시약 넣기",
+   "scene": "motion_format/js/scenes/reagent.js",
+   "style": "motion_format/css/scenes/reagent.css",
+   "images": [
+    "motion_format/img/hands/grip2.png",
+    "motion_format/img/hands/grip2_tip.png",
+    "motion_format/img/hands/pf_s.png",
+    "motion_format/img/hands/pf_e.png",
+    "motion_format/img/hands/pf_d.png",
+    "motion_format/img/hands/pf_poses.json"
+   ],
+   "note": "손에 든 필러는 grip2 그림, 피펫·병·꽂이는 코드 SVG"
+  },
+  {
+   "part": 6,
+   "name": "구술평가",
+   "scene": "motion_format/js/scenes/oral.js",
+   "style": "motion_format/css/scenes/oral.css",
+   "images": [],
+   "note": "면접관·테이블·원리 카드 전부 코드 SVG(그림 파일 0개)"
+  },
+  {
+   "part": 7,
+   "name": "황산 넣기",
+   "scene": null,
+   "style": null,
+   "images": [],
+   "note": "준비 중"
+  },
+  {
+   "part": 8,
+   "name": "적정",
+   "scene": null,
+   "style": null,
+   "images": [],
+   "note": "준비 중"
+  },
+  {
+   "part": 9,
+   "name": "보고서",
+   "scene": null,
+   "style": null,
+   "images": [],
+   "note": "준비 중"
+  }
+ ],
+ "folders": [
+  {
+   "path": "motion_format/",
+   "role": "지금 쓰는 장면(엔진·장면·스타일). index.html 을 열면 실행"
+  },
+  {
+   "path": "motion_format/js/",
+   "role": "engine.js(공통 엔진) · menu.js(시작 화면·박스 메뉴) · props.js(공통 소품) · scenes/장면"
+  },
+  {
+   "path": "motion_format/css/",
+   "role": "engine.css · menu.css · scenes/장면별 스타일"
+  },
+  {
+   "path": "motion_format/img/hands/",
+   "role": "손 그림. _tools/ 는 자르기 스크립트, _tools/_probe/ 는 실험 산출물"
+  },
+  {
+   "path": "motion_format/_qa/",
+   "role": "헤드리스 검사 스크립트(verify_*.py)와 확인 캡처. 화면에 쓰지 않는다"
+  },
+  {
+   "path": "motion_format/_archive/",
+   "role": "지난 판 장면 파일 보관(실행되지 않음)"
+  },
+  {
+   "path": "motion_format/tools/",
+   "role": "한 번만 쓰는 점검 스크립트"
+  },
+  {
+   "path": "_원본그림/",
+   "role": "손·필러 사진 원본. 자르기 스크립트의 입력 — 고치지 않는다"
+  },
+  {
+   "path": "hand3d/ · hand_py/ · gemini_tools/",
+   "role": "손 3D·벡터 실험. 화면에 쓰지 않는다"
+  },
+  {
+   "path": "menu_mockups/",
+   "role": "목차 화면 시안(a~d). 지금 메뉴(menu.js)의 원본"
+  },
+  {
+   "path": "motion_sampling/",
+   "role": "① 채수 원본 장면. 지금은 motion_format/js/scenes/sampling.js 로 옮겨짐"
+  }
+ ],
+ "images": [
+  {
+   "path": "_원본그림/KakaoTalk_20261130_211121099.png",
+   "format": "png",
+   "bytes": 1611960,
+   "w": 1086,
+   "h": 1448,
+   "md5": "9d1325c7de4e",
+   "status": "original",
+   "purpose": "사진 원본",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "_원본그림/KakaoTalk_20261130_211121099_01.png",
+   "format": "png",
+   "bytes": 1241517,
+   "w": 1086,
+   "h": 1448,
+   "md5": "577167136399",
+   "status": "original",
+   "purpose": "사진 원본",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "_원본그림/KakaoTalk_20261130_211121099_02.png",
+   "format": "png",
+   "bytes": 1201094,
+   "w": 1086,
+   "h": 1448,
+   "md5": "cea05c2ae85d",
+   "status": "original",
+   "purpose": "사진 원본",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "_원본그림/pf-v10/pf-v10-E.png",
+   "format": "png",
+   "bytes": 1641107,
+   "w": 926,
+   "h": 1698,
+   "md5": "2e83010c39de",
+   "status": "original",
+   "purpose": "피펫필러 E 자세 사진 원본",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "_원본그림/pf-v10/pf-v10-S.png",
+   "format": "png",
+   "bytes": 1605703,
+   "w": 926,
+   "h": 1698,
+   "md5": "91f8d269baef",
+   "status": "original",
+   "purpose": "피펫필러 S 자세 사진 원본",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "_원본그림/pf-v10/pf-v10-drop.png",
+   "format": "png",
+   "bytes": 1567299,
+   "w": 926,
+   "h": 1698,
+   "md5": "f499b3af534e",
+   "status": "original",
+   "purpose": "피펫필러 끝방울 자세 사진 원본",
+   "used_by": [
+    "motion_format/js/scenes/reagent.js"
+   ],
+   "used_by_tools": []
+  },
+  {
+   "path": "_원본그림/피펫잡은손.png",
+   "format": "png",
+   "bytes": 801540,
+   "w": 1008,
+   "h": 1066,
+   "md5": "c9b7f83482e4",
+   "status": "original",
+   "purpose": "피펫 잡은 손 사진 원본 1차",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/hands.json",
+    "motion_format/img/hands/_tools/_check.html",
+    "motion_format/img/hands/_tools/cut_hands.py",
+    "motion_format/img/hands/_tools/make_check.py"
+   ]
+  },
+  {
+   "path": "_원본그림/피펫잡은손_v2.png",
+   "format": "png",
+   "bytes": 1682667,
+   "w": 688,
+   "h": 1536,
+   "md5": "ff2bc1c8e2ba",
+   "status": "original",
+   "purpose": "피펫 잡은 손 사진 원본 2차 — img/hands/grip2.png 의 원본",
+   "used_by": [
+    "motion_format/js/scenes/reagent.js"
+   ],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_grip2.py",
+    "motion_format/img/hands/_tools/cut_hand_rig.py",
+    "motion_format/img/hands/_tools/vec_hand.py"
+   ]
+  },
+  {
+   "path": "hand3d/out/cmp.png",
+   "format": "png",
+   "bytes": 230812,
+   "w": 1400,
+   "h": 700,
+   "md5": "0392227d8d29",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/cmp2.png",
+   "format": "png",
+   "bytes": 155549,
+   "w": 1400,
+   "h": 700,
+   "md5": "86b6fdc5fc70",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/grid.png",
+   "format": "png",
+   "bytes": 282901,
+   "w": 1200,
+   "h": 1200,
+   "md5": "b311ef4ab9dc",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/lower_E_az-35.png",
+   "format": "png",
+   "bytes": 499209,
+   "w": 1000,
+   "h": 1000,
+   "md5": "6e52c45d936a",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/lower_S.png",
+   "format": "png",
+   "bytes": 474230,
+   "w": 1000,
+   "h": 1000,
+   "md5": "fb854673cfa0",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/lower_S_az-35.png",
+   "format": "png",
+   "bytes": 499375,
+   "w": 1000,
+   "h": 1000,
+   "md5": "e94b95fff04a",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/lower_S_az35.png",
+   "format": "png",
+   "bytes": 482934,
+   "w": 1000,
+   "h": 1000,
+   "md5": "acfaf219b972",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/lower_idle_az-35.png",
+   "format": "png",
+   "bytes": 481805,
+   "w": 1000,
+   "h": 1000,
+   "md5": "2cab356bc29c",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "hand3d/out/upper_A_az-35.png",
+   "format": "png",
+   "bytes": 491561,
+   "w": 1000,
+   "h": 1000,
+   "md5": "804796373397",
+   "status": "experiment",
+   "purpose": "3D 손 실험 렌더",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/a_menu.png",
+   "format": "png",
+   "bytes": 72988,
+   "w": 1280,
+   "h": 800,
+   "md5": "ead732df583e",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/a_start.png",
+   "format": "png",
+   "bytes": 57565,
+   "w": 1280,
+   "h": 800,
+   "md5": "0fefd0b8634e",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/b_fit_1280x600_menu.png",
+   "format": "png",
+   "bytes": 76398,
+   "w": 1280,
+   "h": 600,
+   "md5": "3073fb642edf",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/b_fit_1280x800_menu.png",
+   "format": "png",
+   "bytes": 81013,
+   "w": 1280,
+   "h": 800,
+   "md5": "e9526a138fb2",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/b_menu.png",
+   "format": "png",
+   "bytes": 82518,
+   "w": 1280,
+   "h": 800,
+   "md5": "5396d2e86284",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/b_start.png",
+   "format": "png",
+   "bytes": 51146,
+   "w": 1280,
+   "h": 800,
+   "md5": "27f18a8dd282",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/c_menu.png",
+   "format": "png",
+   "bytes": 76820,
+   "w": 1280,
+   "h": 800,
+   "md5": "9e3a521f06e2",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/c_start.png",
+   "format": "png",
+   "bytes": 56248,
+   "w": 1280,
+   "h": 800,
+   "md5": "d7148cc9460f",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/d_menu.png",
+   "format": "png",
+   "bytes": 60729,
+   "w": 1280,
+   "h": 800,
+   "md5": "e5dd5463a1a5",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/d_start.png",
+   "format": "png",
+   "bytes": 50241,
+   "w": 1280,
+   "h": 800,
+   "md5": "9bfee89d3fc1",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/fit_1280x600.png",
+   "format": "png",
+   "bytes": 57083,
+   "w": 1280,
+   "h": 600,
+   "md5": "9731360929ae",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/fit_1366x650.png",
+   "format": "png",
+   "bytes": 64459,
+   "w": 1366,
+   "h": 650,
+   "md5": "b750805deb2d",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_qa/fit_1536x730.png",
+   "format": "png",
+   "bytes": 76108,
+   "w": 1536,
+   "h": 730,
+   "md5": "c7300d4d4289",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_sheet_menu.png",
+   "format": "png",
+   "bytes": 278904,
+   "w": 2572,
+   "h": 1612,
+   "md5": "ecabd76247a3",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "menu_mockups/_sheet_start.png",
+   "format": "png",
+   "bytes": 208364,
+   "w": 2572,
+   "h": 1612,
+   "md5": "6c0051c14e61",
+   "status": "mockup",
+   "purpose": "목차 화면 시안 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_grip2_K02.png",
+   "format": "png",
+   "bytes": 170470,
+   "w": 1280,
+   "h": 800,
+   "md5": "746c9a8b87c1",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_grip2_K03b.png",
+   "format": "png",
+   "bytes": 164149,
+   "w": 1280,
+   "h": 800,
+   "md5": "a320f14ecbe0",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_grip2_K04.png",
+   "format": "png",
+   "bytes": 160619,
+   "w": 1280,
+   "h": 800,
+   "md5": "a8b45d318b35",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_grip2_K04_zoom.png",
+   "format": "png",
+   "bytes": 155235,
+   "w": 480,
+   "h": 780,
+   "md5": "27997e4b1aa8",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_grip2_K06a.png",
+   "format": "png",
+   "bytes": 169284,
+   "w": 1280,
+   "h": 800,
+   "md5": "c37f19c3e96f",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_home_H01c.png",
+   "format": "png",
+   "bytes": 115419,
+   "w": 1280,
+   "h": 800,
+   "md5": "e1f9759b2ecd",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_home.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_home_end.png",
+   "format": "png",
+   "bytes": 126874,
+   "w": 1280,
+   "h": 800,
+   "md5": "daf570a8a62a",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_home.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_intro.png",
+   "format": "png",
+   "bytes": 117178,
+   "w": 1280,
+   "h": 800,
+   "md5": "66c311812afd",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_intro.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_menu_1280x600.png",
+   "format": "png",
+   "bytes": 71593,
+   "w": 1280,
+   "h": 600,
+   "md5": "0d987d9cbe69",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_menu.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_menu_start_1280x800.png",
+   "format": "png",
+   "bytes": 128409,
+   "w": 1280,
+   "h": 800,
+   "md5": "d0e467ba97e4",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_menu.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_new_end.png",
+   "format": "png",
+   "bytes": 172915,
+   "w": 1280,
+   "h": 800,
+   "md5": "fb9193ddcc65",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/compare.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_new_step_D1d.png",
+   "format": "png",
+   "bytes": 179072,
+   "w": 1280,
+   "h": 800,
+   "md5": "45b95f029c4e",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/compare.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_orig_end.png",
+   "format": "png",
+   "bytes": 172915,
+   "w": 1280,
+   "h": 800,
+   "md5": "fb9193ddcc65",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/compare.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_reagent_D2a.png",
+   "format": "png",
+   "bytes": 170559,
+   "w": 1280,
+   "h": 800,
+   "md5": "a545689f04dd",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_reagent.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_reagent_D2d.png",
+   "format": "png",
+   "bytes": 156804,
+   "w": 1280,
+   "h": 800,
+   "md5": "0098a9669959",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_reagent.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_reagent_K02.png",
+   "format": "png",
+   "bytes": 166435,
+   "w": 1280,
+   "h": 800,
+   "md5": "dcecc561ba1a",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_reagent.py",
+    "motion_format/_qa/shot_hand.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_reagent_K04.png",
+   "format": "png",
+   "bytes": 171378,
+   "w": 1280,
+   "h": 800,
+   "md5": "593b16488567",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_reagent.py",
+    "motion_format/_qa/shot_hand.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_reagent_K05b.png",
+   "format": "png",
+   "bytes": 166807,
+   "w": 1280,
+   "h": 800,
+   "md5": "4bbc5f78a789",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_reagent_K06b.png",
+   "format": "png",
+   "bytes": 178410,
+   "w": 1280,
+   "h": 800,
+   "md5": "1e2380e9e894",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_reagent.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_reagent_end.png",
+   "format": "png",
+   "bytes": 179023,
+   "w": 1280,
+   "h": 800,
+   "md5": "2bdc82b167b6",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_reagent.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_rig.png",
+   "format": "png",
+   "bytes": 804869,
+   "w": 1740,
+   "h": 1104,
+   "md5": "5709b15ffb1c",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/shot_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_svghand_K02.png",
+   "format": "png",
+   "bytes": 150350,
+   "w": 1280,
+   "h": 800,
+   "md5": "e173977db210",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/shot_svghand.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_svghand_K04.png",
+   "format": "png",
+   "bytes": 168691,
+   "w": 1280,
+   "h": 800,
+   "md5": "171d27c65e10",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/shot_svghand.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_svghand_K06a.png",
+   "format": "png",
+   "bytes": 173077,
+   "w": 1280,
+   "h": 800,
+   "md5": "1391900f7ce2",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/shot_svghand.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_svghand_grip.png",
+   "format": "png",
+   "bytes": 1056756,
+   "w": 3222,
+   "h": 2010,
+   "md5": "cec77fb8da58",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/shot_svghand.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_toc.png",
+   "format": "png",
+   "bytes": 102363,
+   "w": 1280,
+   "h": 800,
+   "md5": "2a4577d772e2",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_toc.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_travel_T01.png",
+   "format": "png",
+   "bytes": 106824,
+   "w": 1280,
+   "h": 800,
+   "md5": "6c9e2b405eb0",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_travel.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_travel_T02_bad.png",
+   "format": "png",
+   "bytes": 91877,
+   "w": 1280,
+   "h": 800,
+   "md5": "db6db4b4242c",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_travel.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_travel_end.png",
+   "format": "png",
+   "bytes": 122206,
+   "w": 1280,
+   "h": 800,
+   "md5": "620efbfb5e91",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_travel.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_wait_W01.png",
+   "format": "png",
+   "bytes": 106034,
+   "w": 1280,
+   "h": 800,
+   "md5": "cd53a0d56228",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_waiting.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_wait_W02b.png",
+   "format": "png",
+   "bytes": 93544,
+   "w": 1280,
+   "h": 800,
+   "md5": "fa147c24e97d",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_waiting.py"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/shot_wait_end.png",
+   "format": "png",
+   "bytes": 125199,
+   "w": 1280,
+   "h": 800,
+   "md5": "d74d474839c9",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/verify_waiting.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/_check.png",
+   "format": "png",
+   "bytes": 780685,
+   "w": 2000,
+   "h": 1526,
+   "md5": "a1fbcc1f59ee",
+   "status": "unused",
+   "purpose": "손 자르기 결과를 한 장에 늘어놓은 확인 그림(작업용 · 미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/make_check.py",
+    "motion_format/img/hands/_tools/cut_hand_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/_src_copy.png",
+   "format": "png",
+   "bytes": 801540,
+   "w": 1008,
+   "h": 1066,
+   "md5": "c9b7f83482e4",
+   "status": "probe",
+   "purpose": "자르기 실험용 원본 복사본",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/_check.html",
+    "motion_format/img/hands/_tools/make_check.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_left_hold_cuff_dark.png",
+   "format": "png",
+   "bytes": 16272,
+   "w": 300,
+   "h": 900,
+   "md5": "4e57247510cf",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_left_hold_cuff_mag.png",
+   "format": "png",
+   "bytes": 16158,
+   "w": 300,
+   "h": 900,
+   "md5": "a1b53cb4ad7e",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_left_hold_fingers_dark.png",
+   "format": "png",
+   "bytes": 23184,
+   "w": 750,
+   "h": 600,
+   "md5": "43da93650181",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_left_hold_fingers_mag.png",
+   "format": "png",
+   "bytes": 22935,
+   "w": 750,
+   "h": 600,
+   "md5": "de7b2bc1c23d",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_left_hold_sleeve_bl_dark.png",
+   "format": "png",
+   "bytes": 8102,
+   "w": 800,
+   "h": 400,
+   "md5": "d33ddd3e69f3",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_left_hold_sleeve_bl_mag.png",
+   "format": "png",
+   "bytes": 7978,
+   "w": 800,
+   "h": 400,
+   "md5": "2dbbd2adcc0c",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_right_grip_cuff_dark.png",
+   "format": "png",
+   "bytes": 17420,
+   "w": 350,
+   "h": 900,
+   "md5": "379b8f96d6e9",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_right_grip_cuff_mag.png",
+   "format": "png",
+   "bytes": 17331,
+   "w": 350,
+   "h": 900,
+   "md5": "b2bb73e89f45",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_right_grip_grip_dark.png",
+   "format": "png",
+   "bytes": 45302,
+   "w": 700,
+   "h": 1000,
+   "md5": "8810881adc20",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_right_grip_grip_mag.png",
+   "format": "png",
+   "bytes": 44999,
+   "w": 700,
+   "h": 1000,
+   "md5": "9a3ad92e079c",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_right_grip_sleeve_br_dark.png",
+   "format": "png",
+   "bytes": 8098,
+   "w": 475,
+   "h": 500,
+   "md5": "17ef127e65df",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/e_right_grip_sleeve_br_mag.png",
+   "format": "png",
+   "bytes": 7976,
+   "w": 475,
+   "h": 500,
+   "md5": "7d0ceddcce58",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig0.png",
+   "format": "png",
+   "bytes": 269982,
+   "w": 605,
+   "h": 670,
+   "md5": "b8c37ea61017",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig1.png",
+   "format": "png",
+   "bytes": 75058,
+   "w": 605,
+   "h": 670,
+   "md5": "9902d3778fbc",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig2.png",
+   "format": "png",
+   "bytes": 64603,
+   "w": 605,
+   "h": 670,
+   "md5": "412cf2d4c13d",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig3.png",
+   "format": "png",
+   "bytes": 249818,
+   "w": 605,
+   "h": 755,
+   "md5": "4c5367072aa6",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig4.png",
+   "format": "png",
+   "bytes": 166101,
+   "w": 605,
+   "h": 755,
+   "md5": "73035a003d91",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig5.png",
+   "format": "png",
+   "bytes": 182170,
+   "w": 605,
+   "h": 755,
+   "md5": "35863e3a7063",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig6.png",
+   "format": "png",
+   "bytes": 174037,
+   "w": 605,
+   "h": 755,
+   "md5": "6361475e85ae",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig7.png",
+   "format": "png",
+   "bytes": 58811,
+   "w": 600,
+   "h": 755,
+   "md5": "1cca0f59a411",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig8.png",
+   "format": "png",
+   "bytes": 99368,
+   "w": 864,
+   "h": 755,
+   "md5": "27388971febf",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/fig9.png",
+   "format": "png",
+   "bytes": 147116,
+   "w": 910,
+   "h": 755,
+   "md5": "ee8d7d5b6bd6",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_probe/mask.png",
+   "format": "png",
+   "bytes": 11622,
+   "w": 1008,
+   "h": 1066,
+   "md5": "27001f107dd2",
+   "status": "probe",
+   "purpose": "그림 자르기 실험에서 나온 조각(런타임 아님)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_hands.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/_tools/_rig_check.png",
+   "format": "png",
+   "bytes": 128308,
+   "w": 488,
+   "h": 685,
+   "md5": "1f9335e6b657",
+   "status": "tool_asset",
+   "purpose": "손 관절 층을 확인하려고 만든 그림(작업용 · 미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_hand_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/grip2.png",
+   "format": "png",
+   "bytes": 867251,
+   "w": 688,
+   "h": 1045,
+   "md5": "b6adb01ca045",
+   "status": "active",
+   "purpose": "오른손 하나가 필러를 감싸 쥐고 피펫까지 든 그림(② 시약 넣기에서 실제 사용). 원본 _원본그림/피펫잡은손_v2.png",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_grip2.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/grip2_tip.png",
+   "format": "png",
+   "bytes": 52959,
+   "w": 90,
+   "h": 491,
+   "md5": "8e06a4a1ee7e",
+   "status": "active",
+   "purpose": "끝방울 단계에서 검지가 옆관 마개를 덮은 모습만 따로 잘라 낸 그림",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_grip2.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_base.png",
+   "format": "png",
+   "bytes": 400377,
+   "w": 488,
+   "h": 685,
+   "md5": "f28c6733a404",
+   "status": "unused",
+   "purpose": "코드 SVG 손을 만들 때 쓰려고 잘라 낸 손 그림(지금 손은 코드로 그린다 · 미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_hand_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_index.png",
+   "format": "png",
+   "bytes": 404086,
+   "w": 488,
+   "h": 685,
+   "md5": "5e2b8a4a08f7",
+   "status": "unused",
+   "purpose": "위와 같은 목적의 검지 판(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_hand_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_thumbD.png",
+   "format": "png",
+   "bytes": 403854,
+   "w": 488,
+   "h": 685,
+   "md5": "4426c94e770e",
+   "status": "unused",
+   "purpose": "위와 같은 목적의 엄지 판(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_hand_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_thumbP.png",
+   "format": "png",
+   "bytes": 403842,
+   "w": 488,
+   "h": 685,
+   "md5": "4ed31c6b6c8d",
+   "status": "unused",
+   "purpose": "위와 같은 목적의 엄지 판(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_hand_rig.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/left_hold.png",
+   "format": "png",
+   "bytes": 52479,
+   "w": 514,
+   "h": 184,
+   "md5": "25976c615dc6",
+   "status": "unused",
+   "purpose": "왼손으로 병을 잡는 그림(초기 손 시안 · 미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/hands.json",
+    "motion_format/img/hands/_tools/_check.html",
+    "motion_format/img/hands/_tools/cut_hands.py",
+    "motion_format/img/hands/_tools/make_check.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/left_hold@2x.png",
+   "format": "png",
+   "bytes": 154700,
+   "w": 1028,
+   "h": 368,
+   "md5": "3c18c26b74c4",
+   "status": "unused",
+   "purpose": "왼손으로 병을 잡는 그림 2배 판(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/hands.json",
+    "motion_format/img/hands/_tools/cut_hands.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/pf_d.png",
+   "format": "png",
+   "bytes": 796103,
+   "w": 926,
+   "h": 1698,
+   "md5": "4ed2362a492d",
+   "status": "active",
+   "purpose": "피펫필러 한 손 그립 — 끝방울: 검지로 옆관 끝 마개를 덮고 당기는 자세. 원본 _원본그림/pf-v10/pf-v10-drop.png",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": [
+    "README.md",
+    "motion_format/img/hands/pf_poses.json"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/pf_e.png",
+   "format": "png",
+   "bytes": 829050,
+   "w": 926,
+   "h": 1698,
+   "md5": "d22ec64676fa",
+   "status": "active",
+   "purpose": "피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세. 원본 _원본그림/pf-v10/pf-v10-E.png",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": [
+    "README.md",
+    "motion_format/img/hands/pf_poses.json"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/pf_s.png",
+   "format": "png",
+   "bytes": 792739,
+   "w": 926,
+   "h": 1698,
+   "md5": "3dadc1a3fd31",
+   "status": "active",
+   "purpose": "피펫필러를 한 손으로 쥔 그림 — 엄지로 S(빨아올리기)를 누르는 자세. 원본 _원본그림/pf-v10/pf-v10-S.png",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": [
+    "README.md",
+    "motion_format/img/hands/pf_poses.json"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/pose_d.png",
+   "format": "png",
+   "bytes": 675444,
+   "w": 762,
+   "h": 1387,
+   "md5": "179ca34b4bdc",
+   "status": "unused",
+   "purpose": "위와 같은 시안(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_poses3.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/pose_e.png",
+   "format": "png",
+   "bytes": 634601,
+   "w": 828,
+   "h": 1409,
+   "md5": "9d58f83da462",
+   "status": "unused",
+   "purpose": "위와 같은 시안(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_poses3.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/pose_s.png",
+   "format": "png",
+   "bytes": 836442,
+   "w": 968,
+   "h": 1468,
+   "md5": "bc42839726b4",
+   "status": "unused",
+   "purpose": "제미나이 손을 벡터로 옮기기 전 시안 그림(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/_tools/cut_poses3.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/right_grip.png",
+   "format": "png",
+   "bytes": 72566,
+   "w": 510,
+   "h": 236,
+   "md5": "2d32ae90c083",
+   "status": "unused",
+   "purpose": "오른손 그립 그림(초기 시안 · 미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/hands.json",
+    "motion_format/img/hands/_tools/_check.html",
+    "motion_format/img/hands/_tools/cut_hands.py",
+    "motion_format/img/hands/_tools/make_check.py"
+   ]
+  },
+  {
+   "path": "motion_format/img/hands/right_grip@2x.png",
+   "format": "png",
+   "bytes": 221338,
+   "w": 1020,
+   "h": 472,
+   "md5": "3b2252981cf2",
+   "status": "unused",
+   "purpose": "오른손 그립 그림 2배 판(미사용)",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/img/hands/hands.json",
+    "motion_format/img/hands/_tools/cut_hands.py"
+   ]
+  }
+ ]
+}

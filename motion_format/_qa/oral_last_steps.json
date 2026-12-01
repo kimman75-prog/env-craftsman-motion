@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "check": "[오답] O01 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "O01",
+    "miss": 1,
+    "cap": "기포는 공기 방울이에요.\n산소가 시료로 ",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] O01 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "채수할 때 기포가 생기면\n어떤 문제가 생",
+    "guide": "채수할 때 기포가 생기면\n어떤 문제가 생"
+   }
+  },
+  {
+   "check": "[정답] O01 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 2,
+    "next": "O02",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] O01 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] O02 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "O02",
+    "miss": 1,
+    "cap": "마개를 닫아 두므로\n산소는 그대로 남아요",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] O02 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "황산망간과 알칼리성 KI-NaN₃를 넣으",
+    "guide": "황산망간과 알칼리성 KI-NaN₃를 넣으"
+   }
+  },
+  {
+   "check": "[정답] O02 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 3,
+    "next": "O03",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] O02 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] O03 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "O03",
+    "miss": 1,
+    "cap": "아지드는 산소와 반응하지 않아요.\n산소는",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] O03 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "아지드화나트륨(NaN₃)은\n무슨 일을 할",
+    "guide": "아지드화나트륨(NaN₃)은\n무슨 일을 할"
+   }
+  },
+  {
+   "check": "[정답] O03 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "O04",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] O03 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] O04 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "O04",
+    "miss": 1,
+    "cap": "세균을 죽이려는 것이 아니라\n침전을 녹이",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] O04 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "갈색 침전이 생긴 뒤\n황산을 넣는 까닭은",
+    "guide": "갈색 침전이 생긴 뒤\n황산을 넣는 까닭은"
+   }
+  },
+  {
+   "check": "[정답] O04 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 3,
+    "next": "O05",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] O04 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] O05 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "O05",
+    "miss": 1,
+    "cap": "전분은 요오드를 붙잡아 두어\n종말점이 늦",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] O05 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "전분 지시약은\n언제 넣을까요?",
+    "guide": "전분 지시약은\n언제 넣을까요?"
+   }
+  },
+  {
+   "check": "[정답] O05 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 1,
+    "next": "O06",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] O05 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] O06 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "O06",
+    "miss": 1,
+    "cap": "짙어진 때는 아직 요오드가\n많이 남아 있",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] O06 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "티오황산나트륨 적정의\n종말점은 언제일까요",
+    "guide": "티오황산나트륨 적정의\n종말점은 언제일까요"
+   }
+  },
+  {
+   "check": "[정답] O06 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 2,
+    "next": "O07",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] O06 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "[오답] O07 실수 +1 · 빨간 자막 · 단계 유지",
+   "ok": true,
+   "detail": {
+    "id": "O07",
+    "miss": 1,
+    "cap": "1 mL가 0.2 mg이니 5 mL는 1",
+    "cls": "on bad"
+   }
+  },
+  {
+   "check": "[오답] O07 안내 자막 복귀",
+   "ok": true,
+   "detail": {
+    "back": "0.025 N 티오황산나트륨 5.0 mL",
+    "guide": "0.025 N 티오황산나트륨 5.0 mL"
+   }
+  },
+  {
+   "check": "[정답] O07 다음 단계로 진행",
+   "ok": true,
+   "detail": {
+    "ans": 3,
+    "next": "end",
+    "n": 3
+   }
+  },
+  {
+   "check": "[정답] O07 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "pass": 28,
+ "total": 28
+}
