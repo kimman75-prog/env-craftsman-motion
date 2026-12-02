@@ -42,7 +42,8 @@
     var fs = parseFloat(getComputedStyle(capT).fontSize) || 26;
     var band = fs * 1.5 * 2 + H * .032 + 40;
     var bw = box[2] - box[0], bh = box[3] - box[1];
-    var k = Math.min(W * .92 / bw, (H - band) * .9 / bh);
+    var kf = box[4] || .9;   // 선택: 피사체 상자 5번째 값 = 높이를 쓰는 비율(기본 .9). 칠판처럼 세로로 꽉 채워야 하는 상자가 1 을 쓴다
+    var k = Math.min(W * .92 / bw, (H - band) * kf / bh);
     var vw = W / k, vh = H / k, top = (H - band) / k;
     return [(box[0] + box[2]) / 2 - vw / 2, (box[1] + box[3]) / 2 - top / 2, vw, vh];
   }

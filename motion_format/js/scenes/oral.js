@@ -25,7 +25,7 @@
 
   // ───────────────────────────── 카드 띠 자리(그림 좌표)
   // 폰 세로(폭 ≤560px)에서는 칠판 받침대를 없애고 카드를 세로로 VX 만큼 키워 위아래 빈 곳을 줄인다 — 배치는 모니터와 같고 위아래 간격만 넓어진다(로드할 때 한 번 정함)
-  var PHONE = window.innerWidth <= 560, VX = PHONE ? 140 : 0;
+  var PHONE = window.innerWidth <= 560, VX = PHONE ? 224 : 0;
   var CARD_W = 620, CARD_H = 428 + VX, CARD_PITCH = 636, CARD_X0 = 880, CARD_Y0 = 208;
   var WIN_X = 872, WIN_Y = 206, WIN_W = 636, WIN_H = 432 + VX;
   var BOARD_W = 660, BOARD_H = 560 + VX, BOARD_R = 1520;   // 칠판 흰 판
@@ -206,7 +206,7 @@
       '<rect id="oHt_' + key + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#fff" fill-opacity="0"/>';
   }
   var DEVS = [['채취관', GL.probe], ['여과재', GL.filter], ['삼방콕', GL.cock], ['바이패스병', GL.impp], ['흡수병', GL.impp], ['가스건조탑', GL.tower], ['흡인펌프', GL.pump], ['가스미터', GL.meter]];
-  var R1 = PHONE ? 140 : 88, R2 = PHONE ? 320 : 214;   // 카드 1 의 윗줄·아랫줄 높이(폰은 간격을 넓힘)
+  var R1 = PHONE ? 137 : 88, R2 = PHONE ? 367 : 214;   // 카드 1 의 윗줄·아랫줄 높이(폰은 간격을 넓힘)
   var DEV_XY = [[96, R1], [216, R1], [336, R1], [456, R1], [96, R2], [216, R2], [336, R2], [456, R2]];
   function devSlot(i) {
     var x = DEV_XY[i][0], y = DEV_XY[i][1];
@@ -235,7 +235,7 @@
       slotG(q + j, 172, y, 200, 70, PH(172, y, 200), cell(172, y, 200, abs, '#f2f7fb', '#c3d8e8', '#8fc4e0')) +
       slotG(q + (j + 1), 384, y, 206, 70, PH(384, y, 206), cell(384, y, 206, wash, '#f6faf7', '#c9e2d6', '#a9cdbd'));
   }
-  var GY1 = PHONE ? 150 : 108, GY2 = PHONE ? 300 : 190;   // 가스 두 줄의 높이(폰은 간격을 넓힘)
+  var GY1 = PHONE ? 167 : 108, GY2 = PHONE ? 357 : 190;   // 가스 두 줄의 높이(폰은 간격을 넓힘)
   function gasHead() { return T(272, GY1 - 10, '흡수병', 18, 800, '#3b6f8c', 'middle') + T(487, GY1 - 10, '바이패스병', 18, 800, '#2c7a5b', 'middle'); }
   var CARD6 = gasHead() +
     gasRow('b', 0, GY1, '암모니아', ['붕산용액', '0.5%'], ['황산용액', '10%']) +
@@ -508,7 +508,7 @@
   var CAMS = {
     wide: [-60, 40, 1600, 815],       // 여는·끝 화면: 왼쪽 위 제목까지
     talk: [160, 460, 780, 740],       // 평가위원·수험자·테이블(도식판은 화면 밖)
-    card: [884, 96, 1496, 654 + VX]        // 도식 카드(폰은 세로로 VX 더)
+    card: PHONE ? [884, 12, 1496, 878, 1] : [884, 96, 1496, 654]        // 도식 카드(폰: 칠판을 아래로 키우고, 위에 빈 84 를 더해 위 여백은 그대로 · 높이 100% 사용)
   };
 
   // ───────────────────────────── 등록
