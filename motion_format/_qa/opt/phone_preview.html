@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>폰 세로 미리보기 — 실기 구성평가</title>
+<style>
+body{margin:0;background:#e6e8f5;font:14px "Noto Sans KR","Malgun Gothic",sans-serif;color:#34374e}
+h1{font-size:17px;margin:14px 0 2px;text-align:center}p{margin:0 0 10px;text-align:center;color:#5b5f78}
+.row{display:flex;gap:36px;justify-content:center;align-items:flex-start;padding:0 20px 20px}
+.cell{text-align:center}.cell b{display:block;margin-bottom:6px}
+.slot{overflow:hidden}.ph{width:410px;height:864px;box-sizing:border-box;border:10px solid #34374e;border-radius:38px;overflow:hidden;background:#fff;transform-origin:top left}
+iframe{width:390px;height:844px;border:0;display:block}
+</style></head><body>
+<h1>폰 세로(390×844) 미리보기 — 6 실기 구성평가</h1>
+<p>왼쪽은 처음부터, 오른쪽은 암모니아·염화수소 문항부터. 창이 낮으면 폰 틀을 줄여 보여 줍니다(글자도 같이 작아 보임).</p>
+<div class="row">
+ <div class="cell"><b>처음부터</b><div class="slot" id="s1"><div class="ph" id="p1"><iframe src="../../index.html?scene=oral"></iframe></div></div></div>
+ <div class="cell"><b>암모니아·염화수소부터</b><div class="slot" id="s2"><div class="ph" id="p2"><iframe src="../../index.html?scene=oral&step=O02"></iframe></div></div></div>
+</div>
+<script>
+function fit(){var k=Math.min(1,(innerHeight-92)/864);[['s1','p1'],['s2','p2']].forEach(function(a){var s=document.getElementById(a[0]),p=document.getElementById(a[1]);p.style.transform='scale('+k+')';s.style.width=(410*k)+'px';s.style.height=(864*k)+'px';});}
+addEventListener('resize',fit);fit();
+</script></body></html>

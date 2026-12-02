@@ -42,8 +42,8 @@
 @media (max-width: 1100px) { .o-chip { font-size: 15px; padding: 5px 11px; min-height: 36px; } }
 @media (max-width: 560px) { .o-chip { font-size: 15px; padding: 7px 12px; min-height: 40px; } .o-tray { gap: 7px; } }
 
-/* ───────── 폰을 가로로 들면(높이 ≤500px) 카드 글자가 3~4px 로 보이지 않는다 → 세로로 돌려 달라는 안내를 덮는다(누르는 동작은 막지 않음) */
-@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+/* ───────── 터치 기기(폰)를 가로로 들면(높이 ≤500px) — PC 브라우저의 낮은 창에는 뜨지 않는다 카드 글자가 3~4px 로 보이지 않는다 → 세로로 돌려 달라는 안내를 덮는다(누르는 동작은 막지 않음) */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) and (pointer: coarse) {
   #app.sc-oral::after {
     content: "폰을 세로로 돌려 주세요\A카드와 글자가 크게 보여요";
     white-space: pre-line; text-align: center; line-height: 1.6; font-size: 22px; font-weight: 800; color: var(--ink);
