@@ -28,7 +28,7 @@
 /* ───────── 끌어놓기 판(아래 띠): 항목 칩을 끌어 위 카드의 칸에 놓는다 · 짧게 눌러도 지금 칸에 놓인다 */
 .o-tray { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; justify-content: center; align-content: center; }
 .o-chip {
-  font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.2;
+  font: inherit; font-size: 17.6px; font-weight: 700; color: var(--ink); line-height: 1.2;
   background: #fff; border: 1px solid var(--lav-3); border-radius: 12px; padding: 6px 13px; min-height: 38px;
   cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
   box-shadow: 0 2px 6px rgba(110, 118, 200, .10);
@@ -39,8 +39,8 @@
 .o-chip.gone { display: none; }
 .o-chip.wrong { border-color: var(--bad); animation: shake .45s; }
 .o-ghost { position: fixed; z-index: 80; pointer-events: none; cursor: grabbing; border-color: var(--acc); box-shadow: 0 10px 24px rgba(79, 87, 168, .30); }
-@media (max-width: 1100px) { .o-chip { font-size: 15px; padding: 5px 11px; min-height: 36px; } }
-@media (max-width: 560px) { .o-chip { font-size: 15px; padding: 7px 12px; min-height: 40px; } .o-tray { gap: 7px; } }
+@media (max-width: 1100px) { .o-chip { font-size: 16.5px; padding: 5px 11px; min-height: 36px; } }
+@media (max-width: 560px) { .o-chip { font-size: 16.5px; padding: 7px 12px; min-height: 40px; } .o-tray { gap: 7px; } }
 
 /* ───────── 터치 기기(폰)를 가로로 들면(높이 ≤500px) — PC 브라우저의 낮은 창에는 뜨지 않는다 카드 글자가 3~4px 로 보이지 않는다 → 세로로 돌려 달라는 안내를 덮는다(누르는 동작은 막지 않음) */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) and (pointer: coarse) {

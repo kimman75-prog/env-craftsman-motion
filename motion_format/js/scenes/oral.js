@@ -24,8 +24,12 @@
   function r2(v) { return Math.round(v * 100) / 100; }
 
   // ───────────────────────────── 카드 띠 자리(그림 좌표)
-  var CARD_W = 620, CARD_PITCH = 636, CARD_X0 = 880, CARD_Y0 = 208;
-  var WIN_X = 872, WIN_Y = 206, WIN_W = 636, WIN_H = 432;
+  // 폰 세로(폭 ≤560px)에서는 칠판 받침대를 없애고 카드를 세로로 VX 만큼 키워 위아래 빈 곳을 줄인다 — 배치는 모니터와 같고 위아래 간격만 넓어진다(로드할 때 한 번 정함)
+  var PHONE = window.innerWidth <= 560, VX = PHONE ? 140 : 0;
+  var CARD_W = 620, CARD_H = 428 + VX, CARD_PITCH = 636, CARD_X0 = 880, CARD_Y0 = 208;
+  var WIN_X = 872, WIN_Y = 206, WIN_W = 636, WIN_H = 432 + VX;
+  var BOARD_W = 660, BOARD_H = 560 + VX, BOARD_R = 1520;   // 칠판 흰 판
+  var FS = 1.1;   // 카드 안 글자 키우기 배율(부장님 2026-12-02 「한 10% 정도」)
 
   // ───────────────────────────── 색·글자(장면 한 곳)
   var INK = '#34374e', SUB = '#5b5f78', ACC = '#6e76c8', ACC2 = '#4f57a8', SOFT = '#eef0fb', LINE = '#c9cdec';
@@ -37,7 +41,7 @@
   }
   function T(x, y, s, size, wt, fill, anchor) {
     return '<text x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') +
-      ' style="font-size:' + size + 'px;font-weight:' + wt + ';fill:' + fill + '">' + s + '</text>';
+      ' style="font-size:' + r1(size * FS) + 'px;font-weight:' + wt + ';fill:' + fill + '">' + s + '</text>';
   }
   function LN(x1, y1, x2, y2, col, w, dash) {
     return '<path d="M' + r1(x1) + ' ' + r1(y1) + ' L' + r1(x2) + ' ' + r1(y2) + '" fill="none" stroke="' + col + '" stroke-width="' + (w || 2) + '"' +
@@ -140,17 +144,17 @@
       R(cx - 9, cy + 1, 18, 10, 3, col, null) + R(cx - 6, cy - 16, 12, 5, 2, '#d8dcef', null);
   }
 
-  /** 카드 한 장(620×428) — q = 문항 번호, title = 카드 제목, body = 도식, foot = 아래 한 줄 */
+  /** 카드 한 장(620×428, 폰은 세로로 VX 더) — q = 문항 번호, title = 카드 제목, body = 도식, foot = 아래 한 줄 */
   function card(i, q, title, body, foot) {
     return '<g id="oC' + i + '" transform="translate(' + (CARD_X0 + i * CARD_PITCH) + ' ' + CARD_Y0 + ')">' +
-      '<rect width="' + CARD_W + '" height="428" rx="18" fill="#fff" stroke="#e0e3f3" stroke-width="2"/>' +
+      '<rect width="' + CARD_W + '" height="' + CARD_H + '" rx="18" fill="#fff" stroke="#e0e3f3" stroke-width="2"/>' +
       '<rect x="22" y="18" width="56" height="28" rx="9" fill="#eef0fb"/>' +
       T(50, 38.5, 'Q' + q, 17, 800, ACC2, 'middle') +
       '<rect id="oBar' + i + '" x="22" y="58" width="576" height="3" rx="1.5" fill="#6e76c8" opacity="0"/>' +
-      '<rect id="oOpaque' + i + '" x="22" y="72" width="576" height="266" rx="12" fill="#ffffff"/>' +
+      '<rect id="oOpaque' + i + '" x="22" y="72" width="576" height="' + (266 + VX) + '" rx="12" fill="#ffffff"/>' +
       body +
-      '<rect x="22" y="346" width="576" height="62" rx="12" fill="#f4f5fd"/>' +
-      '<text x="310" y="384" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#4f57a8">' + foot + '</text>' +
+      '<rect x="22" y="' + (346 + VX) + '" width="576" height="62" rx="12" fill="#f4f5fd"/>' +
+      '<text x="310" y="' + (384 + VX) + '" text-anchor="middle" style="font-size:' + r1(19 * FS) + 'px;font-weight:700;fill:#4f57a8">' + foot + '</text>' +
       '</g>';
   }
 
@@ -202,22 +206,23 @@
       '<rect id="oHt_' + key + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#fff" fill-opacity="0"/>';
   }
   var DEVS = [['채취관', GL.probe], ['여과재', GL.filter], ['삼방콕', GL.cock], ['바이패스병', GL.impp], ['흡수병', GL.impp], ['가스건조탑', GL.tower], ['흡인펌프', GL.pump], ['가스미터', GL.meter]];
-  var DEV_XY = [[96, 88], [216, 88], [336, 88], [456, 88], [96, 214], [216, 214], [336, 214], [456, 214]];
+  var R1 = PHONE ? 140 : 88, R2 = PHONE ? 320 : 214;   // 카드 1 의 윗줄·아랫줄 높이(폰은 간격을 넓힘)
+  var DEV_XY = [[96, R1], [216, R1], [336, R1], [456, R1], [96, R2], [216, R2], [336, R2], [456, R2]];
   function devSlot(i) {
     var x = DEV_XY[i][0], y = DEV_XY[i][1];
     return slotG('a' + (i + 1), x, y, 100, 74, T(x + 50, y + 49, String(i + 1), 30, 800, '#c9cdec', 'middle'), deviceBox(x, y, i + 1, DEVS[i][0], DEVS[i][1]));
   }
   var CARD1 =
     // 굴뚝
-    '<path d="M42 96 V168" stroke="#c9cdec" stroke-width="9" stroke-linecap="round" opacity=".85"/>' +
-    T(42, 188, '굴뚝', 17, 700, SUB, 'middle') + ARR(52, 128, 88, 128, '#b9bfe2', 2.4) +
+    '<path d="M42 ' + (R1 + 8) + ' V' + (R1 + 80) + '" stroke="#c9cdec" stroke-width="9" stroke-linecap="round" opacity=".85"/>' +
+    T(42, R1 + 100, '굴뚝', 17, 700, SUB, 'middle') + ARR(52, R1 + 40, 88, R1 + 40, '#b9bfe2', 2.4) +
     // 1단(4개) · 2줄(3개)
     DEVS.map(function (d, i) { return devSlot(i); }).join('') +
-    ARR(198, 125, 214, 125, ACC2) + ARR(318, 125, 334, 125, ACC2) + ARR(438, 125, 454, 125, ACC2) +
+    ARR(198, R1 + 37, 214, R1 + 37, ACC2) + ARR(318, R1 + 37, 334, R1 + 37, ACC2) + ARR(438, R1 + 37, 454, R1 + 37, ACC2) +
     // 4 → 5 로 꺾여 내려간다
-    '<path id="oFl1" d="M506 162 V188 H146 V208" fill="none" stroke="' + ACC + '" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>' +
-    '<path d="M146 212 l-5 -9 h10 z" fill="' + ACC + '"/>' +
-    ARR(198, 251, 214, 251, ACC2) + ARR(318, 251, 334, 251, ACC2) + ARR(438, 251, 454, 251, ACC2);
+    '<path id="oFl1" d="M506 ' + (R1 + 74) + ' V' + Math.round((R1 + 74 + R2) / 2) + ' H146 V' + (R2 - 6) + '" fill="none" stroke="' + ACC + '" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>' +
+    '<path d="M146 ' + (R2 - 2) + ' l-5 -9 h10 z" fill="' + ACC + '"/>' +
+    ARR(198, R2 + 37, 214, R2 + 37, ACC2) + ARR(318, R2 + 37, 334, R2 + 37, ACC2) + ARR(438, R2 + 37, 454, R2 + 37, ACC2);
 
   // ───────────────────────────── 카드 6·7 — 가스별 흡수액·바이패스액
   function cell(x, y, w, abs, bg, bd, vc) {
@@ -230,13 +235,14 @@
       slotG(q + j, 172, y, 200, 70, PH(172, y, 200), cell(172, y, 200, abs, '#f2f7fb', '#c3d8e8', '#8fc4e0')) +
       slotG(q + (j + 1), 384, y, 206, 70, PH(384, y, 206), cell(384, y, 206, wash, '#f6faf7', '#c9e2d6', '#a9cdbd'));
   }
-  function gasHead() { return T(272, 98, '흡수병', 18, 800, '#3b6f8c', 'middle') + T(487, 98, '바이패스병', 18, 800, '#2c7a5b', 'middle'); }
+  var GY1 = PHONE ? 150 : 108, GY2 = PHONE ? 300 : 190;   // 가스 두 줄의 높이(폰은 간격을 넓힘)
+  function gasHead() { return T(272, GY1 - 10, '흡수병', 18, 800, '#3b6f8c', 'middle') + T(487, GY1 - 10, '바이패스병', 18, 800, '#2c7a5b', 'middle'); }
   var CARD6 = gasHead() +
-    gasRow('b', 0, 108, '암모니아', ['붕산용액', '0.5%'], ['황산용액', '10%']) +
-    gasRow('b', 2, 190, '염화수소', ['수산화나트륨', '0.1\u00a0N'], ['수산화나트륨', '20%']);
+    gasRow('b', 0, GY1, '암모니아', ['붕산용액', '0.5%'], ['황산용액', '10%']) +
+    gasRow('b', 2, GY2, '염화수소', ['수산화나트륨', '0.1\u00a0N'], ['수산화나트륨', '20%']);
   var CARD7 = gasHead() +
-    gasRow('c', 0, 108, '황산화물', ['과산화수소수', '1+9'], ['과산화수소수', '1+9']) +
-    gasRow('c', 2, 190, '황화수소', ['아연아민착염용액', ''], ['수산화나트륨', '20%']);
+    gasRow('c', 0, GY1, '황산화물', ['과산화수소수', '1+9'], ['과산화수소수', '1+9']) +
+    gasRow('c', 2, GY2, '황화수소', ['아연아민착염용액', ''], ['수산화나트륨', '20%']);
 
   // ───────────────────────────── 카드 묶음
   var CARDS =
@@ -281,14 +287,14 @@
     // 카드를 볼 때 장면을 덮는 옅은 막
     '<rect id="oVeil" x="-800" y="-600" width="3200" height="2100" fill="#f7f8fd" opacity="0"/>' +
     // 원리 도식판(스탠드 + 흰 판 + 머리 + 카드 띠)
-    '<path d="M1186 640 L1186 736" stroke="#c9cdec" stroke-width="14" stroke-linecap="round"/>' +
-    '<rect x="1136" y="730" width="100" height="12" rx="6" fill="#c9cdec"/>' +
-    '<g filter="url(#fSh)"><rect x="860" y="92" width="660" height="560" rx="26" fill="#fff" stroke="#d6d9f0" stroke-width="2"/></g>' +
+    (PHONE ? '' : '<path d="M1186 640 L1186 736" stroke="#c9cdec" stroke-width="14" stroke-linecap="round"/>' +
+      '<rect x="1136" y="730" width="100" height="12" rx="6" fill="#c9cdec"/>') +
+    '<g filter="url(#fSh)"><rect x="860" y="92" width="' + BOARD_W + '" height="' + BOARD_H + '" rx="26" fill="#fff" stroke="#d6d9f0" stroke-width="2"/></g>' +
     '<rect x="884" y="104" width="92" height="30" rx="10" fill="#eef0fb"/>' +
     T(930, 125, '원리 도식', 15, 800, ACC2, 'middle') +
     '<text id="oTitle" x="884" y="176" style="font-size:30px;font-weight:800;fill:#34374e">연결 순서</text>' +
-    '<path d="M884 194 H1496" stroke="#e0e3f3" stroke-width="2"/>' +
-    (function () { var s = '', i; for (i = 0; i < 3; i++) s += '<circle id="oDot' + i + '" cx="' + (1448 + i * 16) + '" cy="122" r="5" fill="#e0e3f3"/>'; return s; })() +
+    '<path d="M884 194 H' + (BOARD_R - 24) + '" stroke="#e0e3f3" stroke-width="2"/>' +
+    (function () { var s = '', i; for (i = 0; i < 3; i++) s += '<circle id="oDot' + i + '" cx="' + (BOARD_R - 24 - (2 - i) * 16) + '" cy="122" r="5" fill="#e0e3f3"/>'; return s; })() +
     '<g clip-path="url(#oWin)"><g id="oStrip">' + CARDS + '</g></g>' +
     // 판 위 머리글: 대기시료채취장치
     T(884, 82, '', 1, 400, '#fff');
@@ -502,7 +508,7 @@
   var CAMS = {
     wide: [-60, 40, 1600, 815],       // 여는·끝 화면: 왼쪽 위 제목까지
     talk: [160, 460, 780, 740],       // 평가위원·수험자·테이블(도식판은 화면 밖)
-    card: [884, 96, 1496, 654]        // 도식 카드
+    card: [884, 96, 1496, 654 + VX]        // 도식 카드(폰은 세로로 VX 더)
   };
 
   // ───────────────────────────── 등록
