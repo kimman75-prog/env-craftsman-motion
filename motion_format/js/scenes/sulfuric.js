@@ -6,6 +6,8 @@
  *      7.2.4 마개를 다시 닫고 갈색의 침전물이 완전히 용해할 때까지 병을 회전시킨다.
  *      7.2.5 BOD병의 용액 200 mL를 정확히 취하여 황색이 될 때까지 티오황산나트륨용액으로 적정한 다음 …(파트 8)
  *      4.13  황산용액(3 M) — 황산 180 mL 를 정제수 1 L 에 섞으면서 천천히 넣어 식힌다.
+ *  - ④ 마개 닫고 회전: 뒤집기 전에 왼손이 마개로 옮겨 가 꾹 눌러 잡는다(마개가 빠져 시료가 쏟아지는 것을 막는 동작).
+ *    손은 그림 그대로(img/hands/hand_grip.png) — 코드 벡터 손을 쓰지 않는다.
  *  - 톤: ② 시약 넣기와 같다. 기구·글자는 코드(SVG), 손·필러만 그림(img/hands/pf_s · pf_e).
  *    메스실린더를 쥔 손도 그림(img/hands/hand_grip.png — ⑧ 전분 점적병 손과 같은 그림).
  *    피펫은 ②와 같은 홀피펫 기하(PIP_TF 등)를 쓰고 배에 「2 mL」, 표선은 가는 빨간 선.
@@ -183,7 +185,7 @@
     // BOD병을 쥔 두 손 — 코드 벡터 손 대신 그림(img/hands/hand_grip.png · ⑦ 메스실린더·⑧ 전분 점적병과 같은 그림).
     //  오른손은 병 오른쪽에서(소매 오른쪽 위), 왼손은 좌우를 뒤집어 병 왼쪽에서(소매 왼쪽 위). 병 변환 안에 있어 돌리면 함께 돈다.
     '  <g transform="translate(1090 600) scale(' + HOLD_S + ')">' + holdHandSVG() + '</g>',
-    '  <g transform="translate(910 610) scale(' + (-HOLD_S) + ' ' + HOLD_S + ')">' + holdHandSVG() + '</g>',
+    '  <g id="sHoldL">' + holdHandSVG() + '</g>',
     ' </g>',
     '</g>',
 
@@ -246,6 +248,7 @@
       wl: TOP_LIQ, turb: 1, swirl: 0, dark: 0, amber: 0, ink: 0,
       line: 0, chk: 0, pulse: 0,
       hand: 0, hslide: 1, pw: { s: 1, e: 0 }, toolA: 0,
+      lh: { x: 910, y: 610, r: 0 },
       tool: { x: ACX - 260, y: CARRY_Y, lv: LV0, press: '', flow: 0, hang: 0 },
       wall: 0, pour: 0, pourMode: '', pourTo: null, vol: 0, cylV: 0, flV: 0, cyRot: 0, cyHand: 0,
       parts: []
@@ -335,6 +338,7 @@
     $('sInk').style.opacity = r2(S.ink * .8);
 
     $('sStop').setAttribute('transform', 'translate(' + r1(S.stopX) + ' ' + r1(S.stopY) + ') rotate(' + r1(S.stopR * 180) + ' 1000 486) translate(1000 526) scale(1 ' + (1 - .06 * S.squash).toFixed(3) + ') translate(-1000 -526)');
+    $('sHoldL').setAttribute('transform', 'translate(' + r1(S.lh.x) + ' ' + r1(S.lh.y) + ') rotate(' + r1(S.lh.r) + ') scale(' + (-HOLD_S) + ' ' + HOLD_S + ')');
     $('sHold').style.opacity = r2(S.hold);
     $('sCyHand').style.opacity = r2(S.cyHand);
 
@@ -449,7 +453,10 @@
   };
 
   // ───────────────────────────── 단계별 시작 상태(?step= 바로 가기)
-  function settled() { put({ stopX: 0, stopY: 0, stopR: 0, seat: 1, wl: TOP_LIQ, turb: 1, swirl: 0, dark: 0, amber: 0, ink: 0, line: 1, bx: 0, by: 0, rot: 0, hold: 0, cyRot: 0 }); }
+  function settled() {
+    put({ stopX: 0, stopY: 0, stopR: 0, seat: 1, wl: TOP_LIQ, turb: 1, swirl: 0, dark: 0, amber: 0, ink: 0, line: 1, bx: 0, by: 0, rot: 0, hold: 0, cyRot: 0 });
+    S.lh = { x: 910, y: 610, r: 0 };
+  }
   function opened() { settled(); put({ stopX: STOP_X, stopY: 236, stopR: 1, seat: 0 }); }
   function acidIn() { opened(); put({ dark: 1, ink: 0, wl: TOP_LIQ + 6 }); }
   function dissolved() { settled(); put({ dark: 0, turb: 0, amber: 1, wl: TOP_LIQ + 6, line: 0 }); }
@@ -519,10 +526,10 @@
       }
     },
     {
-      id: 'P04', name: '마개 닫고 회전', cam: 'mix',
-      guide: '황산을 넣자 갈색이 진해졌어요.\n이제 어떻게 할까요?',
+      id: 'P04', name: '마개 잡고 회전', cam: 'mix',
+      guide: '황산을 넣자 갈색이 진해졌어요.\n마개를 닫고 어떻게 섞을까요?',
       ch: [
-        { t: '마개를 닫고 침전이 다 녹을 때까지 돌려요', ok: true },
+        { t: '마개를 손으로 꾹 잡고 뒤집어 가며 돌려요', ok: true },
         { t: '마개를 연 채로 흔들어 섞어요', bad: '마개 없이 흔들면 황산이 튀어요.\n마개부터 닫아요.' },
         { t: '그대로 두고 2분 더 기다려요', bad: '가만히 두면 침전이 녹지 않아요.\n병을 돌려야 해요.' }
       ],
@@ -531,6 +538,10 @@
         return Promise.all([tween(S, 'ink', 0, .8), ACT.stopperOn()])
           .then(function () { say('기포가 남지 않게 마개를 닫아요.', 'ok'); return wait(1300); })
           .then(function () { return Promise.all([tween(S, 'hold', 1, .45, easeOut), tween(S, 'line', 0, .6), tween(S, 'bx', -170, .9, easeIO), tween(S, 'by', -90, .9, easeIO)]); })
+          .then(function () {
+            say('뒤집기 전에 마개를 손으로 꾹 눌러 잡아요.\n마개가 빠지면 시료가 쏟아져요.', 'ok');
+            return Promise.all([tween(S.lh, 'x', 1000, .8, easeIO), tween(S.lh, 'y', 452, .8, easeIO), tween(S.lh, 'r', -62, .8, easeIO)]);
+          })
           .then(function () { return tween(S, 'swirl', 1, .7, easeOut); })
           .then(function () { return ACT.invert(); })
           .then(function () {
@@ -538,6 +549,7 @@
             return ACT.invert();
           })
           .then(function () { return ACT.invert(); })
+          .then(function () { return Promise.all([tween(S.lh, 'x', 910, .6, easeIO), tween(S.lh, 'y', 610, .6, easeIO), tween(S.lh, 'r', 0, .6, easeIO)]); })
           .then(function () { return Promise.all([tween(S, 'bx', 0, .9, easeIO), tween(S, 'by', 0, .9, easeIO), tween(S, 'hold', 0, .45)]); })
           .then(function () { say('갈색 침전이 다 녹아 맑은 황갈색이 됐어요.\n유리된 요오드예요.', 'ok'); return wait(2000); });
       }
@@ -624,7 +636,7 @@
       return {
         seat: S.seat, stopX: r1(S.stopX), wl: r1(S.wl), turb: r2(S.turb), dark: r2(S.dark), amber: r2(S.amber), line: r2(S.line),
         hand: r2(S.hand), toolA: r2(S.toolA), tx: r1(S.tool.x), ty: r1(S.tool.y), lv: r2(S.tool.lv), press: S.tool.press,
-        cylV: r1(S.cylV), flV: r1(S.flV), vol: r1(S.vol), cyRot: r1(S.cyRot), y100: Y100,
+        cylV: r1(S.cylV), flV: r1(S.flV), vol: r1(S.vol), cyRot: r1(S.cyRot), y100: Y100, lhx: r1(S.lh.x), lhy: r1(S.lh.y),
         ans: STEPS.map(function (s) { var k = 0; s.ch.forEach(function (c, j) { if (c.ok) k = j + 1; }); return k; })
       };
     }

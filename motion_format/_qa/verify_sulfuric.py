@@ -59,7 +59,7 @@ def scroll_ok(s):
     return s['sh'] <= s['ch'] and s['sw'] <= s['cw'] and s['bh'] <= s['ih']
 
 
-def main(shots, section, sizes):
+def main(shots, section, sizes, only=None):
     if shots:
         SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -73,6 +73,7 @@ def main(shots, section, sizes):
             tag = '%dx%d' % (w, h)
             pg.goto(INDEX + '?scene=sulfuric')
             wait_step(pg, 'P01')
+            pg.wait_for_timeout(1000)         # 보기 단추가 아래에서 올라오는 동안에는 일시적으로 8px 넘친다
             sc = no_scroll(pg)
             rec('[%s] 무스크롤(1단계)' % tag, scroll_ok(sc), sc)
             rec('[%s] 열린 단계 = P01' % tag, (state(pg) or {}).get('id') == 'P01', state(pg))
@@ -99,7 +100,7 @@ def main(shots, section, sizes):
             pg.close()
 
         # ── 2) 단계마다: 오답 감점·빨간 자막·단계 유지·안내 복귀 → 정답 진행
-        for sid in ([] if section not in ('steps', 'all') else STEPS):
+        for sid in ([] if section not in ('steps', 'all') else [x for x in STEPS if not only or x in only]):
             pg = b.new_page(viewport={'width': 1440, 'height': 900})
             errs = []
             watch(pg, errs)
@@ -185,7 +186,8 @@ def main(shots, section, sizes):
                 widest = max([c['w'] for c in ch] or [0])
                 tallest = max([c['h'] for c in ch] or [0])
                 rec('[390x844] %s 무스크롤' % sid, scroll_ok(sc), sc)
-                rec('[390x844] %s 보기 줄바꿈(폭 ≥ 100 · 높이 ≤ 96)' % sid, widest >= 100 and tallest <= 96,
+                # 아래 띠를 장면이 직접 그리는 단계(6번 끌어놓기 tray)는 보기 단추가 없다 — 그때는 넘침만 본다
+                rec('[390x844] %s 보기 줄바꿈(폭 ≥ 100 · 높이 ≤ 96)' % sid, (not ch) or (widest >= 100 and tallest <= 96),
                     {'ch': ch, 'widest': widest, 'tallest': tallest})
                 rec('[390x844] %s 콘솔 오류 0' % sid, not errs, errs[:2])
             pg.close()
@@ -216,10 +218,12 @@ def main(shots, section, sizes):
 
 
 if __name__ == '__main__':
-    sec, sizes = 'all', SIZES
+    sec, sizes, only = 'all', SIZES, None
     for a in sys.argv[1:]:
         if a.startswith('--section='):
             sec = a.split('=', 1)[1]
         if a.startswith('--sizes='):
             sizes = [tuple(int(v) for v in t.split('x')) for t in a.split('=', 1)[1].split(',') if t]
-    sys.exit(main('--shots' in sys.argv, sec, sizes))
+        if a.startswith('--only-steps='):
+            only = a.split('=', 1)[1].split(',')
+    sys.exit(main('--shots' in sys.argv, sec, sizes, only))

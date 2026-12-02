@@ -185,10 +185,10 @@ def main(shots, section, sizes):
                         want.append('처음으로' in (got[i] or {}).get('t', ''))
                 rec('?run=%s 큐 연결' % ','.join(map(str, run)), all(want), {'got': got, 'want': 'at=다음 · 마지막=처음으로'})
             # 8번 끝 화면의 「⑤ 보고서 · 다음 파트」 단추가 켜지고 눌러서 9번으로
-            pg.goto(INDEX + '?scene=titration&step=T06')
-            wait_step(pg, 'T06', timeout=40000)
+            pg.goto(INDEX + '?scene=titration&step=T08')
+            wait_step(pg, 'T08', timeout=40000)
             pg.wait_for_timeout(500)
-            ans8 = pg.evaluate('window.__mg.state().ans')[5]
+            ans8 = pg.evaluate('window.__mg.state().ans')[7]
             pg.click('#choices .ch:nth-child(%d)' % ans8)
             wait_step(pg, 'end', timeout=90000)
             try:

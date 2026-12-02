@@ -13,7 +13,7 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 지금 등록된 장면(파트): `intro` 0 시작 · `home` 1 준비물 · `travel` 2 이동 · `waiting` 3 번호표·대기 ·
 `sampling` 4 물 받기 · `reagent` 5 시약 넣기 · `oral` 6 실기 구성평가(책의 출제 두 가지만 — 장치 8칸 연결 순서 · 가스별 흡수액/바이패스액 4칸씩 2장, 모두 아래 판의 항목을 끌어 칸에 순서대로 놓기 · 용어·값은 책(Win-Q 환경기능사 실기 대기시료측정) 기준, 그림 파일 없이 코드로만) ·
 `sulfuric` 7 황산 넣기(맑은 층 100 mL 확인 → 황산 2 mL → 침전 용해 → 200 mL 분취) ·
-`titration` 8 적정(뷰렛 공기방울 → 황색까지 → 전분 1 mL 청색 → 한 방울씩 무색 종말점 → 눈금 5.00 mL) ·
+`titration` 8 적정(뷰렛 세척 2회 → 깔때기로 채우기 → 메니스커스 0.0 mL·공기방울 빼기 → 황색까지 → 전분 1 mL 청색 → 한 방울씩 무색 종말점 → 눈금 5.00 mL) ·
 `report` 9 보고서(적정량 a 기록 → f·V₁·V₂ → 시약 보정 R → 식 대입 5.03 mg/L → 현장 기록 → 확인 도장).
 그림 목록과 규칙은 [`ASSETS.md`](ASSETS.md)(기계용 `img/assets_manifest.json`), 지난 판 장면은 `_archive/scenes/`.
 
@@ -34,6 +34,7 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 - 엔진과의 연결 고리는 `window.MGFlow`(`pick` 처음 장면 · `boot` 시작 화면 세우기 · `after` 끝난 뒤 「다음」 결정) 하나. 단계 번호 목차는 없앰.
 - 검사: `_qa/verify_menu.py`(`verify_toc.py` 는 목차가 없어져 쓰지 않음).
   파트 7 검사는 `_qa/verify_sulfuric.py` — `--section=sizes|steps|links|mobile|flow` 로 나눠 돌린다(시연 완주가 해상도마다 ~80초).
+  파트 8 검사는 `_qa/verify_titration.py` — 같은 구획에 `--sizes=1440x900` · `--only-steps=T01,T02` 로 나눠 돌릴 수 있다(8단계 시연 완주가 해상도마다 ~125초).
   **9 보고서 검사는 `_qa/verify_report.py`** — `--section=sizes|steps|links|mobile|flow|all`, 캡처는 `_qa/shots_report.py`.
   `--section=links` 는 `?run=9` · `?run=8,9` · `?run=4,5,6,7,8,9` · `?run=1,2,3,4,5,6,7,8,9` 큐 연결과 8번 끝 「⑤ 보고서」 단추를 본다.
   `--section=mobile` 은 1~9번을 390×844 로 열어 무스크롤·보기 줄바꿈을 본다.

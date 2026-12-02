@@ -17,9 +17,9 @@ OUT = WS / 'downloads' / 'env-craftsman-hands-preview'
 PLAN = [
     ('sulfuric', 'P06', 6, 2400, '7-실린더-쥔손-기울임.png'),
     ('sulfuric', 'P06', 6, 3000, '7-실린더-쥔손-붓기.png'),
-    ('titration', 'T01', 1, 2000, '8-코크-집은손.png'),
-    ('titration', 'T03', 3, 3400, '8-전분병-쥔손.png'),
-    ('titration', 'T03', 3, 5200, '8-전분-넣기-청색.png'),
+    ('titration', 'T03', 3, 3000, '8-코크-집은손.png'),
+    ('titration', 'T05', 5, 3400, '8-전분병-쥔손.png'),
+    ('titration', 'T05', 5, 5200, '8-전분-넣기-청색.png'),
 ]
 
 

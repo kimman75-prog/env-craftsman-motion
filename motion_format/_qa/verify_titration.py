@@ -5,10 +5,11 @@
 기준(95% 일치): 아래 항목이 모두 통과해야 한다.
   · 1440×900 · 1024×768 · 768×1024 · 390×844 에서 문서가 넘치지 않는다(가로·세로 스크롤 없음)
   · 어느 해상도에서도 콘솔 오류·페이지 오류가 0
-  · 시연 보기(?demo)로 6단계를 끝까지 완주하고 실수 0 · 끝 화면이 뜬다
+  · 시연 보기(?demo)로 8단계(뷰렛 세척 → 채우기 → 메니스커스 0점 → 적정 5단계)를 끝까지 완주하고 실수 0 · 끝 화면이 뜬다
   · 오답을 고르면 실수 +1 · 빨간 자막 · 단계 그대로, 안내 자막은 되돌아온다
-  · 정답을 고르면 다음 단계로 넘어가고, 6단계 뒤에는 끝 화면이 뜬다
+  · 정답을 고르면 다음 단계로 넘어가고, 8단계 뒤에는 끝 화면이 뜬다
   · ?run=8 은 이 장면을 바로 열고, ?run=7,8 은 7번을 마친 뒤 8번으로 잇는다 · 박스 메뉴 8번이 활성
+  · ?step=T01~T08 바로 가기가 그 단계의 시작 상태(비이커·깔때기·뷰렛 수위)로 열린다
 """
 import json, pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -18,7 +19,7 @@ WS = ROOT.parents[1]
 INDEX = (ROOT / 'motion_format' / 'index.html').as_uri()
 SHOTS = WS / 'downloads' / 'env-craftsman-part8-preview'
 SIZES = [(1440, 900), (1024, 768), (768, 1024), (390, 844)]
-STEPS = ['T01', 'T02', 'T03', 'T04', 'T05', 'T06']
+STEPS = ['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08']
 DONE_LABEL = '적정 완료'
 rows = []
 
@@ -59,7 +60,7 @@ def scroll_ok(s):
     return s['sh'] <= s['ch'] and s['sw'] <= s['cw'] and s['bh'] <= s['ih']
 
 
-def main(shots, section, sizes):
+def main(shots, section, sizes, only=None):
     if shots:
         SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -73,11 +74,12 @@ def main(shots, section, sizes):
             tag = '%dx%d' % (w, h)
             pg.goto(INDEX + '?scene=titration')
             wait_step(pg, 'T01')
+            pg.wait_for_timeout(1000)         # 보기 단추가 아래에서 올라오는 동안에는 일시적으로 8px 넘친다
             sc = no_scroll(pg)
             rec('[%s] 무스크롤(1단계)' % tag, scroll_ok(sc), sc)
             rec('[%s] 열린 단계 = T01' % tag, (state(pg) or {}).get('id') == 'T01', state(pg))
             if shots and (w, h) == (1440, 900):
-                pg.screenshot(path=str(SHOTS / '01-뷰렛-점검.png'))
+                pg.screenshot(path=str(SHOTS / '01-뷰렛-세척.png'))
             pg.goto(INDEX + '?scene=titration&demo=1')
             try:
                 wait_step(pg, 'end', timeout=300000)
@@ -99,7 +101,7 @@ def main(shots, section, sizes):
             pg.close()
 
         # ── 2) 단계마다: 오답 감점·빨간 자막·단계 유지·안내 복귀 → 정답 진행
-        for sid in ([] if section not in ('steps', 'all') else STEPS):
+        for sid in ([] if section not in ('steps', 'all') else [x for x in STEPS if not only or x in only]):
             pg = b.new_page(viewport={'width': 1440, 'height': 900})
             errs = []
             watch(pg, errs)
@@ -117,7 +119,7 @@ def main(shots, section, sizes):
             ok = st['id'] == sid and st['miss'] == 1 and 'bad' in cap['c'] and cap['t'].strip() != guide.strip()
             rec('[오답] %s 실수 +1 · 빨간 자막 · 단계 유지' % sid, ok,
                 {'id': st['id'], 'miss': st['miss'], 'cap': cap['t'][:22], 'cls': cap['c']})
-            if shots and sid == 'T04':
+            if shots and sid == 'T06':
                 pg.screenshot(path=str(SHOTS / '02-오답-감점.png'))
             pg.wait_for_timeout(3300)
             back = pg.evaluate("document.getElementById('capT').textContent")
@@ -207,7 +209,8 @@ def main(shots, section, sizes):
                 widest = max([c['w'] for c in ch] or [0])
                 tallest = max([c['h'] for c in ch] or [0])
                 rec('[390x844] %s 무스크롤' % sid, scroll_ok(sc), sc)
-                rec('[390x844] %s 보기 줄바꿈(폭 ≥ 100 · 높이 ≤ 96)' % sid, widest >= 100 and tallest <= 96,
+                # 아래 띠를 장면이 직접 그리는 단계(6번 끌어놓기 tray)는 보기 단추가 없다 — 그때는 넘침만 본다
+                rec('[390x844] %s 보기 줄바꿈(폭 ≥ 100 · 높이 ≤ 96)' % sid, (not ch) or (widest >= 100 and tallest <= 96),
                     {'ch': ch, 'widest': widest, 'tallest': tallest})
                 rec('[390x844] %s 콘솔 오류 0' % sid, not errs, errs[:2])
             pg.close()
@@ -238,10 +241,12 @@ def main(shots, section, sizes):
 
 
 if __name__ == '__main__':
-    sec, sizes = 'all', SIZES
+    sec, sizes, only = 'all', SIZES, None
     for a in sys.argv[1:]:
         if a.startswith('--section='):
             sec = a.split('=', 1)[1]
         if a.startswith('--sizes='):
             sizes = [tuple(int(v) for v in t.split('x')) for t in a.split('=', 1)[1].split(',') if t]
-    sys.exit(main('--shots' in sys.argv, sec, sizes))
+        if a.startswith('--only-steps='):
+            only = a.split('=', 1)[1].split(',')
+    sys.exit(main('--shots' in sys.argv, sec, sizes, only))
