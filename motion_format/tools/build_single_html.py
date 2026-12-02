@@ -5,7 +5,7 @@
 - img 의 그림은 모두 data URI 로 넣고, 화면에 <image href="img/…"> 가 생기는 순간(MutationObserver) 바꿔 친다
   → 장면 코드가 경로를 글자 조각으로 이어 붙여도(예: 'img/hands/pf_' + k + '.png') 그대로 동작한다.
 - 글꼴(Noto Sans KR)은 구글 글꼴 주소를 그대로 둔다 — 인터넷이 없으면 기기 기본 한글 글꼴로 보인다.
-- 만들지 않는 것: img/hands/_tools(자르기 도구) · _check*.png(확인용)"""
+- 넣지 않는 것: img/hands/_tools(자르기 도구) · _check*.png(확인용) · 쓰지 않는 옛 그림(SKIP)"""
 import re, sys, json, base64, pathlib, mimetypes
 
 HERE = pathlib.Path(__file__).resolve().parent.parent        # motion_format
@@ -18,9 +18,13 @@ def js(m): return '<script>\n' + read(m.group(1)).replace('</script', '<\\/scrip
 html = re.sub(r'<link rel="stylesheet" href="(css/[^"]+\.css)">', css, html)
 html = re.sub(r'<script src="(js/[^"]+\.js)"></script>', js, html)
 
+# 장면 코드가 쓰지 않는 옛 시도의 그림(되돌린 자세 그림 · 손 관절 조각 · 옛 손 그림)은 뺀다 — 파일이 4 MB 줄어 구글드라이브 올리기 한도(10 MB) 안에 든다
+SKIP = re.compile(r'^(pose_|hand_(base|index|thumb)|right_grip|left_hold)')
 imgs = {}
 for p in sorted((HERE / 'img').rglob('*')):
     if not p.is_file() or '_tools' in p.parts or p.name.startswith('_check') or p.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif'):
+        continue
+    if SKIP.match(p.name):
         continue
     rel = 'img/' + p.relative_to(HERE / 'img').as_posix()
     mime = mimetypes.guess_type(p.name)[0] or 'image/png'
