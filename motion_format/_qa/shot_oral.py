@@ -5,7 +5,7 @@ import pathlib, glob, os, sys
 from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent
 URL = (HERE.parent / 'index.html').as_uri()
-READY = "() => window.__mg && !window.__mg.state().busy && document.querySelectorAll('#choices .ch').length === 3"
+READY = "() => window.__mg && !window.__mg.state().busy && (document.querySelectorAll('#choices .ch').length === 3 || document.querySelector('#choices .o-tray'))"
 VIEW = {'phone': (390, 844, 2), 'desk': (1280, 800, 1), 'land': (844, 390, 2)}
 kind = sys.argv[1]; w, h, dpr = VIEW[kind]
 with sync_playwright() as p:
@@ -16,7 +16,5 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=dpr)
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(URL + '?scene=oral&step=' + sid); pg.wait_for_function(READY, timeout=30000); pg.wait_for_timeout(1800)
-        if sid == 'O01':
-            pg.locator('#choices .ch').nth(1).click(); pg.wait_for_timeout(3600)
         pg.screenshot(path=str(HERE / ('shot_oral_%s_%s.png' % (kind, sid)))); pg.close()
     b.close(); print('errors', errs)

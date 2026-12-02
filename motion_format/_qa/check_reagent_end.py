@@ -19,6 +19,6 @@ with sync_playwright() as p:
     cap = pg.evaluate("document.getElementById('capT').textContent")
     nx = pg.evaluate("() => { const b = document.querySelector('#choices .ch-one'); return b ? b.textContent.trim() : null; }")
     print('cap:', repr(cap)); print('next:', repr(nx)); print('errs:', errs[:3])
-    print('PASS' if ('6 구술평가' in cap and '③' not in cap and not errs) else 'FAIL')
+    print('PASS' if ('6 구성평가' in cap and '③' not in cap and not errs) else 'FAIL')
     pg.screenshot(path=str(pathlib.Path(__file__).parent / 'reagent_end.png'))
     b.close()

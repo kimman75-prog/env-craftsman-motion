@@ -1,0 +1,41 @@
+"""모션그래픽을 파일 하나짜리 HTML 로 묶는다(오프라인 더블클릭으로 열림).
+  python tools/build_single_html.py [출력경로]     기본 = ../dist/env-craftsman-motion.html
+
+- index.html 의 css/*.css · js/*.js 는 <style> · <script> 안으로 넣는다.
+- img 의 그림은 모두 data URI 로 넣고, 화면에 <image href="img/…"> 가 생기는 순간(MutationObserver) 바꿔 친다
+  → 장면 코드가 경로를 글자 조각으로 이어 붙여도(예: 'img/hands/pf_' + k + '.png') 그대로 동작한다.
+- 글꼴(Noto Sans KR)은 구글 글꼴 주소를 그대로 둔다 — 인터넷이 없으면 기기 기본 한글 글꼴로 보인다.
+- 만들지 않는 것: img/hands/_tools(자르기 도구) · _check*.png(확인용)"""
+import re, sys, json, base64, pathlib, mimetypes
+
+HERE = pathlib.Path(__file__).resolve().parent.parent        # motion_format
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'dist' / 'env-craftsman-motion.html'
+html = (HERE / 'index.html').read_text(encoding='utf-8')
+
+def read(p): return (HERE / p).read_text(encoding='utf-8')
+def css(m): return '<style>\n' + read(m.group(1)) + '\n</style>'
+def js(m): return '<script>\n' + read(m.group(1)).replace('</script', '<\\/script') + '\n</script>'
+html = re.sub(r'<link rel="stylesheet" href="(css/[^"]+\.css)">', css, html)
+html = re.sub(r'<script src="(js/[^"]+\.js)"></script>', js, html)
+
+imgs = {}
+for p in sorted((HERE / 'img').rglob('*')):
+    if not p.is_file() or '_tools' in p.parts or p.name.startswith('_check') or p.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif'):
+        continue
+    rel = 'img/' + p.relative_to(HERE / 'img').as_posix()
+    mime = mimetypes.guess_type(p.name)[0] or 'image/png'
+    imgs[rel] = 'data:%s;base64,%s' % (mime, base64.b64encode(p.read_bytes()).decode('ascii'))
+
+shim = '<script>\nwindow.__IMG = %s;\n%s\n</script>\n' % (json.dumps(imgs, ensure_ascii=False), r"""(function () {
+  var M = window.__IMG;
+  function fix(e) { ['href', 'src'].forEach(function (a) { var v = e.getAttribute && e.getAttribute(a); if (v && M[v]) e.setAttribute(a, M[v]); }); }
+  function walk(n) { if (n.nodeType !== 1) return; fix(n); if (n.querySelectorAll) n.querySelectorAll('[href],[src]').forEach(fix); }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'attributes') fix(m.target); m.addedNodes.forEach(walk); }); })
+    .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'src'] });
+  document.querySelectorAll('[href],[src]').forEach(fix);
+})();""")
+i = html.index('<script>')                  # 첫 스크립트(엔진) 앞에 끼운다
+html = html[:i] + shim + html[i:]
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(html, encoding='utf-8')
+print('saved', OUT, '%.1f MB' % (OUT.stat().st_size / 1048576), '· 그림', len(imgs), '개')

@@ -1,4 +1,4 @@
-/* 파트 6 구술평가(O01~O07) — 실기 구술 시험장: 평가위원 테이블 + 수험자 + 대기시료채취장치 도식 카드
+/* 파트 6 대기시료 구성평가(O01~O07) — 실기 시험장: 평가위원 테이블 + 수험자 + 대기시료채취장치 도식 카드
  *  - 엔진(js/engine.js)의 MG.scene({...}) 으로 등록한다. 카메라·자막·3지선다·감점은 엔진이 맡는다.
  *  - 그림은 모두 코드(SVG)로 그린다 — 이 장면이 쓰는 그림 파일은 없다.
  *  - 카드 7장은 한 줄로 이어 붙인 띠(#oStrip)이고, 정답을 고르면 다음 카드로 미끄러져 넘어간다.
@@ -195,26 +195,31 @@
       return DOT(cx, cy, 13, '#ffffff', ACC) + LN(cx, cy, cx + 6, cy - 7, ACC2, 2.4) + DOT(cx, cy, 2.6, ACC2);
     }
   };
+  // 끌어놓기 칸: 빈 점선 칸(oSl_) + 놓으면 나타나는 내용(oCt_) + 놓을 자리 감지용 투명 상자(oHt_). 한 칸의 키: a1~a8(연결 순서) · b0~b3(암모니아·염화수소) · c0~c3(황산화물·황화수소)
+  var CEN = {};
+  function slotG(key, x, y, w, h, ph, content) {
+    CEN[key] = [x + w / 2, y + h / 2];
+    return '<g id="oSl_' + key + '"><rect id="oSlR_' + key + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#fafbff" stroke="#b9bfe2" stroke-width="2" stroke-dasharray="7 6"/>' + (ph || '') + '</g>' +
+      '<g id="oCt_' + key + '" opacity="0">' + content + '</g>' +
+      '<rect id="oHt_' + key + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#fff" fill-opacity="0"/>';
+  }
+  var DEVS = [['채취관', GL.probe], ['여과재', GL.filter], ['삼방콕', GL.cock], ['바이패스병', GL.impp], ['흡수병', GL.impp], ['가스건조탑', GL.tower], ['흡인펌프', GL.pump], ['가스미터', GL.meter]];
+  var DEV_XY = [[96, 88], [216, 88], [336, 88], [456, 88], [96, 214], [216, 214], [336, 214], [456, 214]];
+  function devSlot(i) {
+    var x = DEV_XY[i][0], y = DEV_XY[i][1];
+    return slotG('a' + (i + 1), x, y, 100, 74, T(x + 50, y + 49, String(i + 1), 30, 800, '#c9cdec', 'middle'), deviceBox(x, y, i + 1, DEVS[i][0], DEVS[i][1]));
+  }
   var CARD1 =
     // 굴뚝
     '<path d="M42 96 V168" stroke="#c9cdec" stroke-width="9" stroke-linecap="round" opacity=".85"/>' +
     T(42, 188, '굴뚝', 17, 700, SUB, 'middle') + ARR(52, 128, 88, 128, '#b9bfe2', 2.4) +
     // 1단(4개) · 2줄(3개)
-    deviceBox(96, 88, 1, '시료채취관', GL.probe) +
-    deviceBox(216, 88, 2, '여과재', GL.filter) +
-    deviceBox(336, 88, 3, '삼방콕', GL.cock) +
-    deviceBox(456, 88, 4, '바이패스병', GL.impp) +
+    DEVS.map(function (d, i) { return devSlot(i); }).join('') +
     ARR(198, 125, 214, 125, ACC2) + ARR(318, 125, 334, 125, ACC2) + ARR(438, 125, 454, 125, ACC2) +
     // 4 → 5 로 꺾여 내려간다
     '<path id="oFl1" d="M506 162 V188 H146 V208" fill="none" stroke="' + ACC + '" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>' +
     '<path d="M146 212 l-5 -9 h10 z" fill="' + ACC + '"/>' +
-    deviceBox(96, 214, 5, '흡수병', GL.impp) +
-    deviceBox(216, 214, 6, '가스건조탑', GL.tower) +
-    deviceBox(336, 214, 7, '흡인펌프', GL.pump) +
-    deviceBox(456, 214, 8, '가스미터', GL.meter) +
-    ARR(198, 251, 214, 251, ACC2) + ARR(318, 251, 334, 251, ACC2) + ARR(438, 251, 454, 251, ACC2) +
-    // 흐름 설명
-    '';
+    ARR(198, 251, 214, 251, ACC2) + ARR(318, 251, 334, 251, ACC2) + ARR(438, 251, 454, 251, ACC2);
 
   // ───────────────────────────── 카드 2 — 삼방콕(바이패스병 먼저)
   function cockPanel(x0, open, step, title, sub) {
@@ -319,35 +324,33 @@
     T(461, 286, '두 병 모두 같아요', 17, 700, WARMC, 'middle');
 
   // ───────────────────────────── 카드 6·7 — 가스별 흡수액·바이패스액
-  function gasRow(y, gas, abs, wash) {
-    var one = !abs[1], dy = one ? 8 : 0;
+  function cell(x, y, w, abs, bg, bd, vc) {
+    var one = !abs[1];
+    return R(x, y, w, 70, 12, bg, bd, 2) + vial2(x + 18, y + 35, vc) + T(x + 36, y + 31 + (one ? 8 : 0), abs[0], 18, 700, INK) + T(x + 36, y + 56, abs[1] || '', 17, 600, '#5b7c8f');
+  }
+  var PH = function (x, y, w) { return T(x + w / 2, y + 42, '여기에', 17, 700, '#b9bfe2', 'middle'); };
+  function gasRow(q, j, y, gas, abs, wash) {
     return R(30, y, 132, 70, 12, '#f4f5fd', '#e0e3f3', 2) + T(96, y + 43, gas, 20, 800, INK, 'middle') +
-      // 흡수병 쪽 액
-      R(172, y, 200, 70, 12, '#f2f7fb', '#c3d8e8', 2) + vial2(190, y + 35, '#8fc4e0') +
-      T(208, y + 31 + dy, abs[0], 18, 700, INK) + T(208, y + 56, abs[1] || '', 17, 600, '#5b7c8f') +
-      // 바이패스병 쪽 액
-      R(384, y, 206, 70, 12, '#f6faf7', '#c9e2d6', 2) + vial2(402, y + 35, '#a9cdbd') +
-      T(420, y + 31, wash[0], 18, 700, INK) + T(420, y + 56, wash[1] || '', 17, 600, '#4f7a68');
+      slotG(q + j, 172, y, 200, 70, PH(172, y, 200), cell(172, y, 200, abs, '#f2f7fb', '#c3d8e8', '#8fc4e0')) +
+      slotG(q + (j + 1), 384, y, 206, 70, PH(384, y, 206), cell(384, y, 206, wash, '#f6faf7', '#c9e2d6', '#a9cdbd'));
   }
   function gasHead() { return T(272, 98, '흡수병', 18, 800, '#3b6f8c', 'middle') + T(487, 98, '바이패스병', 18, 800, '#2c7a5b', 'middle'); }
   var CARD6 = gasHead() +
-    gasRow(108, '암모니아', ['붕산용액', '0.5%'], ['황산용액', '10%']) +
-    gasRow(190, '염화수소', ['수산화나트륨', '0.1\u00a0N'], ['수산화나트륨', '20%']) +
-    '';
+    gasRow('b', 0, 108, '암모니아', ['붕산용액', '0.5%'], ['황산용액', '10%']) +
+    gasRow('b', 2, 190, '염화수소', ['수산화나트륨', '0.1\u00a0N'], ['수산화나트륨', '20%']);
   var CARD7 = gasHead() +
-    gasRow(108, '황산화물', ['과산화수소수', '1 + 9'], ['과산화수소수', '1 + 9']) +
-    gasRow(190, '황화수소', ['아연아민착염용액', ''], ['수산화나트륨', '20%']) +
-    T(30, 314, '황산화물만 흡수액과 바이패스액이 같다', 18, 700, WARMC);
+    gasRow('c', 0, 108, '황산화물', ['과산화수소수', '1+9'], ['과산화수소수', '1+9']) +
+    gasRow('c', 2, 190, '황화수소', ['아연아민착염용액', ''], ['수산화나트륨', '20%']);
 
   // ───────────────────────────── 카드 묶음
   var CARDS =
-    card(0, 1, '연결 순서', CARD1, '굴뚝에서 멀어지는 방향으로 적는다') +
+    card(0, 1, '연결 순서', CARD1, '굴뚝에서 멀어지는 방향으로 놓는다') +
     card(1, 2, '삼방콕', CARD2, '바이패스로 공기를 바꾼 뒤 흡수병으로') +
     card(2, 3, '여과재', CARD3, '여과재는 입자상 물질을 걸러요') +
     card(3, 4, '가스건조탑 · 가스미터', CARD4, '수분을 없애고, 총량은 가스미터로') +
     card(4, 5, '대롱 길이', CARD5, '긴 대롱이 왼쪽 · 짧은 대롱이 오른쪽') +
     card(5, 6, '암모니아 · 염화수소', CARD6, '흡수액과 바이패스액은 달라요') +
-    card(6, 7, '황산화물 · 황화수소', CARD7, '황화수소는 아연아민착염용액');
+    card(6, 7, '황산화물 · 황화수소', CARD7, '황산화물만 흡수액과 바이패스액이 같다');
 
   // ───────────────────────────── 사람
   function person(id, x, sc, body, head, extra) {
@@ -404,8 +407,10 @@
 
   // ───────────────────────────── 상태
   var S;
+  var KEYS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'b0', 'b1', 'b2', 'b3', 'c0', 'c1', 'c2', 'c3'];
   function fresh() {
-    S = { card: 0, ask: 0, veil: 0, tick: 0 };
+    S = { card: 0, ask: 0, veil: 0, tick: 0, fill: {}, act: '' };
+    KEYS.forEach(function (k) { S.fill[k] = 0; });
   }
 
   function render(dt) {
@@ -417,6 +422,16 @@
       var d = $('oDot' + i);
       if (d) { d.setAttribute('r', r1(5 + w * 2)); d.setAttribute('fill', w > .5 ? '#6e76c8' : '#e0e3f3'); }
     }
+    // 끌어놓기 칸: 놓으면 점선 칸이 사라지고 내용이 톡 나타난다 · 지금 놓을 칸은 진하게 깜빡
+    KEYS.forEach(function (k) {
+      var ct = $('oCt_' + k); if (!ct) return;
+      var v = S.fill[k] || 0, c = CEN[k], sc = .86 + .14 * v, act = S.act === k, rr = $('oSlR_' + k);
+      ct.setAttribute('opacity', r2(Math.min(1, v * 1.6)));
+      ct.setAttribute('transform', 'translate(' + r1(c[0]) + ' ' + r1(c[1]) + ') scale(' + r2(sc) + ') translate(' + r1(-c[0]) + ' ' + r1(-c[1]) + ')');
+      $('oSl_' + k).setAttribute('opacity', r2(Math.max(0, 1 - v * 2)));
+      rr.setAttribute('stroke', act ? '#4f57a8' : '#b9bfe2'); rr.setAttribute('fill', act ? '#f1f2fd' : '#fafbff');
+      rr.setAttribute('stroke-width', act ? r1(3 + Math.sin(S.tick * 6) * .8) : 2);
+    });
     $('oVeil').setAttribute('opacity', r2(S.veil * .72));
     $('oAsk').setAttribute('opacity', r2(.4 + .6 * S.ask));
     $('oAsk').setAttribute('transform', 'translate(566 ' + r1(668 + (1 - S.ask) * 10) + ') rotate(-7)');
@@ -447,7 +462,7 @@
 
   // ───────────────────────────── 단계별 시작 상태(?step= 바로 가기)
   var SETUP = {
-    O01: function () { S.card = 0; S.veil = 0; },
+    O01: function () { S.card = 0; S.veil = 1; },
     O02: function () { S.card = 1; S.veil = 1; },
     O03: function () { S.card = 2; S.veil = 1; },
     O04: function () { S.card = 3; S.veil = 1; },
@@ -478,24 +493,6 @@
   }
 
   var RULES = [
-    {
-      id: 'O01', n: 1, name: '연결 순서', cam: 'talk', pos: 2,
-      guide: '굴뚝에서 시료를 받을 때\n장치를 어떤 순서로 이어 붙일까요?',
-      ok: '채취관→여과재→삼방콕→바이패스병→흡수병→가스건조탑→흡인펌프→가스미터',
-      wrong: [
-        ['채취관→흡수병→여과재→삼방콕→흡인펌프→가스미터', '여과재가 흡수병 뒤면\n먼지가 흡수액으로 들어가요.'],
-        ['가스미터→흡인펌프→가스건조탑→흡수병→삼방콕→채취관', '굴뚝에서 멀어지는 방향으로\n이어야 해요.']
-      ],
-      run: function () {
-        var v = tween(S, 'veil', 1, .7, easeIO);
-        return camTo('card', 1.1).then(function () {
-          return to(0).then(function () {
-            say('굴뚝에서 멀어지는 쪽으로\n차례대로 이어요.', 'ok');
-            return Promise.all([v, wait(1900)]);
-          });
-        });
-      }
-    },
     {
       id: 'O02', n: 2, name: '삼방콕', cam: 'card', pos: 3,
       guide: '삼방콕은 어느 쪽부터\n열어 둘까요?',
@@ -556,59 +553,157 @@
           return wait(1900);
         });
       }
-    },
-    {
-      id: 'O06', n: 6, name: '암모니아 · 염화수소', cam: 'card', pos: 2,
-      guide: '암모니아를 채취할 때\n흡수병과 바이패스병에는?',
-      ok: '흡수병 붕산용액(0.5%) · 바이패스병 황산용액(10%)',
-      wrong: [
-        ['흡수병 수산화나트륨(0.1\u00a0N) · 바이패스병 황산용액(10%)', '수산화나트륨은\n염화수소 흡수액이에요.'],
-        ['흡수병 붕산용액 · 바이패스병 수산화나트륨(20%)', '암모니아 바이패스액은\n황산용액이에요.']
-      ],
-      run: function () {
-        return to(5).then(function () {
-          say('암모니아는 붕산에 잡고\n바이패스병은 황산이에요.', 'ok');
-          return wait(1900);
-        });
-      }
-    },
-    {
-      id: 'O07', n: 7, name: '황산화물 · 황화수소', cam: 'card', pos: 3,
-      guide: '황화수소를 채취할 때\n흡수액은 무엇일까요?',
-      ok: '아연아민착염용액 (바이패스액은 수산화나트륨 20%)',
-      wrong: [
-        ['과산화수소수(1+9)', '과산화수소수는\n황산화물 흡수액이에요.'],
-        ['수산화나트륨(0.1\u00a0N)', '그건 염화수소 흡수액이에요.\n황화수소는 아연아민착염이에요.']
-      ],
-      run: function () {
-        return to(6).then(function () {
-          say('황산화물은 과산화수소수,\n황화수소는 아연아민착염용액이에요.', 'ok');
-          return wait(2100);
-        });
-      }
     }
   ];
 
-  var STEPS = RULES.map(step);
+  // ───────────────────────────── 끌어놓기 단계(책: 연결순서는 장치 이름 종이를 순서대로 나열 · 흡수액/바이패스액은 칸에 물질명·농도까지)
+  //  아래 띠에 섞인 항목이 놓이고, 번호 순서대로 한 칸씩 활성화된다. 끌어서 그 칸에 놓거나, 짧게 눌러도 지금 칸에 놓인다.
+  var TS = 0, PLACED = 0, DEMO_FN = null;
+  /** 은/는: 받침이 있으면 은 (% = 퍼센트 → 는 · N = 엔 → 은 · 9 = 구 → 는) */
+  function eun(w) {
+    var c = w.charAt(w.length - 1), k = c.charCodeAt(0);
+    if (c === '%' || c === '9') return '는'; if (c === 'N') return '은';
+    return (k >= 0xAC00 && k <= 0xD7A3 && (k - 0xAC00) % 28) ? '은' : '는';
+  }
+  function dropTray(cfg) {
+    return function (box, api) {
+      var sess = ++TS, placed = 0, chips = [], wrap = document.createElement('div');
+      PLACED = 0; S.act = cfg.slots[0].key; wrap.className = 'o-tray';
+      function slotAt(x, y) {
+        for (var i = 0; i < cfg.slots.length; i++) {
+          var h = $('oHt_' + cfg.slots[i].key); if (!h) continue; var r = h.getBoundingClientRect();
+          if (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12) return i;
+        }
+        return -1;
+      }
+      function place(b) {
+        if (sess !== TS || placed >= cfg.slots.length || b.classList.contains('gone')) return;
+        var sl = cfg.slots[placed], label = b.getAttribute('data-n');
+        if (label !== sl.accept) {
+          b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
+          api.bad(cfg.wrong(label, placed)); return;
+        }
+        b.classList.add('gone'); tween(S.fill, sl.key, 1, .5, easeBack);
+        placed++; PLACED = placed; S.act = placed < cfg.slots.length ? cfg.slots[placed].key : '';
+        if (placed < cfg.slots.length) cfg.next(placed);
+        api.ok(cfg.ok(placed - 1));
+        if (placed >= cfg.slots.length) MG.later(function () { api.done(); }, 900);
+      }
+      function wire(b) {
+        b.addEventListener('pointerdown', function (e) {
+          if (sess !== TS) return; e.preventDefault();
+          var sx = e.clientX, sy = e.clientY, ghost = null, moved = false;
+          try { b.setPointerCapture(e.pointerId); } catch (_) { }
+          function mv(ev) {
+            if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) {
+              moved = true; ghost = document.createElement('div'); ghost.className = 'o-chip o-ghost'; ghost.textContent = b.textContent;
+              document.body.appendChild(ghost); b.classList.add('drag');
+            }
+            if (ghost) { ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + 'px'; ghost.style.top = (ev.clientY - ghost.offsetHeight - 8) + 'px'; }
+          }
+          function up(ev) {
+            b.removeEventListener('pointermove', mv); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
+            if (ghost) ghost.remove(); b.classList.remove('drag');
+            if (!moved) { place(b); return; }                       // 짧게 누름 = 지금 칸에 놓기
+            var hit = slotAt(ev.clientX, ev.clientY);
+            if (hit < 0) return;                                      // 칸 밖 = 제자리로
+            if (hit !== placed) { api.info('지금은 ' + cfg.slots[placed].name + ' 칸이에요.\n순서대로 놓아요.'); return; }
+            place(b);
+          }
+          b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+        });
+      }
+      cfg.chips.forEach(function (label) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'o-chip'; b.textContent = label; b.setAttribute('data-n', label);
+        wrap.appendChild(b); chips.push(b); wire(b);
+      });
+      box.appendChild(wrap);
+      DEMO_FN = function () {   // 시연 보기: 순서대로 하나씩 놓는다
+        var i = 0;
+        (function nxt() {
+          if (sess !== TS || i >= cfg.slots.length) return;
+          var need = cfg.slots[i].accept, b = chips.filter(function (c) { return !c.classList.contains('gone') && c.getAttribute('data-n') === need; })[0];
+          MG.later(function () { if (sess !== TS) return; if (b) place(b); i++; nxt(); }, i ? 900 : 300);
+        })();
+      };
+    };
+  }
+  function trayStep(r) {
+    var o = {
+      id: r.id, name: r.name, cam: 'card', guide: r.guide0, ch: [], setup: SETUP[r.id],
+      enter: function () { o.guide = r.guide0; ask(r.n); S.act = r.cfg.slots[0].key; return Promise.all([to(r.card), tween(S, 'veil', 1, .7, easeIO)]); },
+      run: function () { S.act = ''; say(r.done, 'ok'); return wait(r.wait || 1900); },
+      demoTray: function () { if (DEMO_FN) DEMO_FN(); }
+    };
+    r.cfg.next = function (k) { o.guide = r.next(k); };
+    o.tray = dropTray(r.cfg);
+    return o;
+  }
+
+  // O01 — 장치 이름 8개를 1~8번 칸에 순서대로(책 「장치 이름이 적힌 종이를 순서대로 나열」)
+  var NAMES1 = DEVS.map(function (d) { return d[0]; });
+  var HINT1 = ['굴뚝 가스를 맨 먼저 받는 관', '먼지를 먼저 걸러 내는 장치', '가스 길을 고르는 밸브', '배관 속 공기를 먼저 바꿔 주는 병', '시료 가스를 액에 붙잡는 병', '수분을 없애는 장치', '가스를 끌어당기는 장치', '가스의 총량을 재는 마지막 장치'];
+  var OK1 = ['채취관 — 굴뚝 가스를 받아들여요', '여과재 — 입자상 물질을 걸러요', '삼방콕 — 흡수병·바이패스병 길을 골라요', '바이패스병 — 배관 공기를 시료로 바꿔요',
+    '흡수병 — 오염 가스를 액에 붙잡아요', '가스건조탑 — 수분과 잔류 가스를 없애요', '흡인펌프 — 가스를 끌어당겨요', '가스미터 — 총 가스량을 재요'];
+  var ST1 = trayStep({
+    id: 'O01', n: 1, name: '연결 순서', card: 0,
+    guide0: '굴뚝에서 멀어지는 쪽으로\n장치를 1번 칸부터 놓아요',
+    next: function (k) { return (k + 1) + '번 칸에 놓아요'; },
+    done: '굴뚝에서 멀어지는 쪽으로\n차례대로 이어요.',
+    cfg: {
+      slots: NAMES1.map(function (nm, i) { return { key: 'a' + (i + 1), accept: nm, name: (i + 1) + '번' }; }),
+      chips: ['가스건조탑', '여과재', '흡인펌프', '채취관', '흡수병', '가스미터', '삼방콕', '바이패스병'],
+      wrong: function (label, k) { return label + eun(label) + ' ' + (NAMES1.indexOf(label) + 1) + '번 칸이에요.\n지금은 ' + (k + 1) + '번 칸: ' + HINT1[k]; },
+      ok: function (k) { return OK1[k]; }
+    }
+  });
+
+  // O06·O07 — 가스별 흡수액·바이패스액을 칸에(책 「흡수액과 바이패스액은 물질 이름과 농도까지」)
+  function liquidStep(id, n, card, gases, accepts, own, chips, done, wait_) {
+    var desc = [gases[0] + ' 흡수액', gases[0] + ' 바이패스액', gases[1] + ' 흡수액', gases[1] + ' 바이패스액'], pre = id === 'O06' ? 'b' : 'c';
+    return trayStep({
+      id: id, n: n, name: gases[0] + ' · ' + gases[1], card: card,
+      guide0: gases[0] + '·' + gases[1] + '의 액을\n칸에 순서대로 놓아요',
+      next: function (k) { return desc[k] + ' 칸에 놓아요'; },
+      done: done, wait: wait_,
+      cfg: {
+        slots: accepts.map(function (a, i) { return { key: pre + i, accept: a, name: desc[i] }; }),
+        chips: chips,
+        wrong: function (label, k) { return label + eun(label) + ' ' + own[label] + '이에요.\n지금은 ' + desc[k] + ' 칸이에요.'; },
+        ok: function (k) { return desc[k] + '은 ' + accepts[k]; }
+      }
+    });
+  }
+  var ST6 = liquidStep('O06', 6, 5, ['암모니아', '염화수소'], ['붕산용액 0.5%', '황산용액 10%', '수산화나트륨 0.1N', '수산화나트륨 20%'],
+    { '붕산용액 0.5%': '암모니아 흡수액', '황산용액 10%': '암모니아 바이패스액', '수산화나트륨 0.1N': '염화수소 흡수액', '수산화나트륨 20%': '염화수소 바이패스액' },
+    ['수산화나트륨 20%', '붕산용액 0.5%', '수산화나트륨 0.1N', '황산용액 10%'], '암모니아는 붕산에 잡고\n바이패스병은 황산이에요.', 1900);
+  var ST7 = liquidStep('O07', 7, 6, ['황산화물', '황화수소'], ['과산화수소수 1+9', '과산화수소수 1+9', '아연아민착염용액', '수산화나트륨 20%'],
+    { '과산화수소수 1+9': '황산화물 흡수액·바이패스액', '아연아민착염용액': '황화수소 흡수액', '수산화나트륨 20%': '황화수소 바이패스액' },
+    ['아연아민착염용액', '과산화수소수 1+9', '수산화나트륨 20%', '과산화수소수 1+9'], '황산화물은 과산화수소수,\n황화수소는 아연아민착염용액이에요.', 2100);
+
+  var STEPS = [ST1].concat(RULES.map(step), [ST6, ST7]);
+
+  // ───────────────────────────── 카메라 상자
+  var CAMS = {
+    wide: [-60, 40, 1600, 815],       // 여는·끝 화면: 왼쪽 위 제목까지
+    talk: [160, 460, 780, 740],       // 평가위원·수험자·테이블(도식판은 화면 밖)
+    card: [884, 96, 1496, 654]        // 도식 카드
+  };
 
   // ───────────────────────────── 등록
   MG.scene({
     id: 'oral',
     part: 6,
-    docTitle: '대기시료채취 구술평가 모션그래픽',
-    brand: '실기 구술 · ⑥ 대기시료 채취',
-    label: '대기시료채취장치 구술평가 장면',
+    docTitle: '대기시료 구성평가 모션그래픽',
+    brand: '실기 · ⑥ 대기시료 구성평가',
+    label: '대기시료 구성평가 장면',
     defs: DEFS_ALL,
     svg: SVG,
-    cams: {
-      wide: [-60, 40, 1600, 815],       // 여는·끝 화면: 왼쪽 위 제목까지
-      talk: [160, 460, 780, 740],       // 평가위원·수험자·테이블(도식판은 화면 밖)
-      card: [884, 96, 1496, 654]        // 도식 카드
-    },
+    cams: CAMS,
     home: 'wide',
-    title: { x: 60, y: 168, h: '⑥ 대기시료 채취 구술평가', sub: '채취장치 순서·역할·흡수액 답하기' },
+    title: { x: 60, y: 168, h: '⑥ 대기시료 구성평가', sub: '등번호를 부르면 나가서 · 장치 순서와 흡수액을 놓아요' },
     done: {
-      label: '구술평가 완료',
+      label: '구성평가 완료',
       sub: function (miss) { return '실수 ' + miss + '번 · 대기시료 문항 7개'; },
       say: function (miss) { return miss ? '잘했어요. 틀린 부분은\n카드로 다시 확인해 봐요.' : '한 번도 틀리지 않았어요.\n채취장치 순서가 머리에 남았어요.'; }
     },
@@ -635,7 +730,7 @@
     outro: function () { tween(S, 'ask', 0, .4); tween(S, 'veil', 0, .8); return camTo('wide', 1.6); },
     inspect: function () {
       return {
-        card: r2(S.card), veil: r2(S.veil),
+        card: r2(S.card), veil: r2(S.veil), placed: PLACED, act: S.act,
         // 검사용: 단계별 정답 자리(1부터) — 화면에는 쓰지 않는다
         ans: STEPS.map(function (s) { var k = 0; s.ch.forEach(function (c, j) { if (c.ok) k = j + 1; }); return k; })
       };

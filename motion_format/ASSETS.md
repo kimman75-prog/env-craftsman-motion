@@ -20,7 +20,7 @@
 | 3 번호표·대기 | `js/scenes/waiting.js` | `css/engine.css` | 없음 | 감독위원·수험자·비번호·등번호 (코드) |
 | 4 물 받기 | `js/scenes/sampling.js` | `css/scenes/sampling.css` | 없음 | 물통·사이펀·BOD병·손 (코드) |
 | 5 시약 넣기 | `js/scenes/reagent.js` | `css/scenes/reagent.css` | **손 그림 5장 + `pf_poses.json`** | 손에 든 필러·피펫은 사진, 병·꽂이·글자는 코드 |
-| 6 구술평가 | `js/scenes/oral.js` | `css/scenes/oral.css` | 없음 | 면접관·테이블·수험자 + 대기시료채취장치 도식 카드 7장 (전부 코드) |
+| 6 구성평가 | `js/scenes/oral.js` | `css/scenes/oral.css` | 없음 | 면접관·테이블·수험자 + 대기시료채취장치 도식 카드 7장 (전부 코드) |
 | 7 황산 넣기 | `js/scenes/sulfuric.js` | `css/scenes/sulfuric.css` | **`pf_s.png` · `pf_e.png`** (②와 같은 두 장) · **`hand_grip.png`** (실린더를 쥔 손 · BOD병을 쥔 두 손) | 황산병·BOD병·메스실린더·삼각플라스크는 코드, 필러를 쥔 손·실린더와 BOD병을 쥔 손은 그림 |
 | 8 적정 | `js/scenes/titration.js` | `css/scenes/titration.css` | **`hand_cock.png`** (코크를 집는 손) · **`hand_grip.png`** (전분 점적병을 쥔 손) | 뷰렛·코크·삼각플라스크·전분 점적병은 코드, 손 2개는 그림 |
 | 9 보고서 | `js/scenes/report.js` | `css/scenes/report.css` | 없음 | 보고서 용지·기록 칸·계산식·확인 도장 (전부 코드) |

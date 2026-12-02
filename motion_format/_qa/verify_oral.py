@@ -20,7 +20,11 @@ INDEX = (ROOT / 'motion_format' / 'index.html').as_uri()
 SHOTS = WS / 'downloads' / 'env-craftsman-part6-preview'   # 확인 캡처는 저장소 밖에 둔다
 SIZES = [(1440, 900), (1024, 768), (768, 1024), (390, 844)]
 STEPS = ['O01', 'O02', 'O03', 'O04', 'O05', 'O06', 'O07']
-DONE_LABEL = '구술평가 완료'
+DONE_LABEL = '구성평가 완료'
+# 끌어놓기 단계(보기 대신 아래 판에 항목 칩): 칸에 놓는 정답 순서
+TRAY_SEQ = {'O01': ['채취관', '여과재', '삼방콕', '바이패스병', '흡수병', '가스건조탑', '흡인펌프', '가스미터'],
+            'O06': ['붕산용액 0.5%', '황산용액 10%', '수산화나트륨 0.1N', '수산화나트륨 20%'],
+            'O07': ['과산화수소수 1+9', '과산화수소수 1+9', '아연아민착염용액', '수산화나트륨 20%']}
 rows = []
 
 
@@ -64,7 +68,9 @@ def main(shots, section, sizes):
     if shots:
         SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        import glob, os
+        exe = [x for x in glob.glob(os.path.join(os.environ['LOCALAPPDATA'], 'ms-playwright', '**', '*.exe'), recursive=True) if 'headless' in os.path.basename(x).lower()][0]
+        b = p.chromium.launch(executable_path=exe)
 
         # ── 1) 해상도별: 무스크롤 · 콘솔 0 · 시연 완주
         for (w, h) in ([] if section not in ('sizes', 'all') else sizes):
@@ -106,10 +112,16 @@ def main(shots, section, sizes):
             pg.wait_for_timeout(500)          # 안내 자막이 뜬 뒤에 읽는다
             guide = pg.evaluate("document.getElementById('capT').textContent")
             n = pg.evaluate("document.querySelectorAll('#choices .ch').length")
+            tray = pg.evaluate("!!document.querySelector('#choices .o-tray')")
             ans = pg.evaluate('window.__mg.state().ans')[STEPS.index(sid)]
             wrong_k = 1 if ans != 1 else 2
             # ── 오답: 실수 +1 · 빨간 자막 · 단계 유지 · 안내 복귀
-            pg.click(f'#choices .ch:nth-child({wrong_k})')
+            if tray:   # 끌어놓기: 첫 칸에 맞지 않는 항목을 짧게 눌러 놓아 본다
+                seq = TRAY_SEQ[sid]
+                bad = next(l for l in pg.evaluate("[...document.querySelectorAll('#choices .o-chip')].map(c => c.dataset.n)") if l != seq[0])
+                pg.click(f'#choices .o-chip[data-n="{bad}"]')
+            else:
+                pg.click(f'#choices .ch:nth-child({wrong_k})')
             pg.wait_for_timeout(500)
             st = state(pg)
             cap = pg.evaluate("({t: document.getElementById('capT').textContent, c: document.getElementById('capT').className})")
@@ -123,7 +135,11 @@ def main(shots, section, sizes):
             rec(f'[오답] {sid} 안내 자막 복귀', back.strip() == guide.strip(),
                 {'back': back.strip()[:22], 'guide': guide.strip()[:22]})
             # ── 정답: 다음 단계로
-            pg.click(f'#choices .ch:nth-child({ans})')
+            if tray:   # 끌어놓기: 정답 순서대로 칸마다 놓는다(짧게 누름 = 지금 칸에 놓기)
+                for lab in TRAY_SEQ[sid]:
+                    pg.click(f'#choices .o-chip:not(.gone)[data-n="{lab}"] >> nth=0'); pg.wait_for_timeout(450)
+            else:
+                pg.click(f'#choices .ch:nth-child({ans})')
             advanced = False
             try:
                 pg.wait_for_function("(s) => window.__mg.state().id !== s", arg=sid, timeout=9000)

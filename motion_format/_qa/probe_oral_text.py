@@ -6,7 +6,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 URL = (HERE.parent / 'index.html').as_uri()
 LIM = float(sys.argv[1]) if len(sys.argv) > 1 else 10
 VIEWS = [('모니터 가로 1600x900', 1600, 900), ('모니터 1280x800', 1280, 800), ('태블릿 768x1024', 768, 1024), ('폰 세로 390x844', 390, 844), ('폰 가로 844x390', 844, 390)]
-READY = "() => window.__mg && !window.__mg.state().busy && document.querySelectorAll('#choices .ch').length === 3"
+READY = "() => window.__mg && !window.__mg.state().busy && (document.querySelectorAll('#choices .ch').length === 3 || document.querySelector('#choices .o-tray'))"
 JS = """(i) => {
   const card = document.getElementById('oC' + i); if (!card) return null;
   const cr = card.getBoundingClientRect(), vis = c => { const r = c.getBoundingClientRect(); return r;};
@@ -48,8 +48,10 @@ with sync_playwright() as p:
         for k in range(1, 8):
             sid = 'O0%d' % k
             pg.goto(URL + '?scene=oral&step=' + sid); pg.wait_for_function(READY, timeout=30000); pg.wait_for_timeout(1700)
-            if sid == 'O01':   # 첫 문항은 정답(둘째 보기)을 골라야 카드가 화면으로 들어온다
-                pg.locator('#choices .ch').nth(1).click(); pg.wait_for_timeout(3600)
+            if sid == 'O01':   # 칸을 다 채운 모습(장치 이름이 모두 나온 상태)으로 잰다
+                for nm in ['채취관', '여과재', '삼방콕', '바이패스병', '흡수병', '가스건조탑', '흡인펌프', '가스미터']:
+                    pg.locator('#choices .o-chip:visible', has_text=nm).first.click(); pg.wait_for_timeout(420)
+                pg.wait_for_timeout(500)
             o = pg.evaluate(JS, k - 1)
             if not o: say(' ', sid, '카드 없음'); continue
             say('  %s 글자 %2d개 · 가장 작은 %.1fpx · 작은 글자 %d · 가려짐 %d · 보기 줄 %s · 넘침 %s/%s' % (sid, o['texts'], o['minpx'], len(o['small']), len(o['hidden']), o['choiceLines'], o['scrollH'], o['scrollW']))

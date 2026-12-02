@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 구술평가 — 고칠 방향 비교(항목마다 4가지)</title>
+<style>
+:root{--ink:#34374e;--sub:#5b5f78;--acc:#4f57a8;--line:#e0e3f3;--soft:#f4f5fd;--ok:#2c7a5b;--bad:#c0505a}
+*{box-sizing:border-box}body{margin:0;background:#f7f8fd;color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif}
+header{padding:22px 28px 6px}h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:var(--sub)}
+section{margin:22px 28px 34px}h2{font-size:19px;margin:0 0 4px}h2 small{font-weight:500;color:var(--sub);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;align-items:flex-start}
+.opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 14px 16px;width:420px}
+.opt h3{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#eef0fb;color:var(--acc);font-weight:800;font-size:14px}
+.opt p{margin:2px 0 8px;color:var(--sub);font-size:13.5px}.tag{font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:9px;background:#eef0fb;color:var(--acc);margin-left:auto}
+.tag.rec{background:#e5f2ea;color:var(--ok)}.tag.no{background:#fbeaec;color:var(--bad)}
+img.ph{width:390px;max-width:100%;display:block;border:1px solid var(--line);border-radius:10px;margin-top:8px;background:#fff}
+.mock{border:2px dashed #c9cdec;border-radius:12px;background:#fbfbfe;padding:10px;margin-top:8px;font-size:14px}
+.land{width:100%;aspect-ratio:844/390;border:3px solid #34374e;border-radius:14px;background:#fff;position:relative;overflow:hidden;margin-top:8px}
+.land div{position:absolute;border-radius:7px;font-size:11.5px;display:grid;place-items:center;text-align:center;color:var(--ink);line-height:1.25}
+.card{background:#eef0fb;border:1.5px solid #c9cdec}.q{background:#fff;border:1.5px solid #c9cdec}.ch{background:#f4f5fd;border:1.5px solid #c9cdec}.gray{background:#eee;color:#999!important}
+.ls{margin:0;padding-left:0;list-style:none}.ls li{display:flex;gap:10px;align-items:center;padding:5px 8px;margin:4px 0;background:#f7f8fd;border:1.5px solid var(--line);border-radius:10px;font-size:17px;font-weight:700}
+.ls li b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#eef0fb;color:var(--acc);font-size:13px}
+table.g{width:100%;border-collapse:separate;border-spacing:5px;font-size:16px;font-weight:700}table.g td{background:#f2f7fb;border:1.5px solid #c3d8e8;border-radius:10px;padding:6px 8px}table.g td:first-child{background:var(--soft);border-color:var(--line);text-align:center}table.g td:last-child{background:#f6faf7;border-color:#c9e2d6}
+.chip{display:inline-block;background:#eef0fb;color:var(--acc);font-weight:800;padding:2px 10px;border-radius:10px;font-size:13px}
+.hd{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}.hd b{font-size:16px}.hd span{color:var(--sub);font-size:12.5px}
+.say{background:#fff;border:2px solid #c9cdec;border-radius:14px;padding:8px 12px;font-weight:700;font-size:15.5px;position:relative}
+.good li{margin:2px 0}.pro{color:var(--ok);font-weight:700}.con{color:var(--bad);font-weight:700}
+</style></head><body>
+<header><h1>6 구술평가 — 고칠 방향 비교</h1><p>항목마다 제가 고칠 수 있는 방향을 4가지씩 만들었습니다. 번호만 알려 주세요(예: 「1-3, 2-2, 3-2, 4-1, 5-1」). 1-1~1-3은 실제 장면 사진, 나머지는 모양을 보여 주는 그림입니다.</p></header>
+
+<section><h2>1. 폰 세로에서 카드 글자가 작음 <small>— 지금은 약 10px (번호는 8.8px)</small></h2>
+<div class="row">
+ <div class="opt"><h3><span class="n">1</span>지금 그대로<span class="tag">≈10px</span></h3><p>판 테두리까지 다 보이는 모양.</p><img class="ph" src="phone_now_O01.png"><img class="ph" src="phone_now_O06.png"></div>
+ <div class="opt"><h3><span class="n">2</span>양옆 테두리를 잘라 꽉 채움<span class="tag rec">≈11px</span></h3><p>그림은 그대로, 카메라만 카드 안쪽에 맞춤. 가장 안전.</p><img class="ph" src="phone_full_O01.png"><img class="ph" src="phone_full_O06.png"></div>
+ <div class="opt"><h3><span class="n">3</span>꽉 채움 + 글자 12% 키움<span class="tag rec">≈13px</span></h3><p>가장 잘 읽힘. 대신 일부 글자가 아이콘에 살짝 겹침(손봐야 함).</p><img class="ph" src="phone_big_O01.png"><img class="ph" src="phone_big_O06.png"></div>
+ <div class="opt"><h3><span class="n">4</span>폰 전용 큰 글자 목록<span class="tag">≈16px</span></h3><p>폰에서만 그림 대신 큰 글자 목록·표. 읽기는 제일 쉽지만 도식 그림이 사라짐.</p>
+  <div class="mock"><span class="chip">Q1</span> <b>연결 순서</b> <small style="color:#5b5f78">굴뚝에서 멀어지는 방향</small>
+   <ol class="ls" style="margin-top:6px"><li><b>1</b>채취관</li><li><b>2</b>여과재</li><li><b>3</b>삼방콕</li><li><b>4</b>바이패스병</li><li><b>5</b>흡수병</li><li><b>6</b>가스건조탑</li><li><b>7</b>흡인펌프</li><li><b>8</b>가스미터</li></ol></div>
+  <div class="mock"><span class="chip">Q6</span> <b>암모니아 · 염화수소</b>
+   <table class="g"><tr><td></td><td style="text-align:center">흡수병</td><td style="text-align:center">바이패스병</td></tr><tr><td>암모니아</td><td>붕산용액 0.5%</td><td>황산용액 10%</td></tr><tr><td>염화수소</td><td>수산화나트륨 0.1N</td><td>수산화나트륨 20%</td></tr></table></div></div>
+</div></section>
+
+<section><h2>2. 폰 가로(844×390)에서 글자가 3~4px <small>— 지금은 지원하지 않는 화면</small></h2>
+<div class="row">
+ <div class="opt"><h3><span class="n">1</span>세로로 돌려 달라는 안내<span class="tag rec">가장 쉬움</span></h3><p>가로로 들면 안내 한 장. 세로에서만 풀이.</p>
+  <div class="land"><div style="inset:0;font-size:20px;font-weight:800;background:#f4f5fd">📱 폰을 세로로 돌려 주세요<br><span style="font-size:13px;font-weight:500;color:#5b5f78">카드가 크게 보여요</span></div></div></div>
+ <div class="opt"><h3><span class="n">2</span>좌우로 나누기<span class="tag rec">읽기 좋음</span></h3><p>왼쪽에 카드(큰 글자), 오른쪽에 문제·보기. 폰 가로 전용 배치.</p>
+  <div class="land"><div class="card" style="left:2%;top:4%;width:56%;height:92%">카드 도식<br>(큰 글자 ≈12px)</div><div class="q" style="left:60%;top:4%;width:38%;height:24%">문제</div><div class="ch" style="left:60%;top:32%;width:38%;height:19%">보기 1</div><div class="ch" style="left:60%;top:54%;width:38%;height:19%">보기 2</div><div class="ch" style="left:60%;top:76%;width:38%;height:19%">보기 3</div></div></div>
+ <div class="opt"><h3><span class="n">3</span>보기를 접어 카드를 크게<span class="tag">손이 한 번 더 감</span></h3><p>카드를 크게 보여 주고 「답하기」를 누르면 보기가 올라옴.</p>
+  <div class="land"><div class="card" style="left:3%;top:4%;width:94%;height:70%">카드 도식 (크게)</div><div class="ch" style="left:25%;top:80%;width:50%;height:16%;font-weight:800">답하기 ▲</div></div></div>
+ <div class="opt"><h3><span class="n">4</span>지금 그대로<span class="tag no">3~4px</span></h3><p>가로에서 카드 글자가 거의 안 보임. 권하지 않음.</p>
+  <div class="land"><div class="card" style="left:30%;top:6%;width:40%;height:46%;font-size:5px">카드 (글자 3px)</div><div class="gray" style="left:2%;top:58%;width:96%;height:36%;font-size:9px">문제·보기 3개가 아래를 다 차지</div></div></div>
+</div></section>
+
+<section><h2>3. 이름이 책과 다름 <small>— 책은 「대기시료채취장치 구성평가」, 지금 메뉴는 「구술평가」</small></h2>
+<div class="row">
+ <div class="opt"><h3><span class="n">1</span>구술평가 (지금)</h3><p>부장님이 쓰시던 이름 그대로.</p><div class="hd"><span class="chip">⑥</span><b>구술평가</b><span>실기 구술 · ⑥ 대기시료 채취</span></div></div>
+ <div class="opt"><h3><span class="n">2</span>구성평가<span class="tag rec">책과 같음</span></h3><p>책 용어로 통일. 메뉴·제목·진행 막대·README까지.</p><div class="hd"><span class="chip">⑥</span><b>구성평가</b><span>실기 구성평가 · ⑥ 대기시료 채취</span></div></div>
+ <div class="opt"><h3><span class="n">3</span>대기시료채취장치 구성평가</h3><p>무엇을 평가하는지까지 이름에. 메뉴 칸에는 길어 줄여 씀.</p><div class="hd"><span class="chip">⑥</span><b>채취장치 구성평가</b><span>대기시료채취장치 구성평가</span></div></div>
+ <div class="opt"><h3><span class="n">4</span>둘 다 적기</h3><p>이름은 책대로, 괄호에 익숙한 말.</p><div class="hd"><span class="chip">⑥</span><b>구성평가 (구술)</b><span>실기 구성평가 · 감독위원 앞에서</span></div></div>
+</div></section>
+
+<section><h2>4. 시험 개요 넣기 <small>— 책: 「작업형 시험 도중, 감독위원이 등번호를 호명하면 나가서 평가」· 「답안은 검정색 필기구」</small></h2>
+<div class="row">
+ <div class="opt"><h3><span class="n">1</span>시작 화면에 한 줄<span class="tag rec">가장 가벼움</span></h3><p>시작 화면 부제에만 추가. 새 화면 없음.</p><div class="mock"><b style="font-size:17px">⑥ 대기시료 채취 구술평가</b><br><span style="color:#5b5f78">감독위원이 등번호를 부르면 나가서 평가를 받아요</span></div></div>
+ <div class="opt"><h3><span class="n">2</span>맨 앞에 개요 카드 한 장</h3><p>Q0: 출제되는 두 가지를 먼저 보여 줌.</p><div class="mock"><span class="chip">시험 개요</span><br><b>출제는 두 가지</b><ol style="margin:4px 0 0 18px;padding:0"><li>장치 <b>연결 순서</b></li><li><b>흡수액·바이패스액</b></li></ol><span style="color:#5b5f78;font-size:13px">작업형 시험 도중에 진행돼요</span></div></div>
+ <div class="opt"><h3><span class="n">3</span>평가위원 말풍선 상황극</h3><p>시작할 때 「12번 수험자, 나오세요」 → 수험자가 일어남. 분위기는 가장 좋음.</p><div class="mock"><div class="say">“12번 수험자, 나오세요.”</div><div style="text-align:center;color:#5b5f78;margin-top:6px">🧍 12 → 평가 책상 앞으로</div></div></div>
+ <div class="opt"><h3><span class="n">4</span>마지막에 답안 요령 카드</h3><p>7문항 뒤 「답안은 이렇게 써요」 한 장.</p><div class="mock"><span class="chip">마무리</span><br><b>답안은 검정색 필기구로</b><ul class="good" style="margin:4px 0 0 16px;padding:0"><li>연결 순서는 괄호 안에 차례대로</li><li>흡수액은 물질 이름과 농도까지</li></ul></div></div>
+</div></section>
+
+<section><h2>5. 구글드라이브에 완성본 올리기 <small>— 지금은 GitHub Pages 링크로 볼 수 있음</small></h2>
+<div class="row">
+ <div class="opt"><h3><span class="n">1</span>파일 하나짜리 HTML<span class="tag rec">추천</span></h3><p>JS·CSS·그림을 안에 다 넣은 파일 1개(≈10~15MB). 내려받아 더블클릭하면 오프라인에서 1~9번이 돎.</p><p><span class="pro">좋은 점</span> 건네기 쉬움 · <span class="con">아쉬운 점</span> 고칠 때마다 다시 만들어 올려야 함, 드라이브 미리보기는 안 돌아감</p></div>
+ <div class="opt"><h3><span class="n">2</span>압축 파일(zip) 하나<span class="tag">원본 구조 유지</span></h3><p>폴더 그대로 묶음. 풀어서 index.html 을 열면 됨.</p><p><span class="pro">좋은 점</span> 코드를 고칠 수 있음 · <span class="con">아쉬운 점</span> 받는 사람이 풀어야 함</p></div>
+ <div class="opt"><h3><span class="n">3</span>링크 문서 한 장<span class="tag rec">토큰 최소</span></h3><p>드라이브에 「환경기능사 실험 모션그래픽」 폴더를 만들고 안내 문서(웹 주소·사용법)만 둠.</p><p><span class="pro">좋은 점</span> 늘 최신 · <span class="con">아쉬운 점</span> 인터넷이 있어야 함</p></div>
+ <div class="opt"><h3><span class="n">4</span>폴더 통째로 복사</h3><p>파일 200여 개를 구조 그대로 드라이브에 보관.</p><p><span class="pro">좋은 점</span> 백업용 · <span class="con">아쉬운 점</span> 드라이브에서 바로 못 엶, 올리는 데 시간·수고가 가장 큼</p></div>
+</div></section>
+</body></html>

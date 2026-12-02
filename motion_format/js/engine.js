@@ -104,6 +104,7 @@
   }
   function showChoices(step) {
     chBox.innerHTML = '';
+    if (step.tray) { step.tray(chBox, trayApi); return; }   // 보기 대신 장면이 아래 띠를 직접 그리는 단계(끌어놓기 등) — 장면이 trayApi 로 맞음·틀림·끝남을 알린다
     step.ch.forEach(function (c, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ch';
@@ -168,8 +169,29 @@
     st.run().then(function () { if (my === runId) go(idx + 1); });
   }
 
+  /** 보기 대신 장면이 아래 띠를 그리는 단계(step.tray)가 쓰는 신호: bad = 틀림(실수+1) · info = 안내(실수 아님) · ok = 맞음 안내 · done = 단계 끝(run 뒤 다음 단계) */
+  var trayApi = {
+    bad: function (msg) {
+      miss++; $('miss').textContent = '실수 ' + miss;
+      $('miss').classList.remove('bump'); void $('miss').offsetWidth; $('miss').classList.add('bump');
+      say(msg, 'bad'); guideBack();
+    },
+    info: function (msg) { say(msg); guideBack(); },
+    ok: function (msg) { say(msg, 'ok'); guideBack(); },
+    done: function () {
+      if (busy || idx < 0 || idx >= STEPS.length) return;
+      busy = true; var my = runId, st = STEPS[idx];
+      clearTimeout(backT); capT.classList.add('dim');
+      st.run().then(function () { if (my === runId) go(idx + 1); });
+    }
+  };
+
   function autoPick(my) {
     var st = STEPS[idx], k = -1;
+    if (st.tray) {   // 시연 보기: 장면이 스스로 해 보이는 함수(st.demoTray)를 부른다
+      wait(1700).then(function () { if (my === runId && demo && !busy && st.demoTray) st.demoTray(trayApi); });
+      return;
+    }
     st.ch.forEach(function (c, j) { if (c.ok) k = j; });
     wait(1700).then(function () { return st.demoWait ? until(st.demoWait) : null; }).then(function () {
       if (my === runId && demo && !busy) pick(k);
