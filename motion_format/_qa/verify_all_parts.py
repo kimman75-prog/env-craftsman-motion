@@ -46,13 +46,15 @@ def main(demo_only=False):
             st = pg.evaluate('window.__mg.state()')
             cap = pg.evaluate("document.getElementById('capT').textContent").strip()
             ch = pg.evaluate("document.querySelectorAll('#choices .ch').length")
+            chips = pg.evaluate("document.querySelectorAll('#choices .o-chip').length")   # 6번 끌어놓기 단계는 보기 대신 아래 판의 칩
             if sid == 'intro':
                 rec(f'{part} 시작 화면 · 콘솔 0', not errs, errs[:2])
                 rec(f'{part} 시작 화면 · 단추 있음', pg.evaluate("document.querySelectorAll('#mstart .m-start').length") == 3, '')
                 continue
             rec(f'{part} {sid} · 콘솔 오류 0', not errs, errs[:2])
             rec(f'{part} {sid} · 무스크롤', sc['sh'] <= sc['ch'] and sc['sw'] <= sc['cw'], sc)
-            rec(f'{part} {sid} · 첫 단계·자막·보기', st['step'] == 0 and cap != '' and ch == 3, {'step': st['step'], 'cap': cap[:16], 'ch': ch})
+            rec(f'{part} {sid} · 첫 단계·자막·보기', st['step'] == 0 and cap != '' and (ch == 3 or chips >= 3),
+                {'step': st['step'], 'cap': cap[:16], 'ch': ch, 'chips': chips})
         for sid in ([] if SHOTS_ONLY else [d for d in DEMO if not ONLY or d in ONLY]):
             errs.clear()
             pg.goto(INDEX + '?scene=' + sid + '&demo=1')

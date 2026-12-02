@@ -37,6 +37,8 @@ def main():
     for p in sorted(REPO.rglob('*')):
         if p.is_file() and p.suffix.lower() in IMG_EXT and '.git' not in p.parts:
             rel = str(p.relative_to(REPO))
+            if '_qa' in p.parts:      # 검사용으로 찍은 화면(장면 그림이 아니다)
+                continue
             if rel not in listed:
                 problems.append('목록에 없는 그림: ' + rel)
 
