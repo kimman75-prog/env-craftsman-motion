@@ -105,9 +105,9 @@
       '<p class="m-kick">' + esc(SRC.item) + '</p><h1 class="m-h1">' + esc(SRC.title) + '</h1><p class="m-method">' + esc(SRC.method) + '</p><hr class="m-rule">' +
       '<div class="m-src"><b>출처</b>' + SRC.refs.map(function (r) { return '<p>' + esc(r) + '</p>'; }).join('') + '</div>' +
       '<div class="m-starts">' +
-      '<button class="m-btn m-start" type="button" data-act="full"><b>전체 진행</b><small>준비물부터 보고서까지 · 1–9</small></button>' +
-      '<button class="m-btn m-start" type="button" data-act="exp"' + (locked ? ' disabled' : '') + '><b class="m-ul">실험 진행</b><small>' + (locked ? lockMsg : '물 받기부터 보고서까지 · 4–9') + '</small></button>' +
-      '<button class="m-btn m-start" type="button" data-act="pick"' + (locked ? ' disabled' : '') + '><b>골라서 진행</b><small>' + (locked ? lockMsg : '원하는 파트만') + '</small></button>' +
+      '<button class="m-btn m-start" type="button" data-act="full"><b>전체 진행</b><small><span>준비물부터 보고서까지</span><span class="m-rg"> 1–9</span></small></button>' +
+      '<button class="m-btn m-start" type="button" data-act="exp"' + (locked ? ' disabled' : '') + '><b class="m-ul">실험 진행</b><small>' + (locked ? '<span>' + lockMsg + '</span>' : '<span>물 받기부터 보고서까지</span><span class="m-rg"> 4–9</span>') + '</small></button>' +
+      '<button class="m-btn m-start" type="button" data-act="pick"' + (locked ? ' disabled' : '') + '><b>골라서 진행</b><small>' + (locked ? '<span>' + lockMsg + '</span>' : '<span>원하는 파트만</span>') + '</small></button>' +
       '</div></section>';
     var st = document.createElement('div'); st.id = 'mstart'; st.innerHTML = h; stage.appendChild(st);
 

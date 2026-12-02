@@ -242,7 +242,8 @@ def main(shots, section, sizes):
                 widest = max([c['w'] for c in ch] or [0])
                 tallest = max([c['h'] for c in ch] or [0])
                 rec('[390x844] %s 무스크롤' % sid, scroll_ok(sc), sc)
-                rec('[390x844] %s 보기 줄바꿈(폭 ≥ 100 · 높이 ≤ 96)' % sid, widest >= 100 and tallest <= 96,
+                # 아래 띠를 장면이 직접 그리는 단계(6번 끌어놓기 tray)는 보기 단추가 없다 — 그때는 넘침만 본다
+                rec('[390x844] %s 보기 줄바꿈(폭 ≥ 100 · 높이 ≤ 96)' % sid, (not ch) or (widest >= 100 and tallest <= 96),
                     {'ch': ch, 'widest': widest, 'tallest': tallest})
                 rec('[390x844] %s 콘솔 오류 0' % sid, not errs, errs[:2])
             pg.close()

@@ -47,7 +47,9 @@ body.m-intro #mstart { display: flex; }
 .m-btn.m-start { flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 76px; padding: 8px 10px; white-space: nowrap; }
 .m-btn.m-start b { font-size: 19px; font-weight: 700; border-bottom: 2px solid transparent; line-height: 1.3; }
 .m-btn.m-start b.m-ul { border-bottom-color: var(--acc); }
-.m-btn.m-start small { font-size: 13.5px; font-weight: 400; color: var(--ink-3); }
+/* 부제는 두 조각(설명 + 범위) — 폭이 모자라면 범위만 다음 줄로 내려간다(폰) */
+.m-btn.m-start small { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; column-gap: .3em; font-size: 13.5px; font-weight: 400; line-height: 1.25; color: var(--ink-3); }
+.m-btn.m-start .m-rg::before { content: ' · '; white-space: pre; }
 .m-btn.m-start:disabled small { color: #8a8da3; }
 
 /* 박스 메뉴 */
@@ -87,3 +89,67 @@ body.m-open .m-acts { display: flex; }
 /* 높이가 모자라면 글자는 그대로, 내용을 줄인다(그림 축소 → 부제 숨김 → 안내 줄 숨김) */
 @media (max-height: 576px) { .m-tile .m-go small { display: none; } }
 @media (max-height: 516px) { .m-phead .m-menu-sub { display: none; } }
+
+/* ───────── 휴대폰 세로(≤820px): 시작 화면 제목 한 줄 · 단추 3개를 화면 안에 나란히
+   2026-12-02: 390×844 에서 제목이 두 줄로 접히고, 단추 3개(236px 고정 ×3 = 736px)가
+   화면(390px) 밖으로 나가 가운데 것만 보이던 문제를 고친다. 데스크톱(>820px)은 그대로. */
+@media (max-width: 820px) {
+  .m-hero { gap: 9px; padding: 8px 14px; }
+  .m-kick { font-size: 14px; }
+  /* 제목: 폰 폭에서 한 줄 — 글자 폭이 화면을 넘지 않게 폭에 맞춰 줄인다(줄바꿈 없음) */
+  .m-h1 { font-size: clamp(20px, 8vw, 34px); line-height: 1.3; white-space: nowrap; letter-spacing: -.02em; }
+  .m-method { font-size: 15px; line-height: 1.4; }
+  .m-rule { width: 96px; }
+  .m-src { font-size: 12.5px; line-height: 1.5; }
+  .m-src b { font-size: 10.5px; letter-spacing: .22em; }
+  /* 단추 3개: 고정 236px 대신 화면 폭을 셋으로 나눠 갖는다 */
+  .m-starts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; width: 100%; margin-top: 4px; }
+  .m-btn.m-start { min-height: 62px; padding: 6px 5px; gap: 2px; white-space: normal; }
+  .m-btn.m-start b { font-size: 15px; line-height: 1.25; }
+  .m-btn.m-start small { font-size: 11px; line-height: 1.25; word-break: keep-all; }
+  .m-btn.m-start .m-rg::before { content: none; }
+}
+/* 폰 폭: 단추 글자가 한 글자씩 쌓이지 않게 조금 더 줄인다 */
+@media (max-width: 420px) {
+  .m-hero { gap: 8px; padding: 6px 10px; }
+  .m-btn.m-start { min-height: 58px; padding: 5px 3px; }
+  .m-btn.m-start b { font-size: 14px; }
+  .m-btn.m-start small { font-size: 10px; }
+  /* 폰: 설명과 범위를 두 줄로 — 한 줄에 붙어 "보고서까지1–9" 처럼 읽히지 않게 */
+  .m-btn.m-start small { flex-direction: column; align-items: center; }
+}
+/* 높이가 낮은 폰(가로 화면·작은 세로): 제목·출처를 줄여 스크롤 없이 한 화면에 */
+@media (max-width: 820px) and (max-height: 680px) {
+  .m-hero { gap: 6px; }
+  .m-src { font-size: 11.5px; line-height: 1.45; }
+  .m-rule { width: 72px; }
+  .m-btn.m-start { min-height: 52px; }
+}
+
+/* ───────── 휴대폰: 박스 메뉴 — 2열 × 3행으로 넓혀 이름이 한 글자씩 쌓이지 않게, 아래 띠 단추는 두 줄로 */
+@media (max-width: 560px) {
+  #mmenu { padding: 10px 12px; }
+  .m-panel { padding: 12px 12px 12px; border-radius: 18px; }
+  .m-phead { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; margin-bottom: 8px; }
+  .m-phead > div { display: contents; }
+  .m-menu-title { grid-row: 1; grid-column: 1; align-self: center; font-size: 16px; }
+  .m-link { grid-row: 1; grid-column: 2; align-self: center; min-height: 36px; padding: 0 4px; font-size: 13px; white-space: nowrap; }
+  .m-menu-sub { grid-row: 2; grid-column: 1 / -1; font-size: 11.5px; line-height: 1.3; }
+  .m-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .m-tile { padding: 0 6px 6px; border-radius: 12px; }
+  .m-tile .m-chkw { width: 34px; height: 34px; }
+  .m-chk { width: 21px; height: 21px; border-radius: 6px; }
+  .m-chk:checked { background-size: 15px; }
+  .m-tile .m-ico { margin: 6px 0 2px; min-height: 26px; max-height: 58px; }
+  .m-tile .m-go { gap: 1px; }
+  .m-tile .m-nm { gap: 4px; }
+  .m-num { width: 21px; height: 21px; font-size: 11px; }
+  .m-go b { font-size: 14px; white-space: nowrap; }
+  .m-go small { font-size: 10.5px; line-height: 1.25; }
+  /* 메뉴가 열린 동안 아래 띠: 안내 한 줄 + 단추 두 줄(전체 선택·실험 진행 / 고른 것 진행) */
+  body.m-open #mbar { flex-wrap: wrap; gap: 4px; }
+  body.m-open .m-hint { flex: 1 1 100%; font-size: 13px; line-height: 1.25; }
+  body.m-open .m-acts { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-left: 0; }
+  body.m-open .m-acts .m-btn { min-height: 38px; font-size: 13px; padding: 0 8px; white-space: nowrap; }
+  body.m-open .m-acts [data-act="sel"] { grid-column: 1 / -1; }
+}

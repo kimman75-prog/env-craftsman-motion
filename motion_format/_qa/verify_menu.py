@@ -7,7 +7,17 @@ from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent
 URL = (HERE.parent / 'index.html').as_uri()
 HTML = (HERE.parent / 'index.html').read_text(encoding='utf-8')
-SIZES = [(1280, 800), (1024, 768), (1536, 730), (1366, 650), (1280, 600), (1024, 600)]
+
+
+def launch(p):
+    """브라우저 열기 — 윈도우(ms-playwright 의 exe)와 리눅스·맥(번들 크로미움) 모두."""
+    base = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'ms-playwright')
+    exe = [x for x in glob.glob(os.path.join(base, '**', '*.exe'), recursive=True)
+           if 'headless' in os.path.basename(x).lower() or os.path.basename(x).lower() == 'chrome.exe']
+    return p.chromium.launch(executable_path=exe[0]) if exe else p.chromium.launch()
+
+
+SIZES = [(1280, 800), (1024, 768), (1536, 730), (1366, 650), (1280, 600), (1024, 600), (390, 844), (360, 740)]
 KEY = 'lab2d_practice_done'
 errs = []
 res = []
@@ -45,6 +55,15 @@ JS_GEOM = """(sels0) => {
   return { bad, sx: document.documentElement.scrollWidth - W, sy: document.documentElement.scrollHeight - H, ico: [...document.querySelectorAll('.m-ico')].map(e => Math.round(e.getBoundingClientRect().height)) };
 }"""
 
+JS_LINES = """() => {
+  const h = document.querySelector('#mstart .m-h1'), cs = h ? getComputedStyle(h) : null;
+  const lh = cs ? parseFloat(cs.lineHeight) : 0;
+  const bs = [...document.querySelectorAll('.m-start')], W = innerWidth;
+  return {lines: lh ? Math.round(h.getBoundingClientRect().height / lh) : 0, ws: cs && cs.whiteSpace, btns: bs.length,
+          inside: bs.every(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.left >= -0.5 && r.right <= W + 0.5; }),
+          w: [...bs].map(b => Math.round(b.getBoundingClientRect().width))};
+}"""
+
 def navwait(pg, cond_js, timeout_s, step_ms=700):
     for _ in range(int(timeout_s * 1000 / step_ms)):
         try:
@@ -55,9 +74,7 @@ def navwait(pg, cond_js, timeout_s, step_ms=700):
     return False
 
 with sync_playwright() as p:
-    base = os.path.join(os.environ['LOCALAPPDATA'], 'ms-playwright')
-    exe = [x for x in glob.glob(os.path.join(base, '**', '*.exe'), recursive=True) if 'headless' in os.path.basename(x).lower() or os.path.basename(x).lower() == 'chrome.exe'][0]
-    b = p.chromium.launch(executable_path=exe)
+    b = launch(p)
     try:
         # 1) 6 크기 × (시작 화면[잠금] · 시작 화면[열림] · 메뉴 5 체크)
         for (w, h) in SIZES:
@@ -69,6 +86,8 @@ with sync_playwright() as p:
             pg.goto(URL + '?unlock'); pg.wait_for_timeout(900)
             g = pg.evaluate(JS_GEOM, ['.m-start', '.m-hero > *'])
             ok(f'{tag} 시작(열림) 스크롤0·겹침0', not g['bad'] and g['sx'] <= 0 and g['sy'] <= 0, g['bad'])
+            one = pg.evaluate(JS_LINES)
+            ok(f'{tag} 시작 제목 한 줄 · 단추 3개 화면 안', one['lines'] == 1 and one['btns'] == 3 and one['inside'], one)
             if (w, h) == (1280, 800): pg.screenshot(path=str(HERE / 'shot_menu_start_1280x800.png'))
             pg.click('.m-start[data-act=pick]'); pg.wait_for_timeout(400)
             pg.evaluate("""() => { document.querySelectorAll('.m-chk').forEach((c, i) => { if (i < 5) { c.disabled = false; c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } }); }""")
