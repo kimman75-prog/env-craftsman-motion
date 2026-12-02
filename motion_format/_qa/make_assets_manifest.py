@@ -155,7 +155,7 @@ def main():
                     'motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png',
                     'motion_format/img/hands/pf_d.png', 'motion_format/img/hands/pf_poses.json'],
          'note': '손에 든 필러는 grip2 그림, 피펫·병·꽂이는 코드 SVG'},
-        {'part': 6, 'name': '구성평가', 'scene': 'motion_format/js/scenes/oral.js', 'style': 'motion_format/css/scenes/oral.css', 'images': [], 'note': '면접관·테이블·원리 카드 전부 코드 SVG(그림 파일 0개)'},
+        {'part': 6, 'name': '실기 구성평가', 'scene': 'motion_format/js/scenes/oral.js', 'style': 'motion_format/css/scenes/oral.css', 'images': [], 'note': '면접관·테이블·원리 카드 전부 코드 SVG(그림 파일 0개)'},
         {'part': 7, 'name': '황산 넣기', 'scene': 'motion_format/js/scenes/sulfuric.js', 'style': 'motion_format/css/scenes/sulfuric.css',
          'images': ['motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png',
                     'motion_format/img/hands/hand_grip.png', 'motion_format/img/hands/hand_poses.json'],

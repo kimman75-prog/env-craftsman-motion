@@ -1170,9 +1170,9 @@
     done: {
       label: '시약 넣기 완료',
       sub: function (miss) { return '실수 ' + miss + '번 · 시약 두 가지 1 mL씩'; },
-      say: function (miss) { return miss ? '잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.' : '한 번도 틀리지 않았어요.\n다음은 6 구성평가예요.'; }
+      say: function (miss) { return miss ? '잘했어요. 틀린 동작은\n다시 하며 익혀 봐요.' : '한 번도 틀리지 않았어요.\n다음은 6 실기 구성평가예요.'; }
     },
-    next: { k: '⑥', t: '구성평가 · 다음 파트' },
+    next: { k: '⑥', t: '실기 구성평가 · 다음 파트' },
     steps: STEPS,
     mount: mount,
     fresh: fresh,

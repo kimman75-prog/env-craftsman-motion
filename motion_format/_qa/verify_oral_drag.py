@@ -34,17 +34,17 @@ with sync_playwright() as p:
         out.append('모두 놓음 → 놓인 %d' % st(pg)['placed'])
         pg.wait_for_timeout(1500); pg.screenshot(path=str(HERE / ('shot_oral_drag_%s_full.png' % name)))
         pg.wait_for_function("() => window.__mg.state().id === 'O02'", timeout=15000); out.append('다음 단계 → ' + st(pg)['id'])
-        for sid, nxt in (('O06', 'O07'), ('O07', 'end')):
+        for sid, nxt in (('O02', 'O03'), ('O03', 'end')):
             pg.goto(URL + '?scene=oral&step=' + sid); pg.wait_for_function(TRAY, timeout=30000); pg.wait_for_timeout(1600)
             names = [c.inner_text() for c in pg.locator('#choices .o-chip').all()]
-            ans = {'O06': ['붕산용액 0.5%', '황산용액 10%', '수산화나트륨 0.1N', '수산화나트륨 20%'], 'O07': ['과산화수소수 1+9', '과산화수소수 1+9', '아연아민착염용액', '수산화나트륨 20%']}[sid]
+            ans = {'O02': ['붕산용액 0.5%', '황산용액 10%', '수산화나트륨 0.1N', '수산화나트륨 20%'], 'O03': ['과산화수소수 1+9', '과산화수소수 1+9', '아연아민착염용액', '수산화나트륨 20%']}[sid]
             chip(pg, ans[2]).click(); pg.wait_for_timeout(300); m0 = st(pg)['miss']
-            for i, a in enumerate(ans[:2] if sid == 'O07' else ans):
-                drag(pg, a, ('b' if sid == 'O06' else 'c') + str(i))
-            if sid == 'O07':
+            for i, a in enumerate(ans[:2] if sid == 'O03' else ans):
+                drag(pg, a, ('b' if sid == 'O02' else 'c') + str(i))
+            if sid == 'O03':
                 for i in (2, 3): chip(pg, ans[i]).click(); pg.wait_for_timeout(450)
             out.append('%s 칩 %s → 틀린 항목 실수 %d · 놓인 %d' % (sid, names, m0, st(pg)['placed']))
-            if sid == 'O06': pg.screenshot(path=str(HERE / ('shot_oral_drag_%s_O06.png' % name)))
+            if sid == 'O02': pg.screenshot(path=str(HERE / ('shot_oral_drag_%s_O02.png' % name)))
             pg.wait_for_function("(n) => window.__mg.state().id === n", arg=nxt, timeout=15000); out.append('  → ' + st(pg)['id'])
         out.append('콘솔 오류 %d %s · 넘침 %s' % (len(errs), errs[:2], pg.evaluate('[document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth]')))
         print('\n'.join(out)); pg.close()

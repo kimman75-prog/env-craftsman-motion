@@ -45,7 +45,7 @@ with sync_playwright() as p:
         say('\n■', name)
         pg = b.new_page(viewport={'width': w, 'height': h})
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text)); pg.on('pageerror', lambda e: errs.append(str(e)))
-        for k in range(1, 8):
+        for k in range(1, 4):
             sid = 'O0%d' % k
             pg.goto(URL + '?scene=oral&step=' + sid); pg.wait_for_function(READY, timeout=30000); pg.wait_for_timeout(1700)
             if sid == 'O01':   # 칸을 다 채운 모습(장치 이름이 모두 나온 상태)으로 잰다
