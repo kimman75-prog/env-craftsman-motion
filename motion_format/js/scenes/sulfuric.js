@@ -154,7 +154,7 @@
     ' <g clip-path="url(#sCyClip)"><rect id="sCyLiq" x="1268" y="742" width="124" height="24" fill="url(#sgAmber)" opacity="0"/></g>',
     ' <g class="pop" style="--d:.15s">' + cylSVG() + '</g>',
     // 실린더를 쥔 손(기울여 부을 때) — 그림(img/hands/hand_grip.png)을 실린더 좌표계에 얹는다(기울면 함께 돈다)
-    ' <g id="sCyHand" opacity="0" filter="url(#fShS)"><g id="sCyHandTf">' + cyHandSVG() + '</g></g>',
+    ' <g id="sCyHand" opacity="0" filter="url(#fShS)"><g id="sCyHandTf">' + cyHandSVG() + '</g></g></g>',
 
     // ── 삼각플라스크(속)
     '<g clip-path="url(#sFlClip)"><rect id="sFlLiq" x="' + (FLX - 80) + '" y="' + (FLOOR - 4) + '" width="160" height="20" fill="url(#sgAmber)" opacity="0"/></g>',
@@ -337,7 +337,8 @@
     $('sDark').setAttribute('y', yTop); $('sDark').setAttribute('height', r1(788 - yTop)); $('sDark').style.opacity = r2(S.dark * S.turb);
     $('sInk').style.opacity = r2(S.ink * .8);
 
-    $('sStop').setAttribute('transform', 'translate(' + r1(S.stopX) + ' ' + r1(S.stopY) + ') rotate(' + r1(S.stopR * 180) + ' 1000 486) translate(1000 526) scale(1 ' + (1 - .06 * S.squash).toFixed(3) + ') translate(-1000 -526)');
+    // 열어 둔 마개는 병을 들거나 기울여도 바닥에 그대로 있다(병 묶음 안에 있으므로 병의 변환을 되돌린다)
+    $('sStop').setAttribute('transform', (S.seat ? '' : 'rotate(' + r1(-S.rot) + ' 1000 700) translate(' + r1(-S.bx) + ' ' + r1(-S.by) + ') ') + 'translate(' + r1(S.stopX) + ' ' + r1(S.stopY) + ') rotate(' + r1(S.stopR * 180) + ' 1000 486) translate(1000 526) scale(1 ' + (1 - .06 * S.squash).toFixed(3) + ') translate(-1000 -526)');
     $('sHoldL').setAttribute('transform', 'translate(' + r1(S.lh.x) + ' ' + r1(S.lh.y) + ') rotate(' + r1(S.lh.r) + ') scale(' + (-HOLD_S) + ' ' + HOLD_S + ')');
     $('sHold').style.opacity = r2(S.hold);
     $('sCyHand').style.opacity = r2(S.cyHand);
@@ -467,7 +468,7 @@
     P03: function () { opened(); },
     P04: function () { acidIn(); },
     P05: function () { dissolved(); },
-    P06: function () { dissolved(); put({ cylV: 200, wl: 660 }); }
+    P06: function () { dissolved(); put({ cylV: 200, wl: 660, stopX: STOP_X, stopY: 236, stopR: 1, seat: 0 }); }
   };
 
   // ───────────────────────────── 단계 표
@@ -566,7 +567,7 @@
       setup: SETUP.P05,
       run: function () {
         tween(S, 'line', 0, .5);
-        return Promise.all([tween(S, 'hold', 1, .45, easeOut), tween(S, 'by', -230, 1, easeIO), tween(S, 'bx', 132, 1, easeIO)])
+        return ACT.stopperOff().then(function () { return Promise.all([tween(S, 'hold', 1, .45, easeOut), tween(S, 'by', -230, 1, easeIO), tween(S, 'bx', 132, 1, easeIO)]); })
           .then(function () { return tween(S, 'rot', 80, 1.1, easeIO); })
           .then(function () {
             S.pourMode = 'bod'; S.pourTo = [1332, 484]; S.pour = 1;
