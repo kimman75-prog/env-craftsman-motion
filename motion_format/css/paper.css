@@ -1,0 +1,51 @@
+/* 펜 실습 노트(paper.html) — 짙은 실험대 위에 놓인 종이 한 장. 세로 태블릿이 기준 */
+:root { --desk: #2b2f5c; --desk2: #20234a; --ink: #23263a; --sub: #5b5f78; --acc: #4f57a8; --line: #d6d9f0; --hi: #ffd24a; --bar: 68px; }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--desk); color: var(--ink); font: 500 16px/1.5 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+button, a { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+#bar { position: fixed; inset: 0 0 auto; height: var(--bar); z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 10px; background: var(--desk2); color: #fff; }
+.grp { display: flex; gap: 2px; }
+#bar button { display: grid; justify-items: center; gap: 1px; min-width: 66px; height: 58px; padding: 6px 6px 4px; border: 0; border-radius: 12px; background: none; font-size: 13px; font-weight: 700; white-space: nowrap; color: #cfd3f2; }
+#bar svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#bar button.on { background: var(--hi); color: var(--ink); }
+#bar button:disabled { opacity: .35; }
+#more { position: fixed; top: calc(var(--bar) + 6px); right: 10px; z-index: 7; width: 250px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 14px 40px rgba(10, 12, 40, .4); display: grid; }
+#more > * { min-height: 50px; padding: 0 14px; border: 0; border-radius: 10px; background: none; text-align: left; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+#more > *:active { background: #eef0fb; }
+#more b { color: var(--acc); }
+#desk { position: fixed; inset: var(--bar) 0 0; overflow: auto; padding: 8px; overscroll-behavior: contain; }
+#sheet { position: relative; margin: auto; background: #fff; border-radius: 10px; box-shadow: 0 10px 34px rgba(8, 10, 34, .45); aspect-ratio: 1000 / 1320; }
+#sheet > svg, #ink { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#form { font-family: 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif; }
+#ink { touch-action: none; cursor: crosshair; transition: opacity .2s; }
+#model { pointer-events: none; opacity: 0; transition: opacity .2s; }
+#marks { display: none; }
+body.ans #model { opacity: 1; }
+body.ans #ink { opacity: .3; pointer-events: none; }
+body.ans #marks { display: block; }
+#marks button { position: absolute; width: 5.6%; aspect-ratio: 1; min-width: 40px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--acc); background: #fff; color: var(--acc); font-size: 22px; font-weight: 800; line-height: 1; padding: 0; display: grid; place-items: center; box-shadow: 0 3px 10px rgba(20, 24, 70, .2); }
+#marks button[data-v="1"] { background: #2c7a5b; border-color: #2c7a5b; color: #fff; }
+#marks button[data-v="2"] { background: #a8681c; border-color: #a8681c; color: #fff; }
+#marks button[data-v="3"] { background: #c0403f; border-color: #c0403f; color: #fff; }
+#note { position: fixed; left: 50%; bottom: 18px; z-index: 6; transform: translate(-50%, 20px); margin: 0; width: max-content; max-width: 92vw; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; text-align: center; opacity: 0; pointer-events: none; transition: .25s; }
+#note.on { opacity: 1; transform: translate(-50%, 0); }
+#q { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; padding: 16px; background: rgba(22, 25, 60, .78); overflow: auto; }
+.card { width: min(620px, 100%); padding: 30px 32px 28px; border-radius: 24px; background: #fff; }
+.card h1 { margin: 0 0 14px; font-size: clamp(26px, 5vw, 36px); line-height: 1.22; letter-spacing: -.02em; }
+.cols { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: center; }
+figure { margin: 0; border-radius: 18px; background: #eef0fb; }
+#bur { display: block; width: 100%; }
+dl { margin: 0; display: grid; gap: 0; }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1.5px solid var(--line); }
+dt { color: var(--sub); } dd { margin: 0; font-weight: 800; white-space: nowrap; }
+.tip { color: var(--sub); margin: 16px 0; }
+#qGo { width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: var(--acc); color: #fff; font-size: 20px; font-weight: 800; }
+@media (max-width: 600px) {
+  :root { --bar: 60px; }
+  #bar { padding: 0 4px; gap: 0; } #bar button { min-width: 0; width: 13.6vw; height: 54px; padding: 5px 0 3px; font-size: 11.5px; letter-spacing: -.04em; }
+  .card { padding: 22px 18px; } .cols { grid-template-columns: 130px 1fr; gap: 14px; } dl div { display: block; padding: 5px 0; } dt { font-size: 14px; }
+}
+@media (max-height: 700px) { .card { padding: 18px 24px; } #bur { max-height: 46vh; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

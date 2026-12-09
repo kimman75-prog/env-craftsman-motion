@@ -123,7 +123,7 @@
     var mm = document.createElement('section'); mm.id = 'mmenu'; mm.setAttribute('aria-label', '파트 선택'); mm.innerHTML = t; stage.appendChild(mm);
 
     var mb = document.createElement('div'); mb.id = 'mbar';
-    mb.innerHTML = '<span class="m-hint" id="mHint"></span><div class="m-acts">' +
+    mb.innerHTML = '<span class="m-hint" id="mHint"></span><a class="m-btn sm m-paper" href="paper.html">✎ 펜으로 써 보기</a><div class="m-acts">' +
       '<button class="m-btn sm" type="button" data-act="selall">전체 선택</button>' +
       '<button class="m-btn sm" type="button" data-act="exp">실험 진행(4–9)</button>' +
       '<button class="m-btn sm pri" type="button" data-act="sel" disabled>고른 것 진행(<span id="mCount">0</span>개)</button></div>';

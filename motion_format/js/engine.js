@@ -266,7 +266,14 @@
       if (to) b.addEventListener('click', function () { location.search = to; });
       if (fl && fl.auto) later(function () { hushed().then(function () { location.search = to; }); }, 2500); // 시연 보기 중: 끝 화면 2.5초 뒤 저절로 다음 장면(demo 주소 유지)
       chBox.appendChild(b);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add('in'); }); });
+      if (SC.extra) {   // 끝 화면에 하나 더 두는 단추(다른 페이지로)
+        var x = document.createElement('button');
+        x.type = 'button'; x.className = 'ch ch-one'; x.innerHTML = '<span class="ch-k"></span><span class="ch-t"></span>';
+        x.firstChild.textContent = SC.extra.k; x.lastChild.textContent = SC.extra.t;
+        x.addEventListener('click', function () { location.href = SC.extra.href; });
+        chBox.appendChild(x);
+      }
+      requestAnimationFrame(function () { requestAnimationFrame(function () { Array.prototype.forEach.call(chBox.children, function (c) { c.classList.add('in'); }); }); });
     });
   }
 

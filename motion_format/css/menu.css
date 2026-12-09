@@ -85,6 +85,8 @@ body.m-open #mmenu { display: flex; justify-content: center; }
 /* 메뉴가 열려 있는 동안 아래 띠에 진행 단추 고정 */
 .m-acts { display: none; gap: 10px; margin-left: auto; flex: 0 0 auto; }
 body.m-open .m-acts { display: flex; }
+.m-paper { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; color: var(--acc-d); text-decoration: none; }
+body.m-open .m-paper { display: none; }
 
 /* 높이가 모자라면 글자는 그대로, 내용을 줄인다(그림 축소 → 부제 숨김 → 안내 줄 숨김) */
 @media (max-height: 576px) { .m-tile .m-go small { display: none; } }

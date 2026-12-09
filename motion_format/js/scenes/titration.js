@@ -4,7 +4,7 @@
  *      7.2.5 BOD병의 용액 200 mL를 정확히 취하여 황색이 될 때까지 티오황산나트륨용액으로 적정한 다음,
  *            전분용액 1 mL를 넣어 용액을 청색으로 만든다. 이후 다시 티오황산나트륨용액으로
  *            용액이 청색에서 무색이 될 때까지 적정한다.
- *      8.1  DO(mg/L) = a × f × 0.2 × 1000 ÷ V₂   (a = 적정량 mL · f = 역가 · V₂ = 적정에 쓴 시료량 mL)
+ *      8.1  DO(mg/L) = a × f × (V₁/V₂) × 1000/(V₁ − R) × 0.2   (V₁ = 300 · V₂ = 200 · R = 2 mL → a 5.00 이면 5.03 mg/L)
  *      종말점: 한 번 무색이 되면 다시 청색이 나타나도 더 적정하지 않는다(과적정 방지).
  *  - 실기 순서(유저 지시): ① 비커를 받치고 코크를 잠근 채 0.025 N 티오황산나트륨 미량으로 1~2회 세척(코크 열어 비이커로 버림)
  *      ② 깔때기를 꽂고 코크를 잠근 채 0 눈금보다 조금 더 천천히 채우기 ③ 깔때기를 빼고 코크로 메니스커스를 0.0 mL 에(공기방울 확인)
@@ -267,10 +267,10 @@
     ' <rect x="672" y="508" width="76" height="28" rx="9" fill="#eef0fb"/>',
     ' <text x="710" y="528" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#4f57a8">적정 결과</text>',
     ' <text x="672" y="572" style="font-size:16px;font-weight:700;fill:#34374e">a = 5.00 mL</text>',
-    ' <text x="672" y="600" style="font-size:16px;font-weight:700;fill:#34374e">f = 1.00</text>',
-    ' <text x="672" y="628" style="font-size:16px;font-weight:700;fill:#34374e">V₂ = 200 mL</text>',
+    ' <text x="672" y="600" style="font-size:16px;font-weight:700;fill:#34374e">f = 1.00 · R = 2 mL</text>',
+    ' <text x="672" y="628" style="font-size:16px;font-weight:700;fill:#34374e">V₁ = 300 mL · V₂ = 200 mL</text>',
     ' <rect x="672" y="644" width="268" height="48" rx="12" fill="#eef0fb" stroke="#6e76c8" stroke-width="2"/>',
-    ' <text x="806" y="676" text-anchor="middle" style="font-size:25px;font-weight:800;fill:#4f57a8">DO = 5.0 mg/L</text>',
+    ' <text x="806" y="676" text-anchor="middle" style="font-size:25px;font-weight:800;fill:#4f57a8">DO = 5.03 mg/L</text>',
     '</g>',
 
     // ── 부르는 말
@@ -708,20 +708,20 @@
     },
     {
       id: 'T08', name: '결과 계산', cam: 'res',
-      guide: 'a = 5.0 mL, f = 1.00, 시료 200 mL.\nDO는 얼마일까요?',
+      guide: 'a = 5.00, f = 1.00, V₁ = 300, V₂ = 200, R = 2.\nDO는 얼마일까요?',
       ch: [
-        { t: '5.0 mg/L', ok: true },
-        { t: '0.5 mg/L', bad: 'a × 0.2 × 1000 ÷ 200 을 다시 봐요.\n5 × 0.2 × 5 = 5.0 이에요.' },
-        { t: '50 mg/L', bad: '1000 ÷ 200 = 5 를 한 번만 곱해요.\n50이 아니라 5.0 mg/L예요.' }
+        { t: '5.03 mg/L', ok: true },
+        { t: '5.00 mg/L', bad: '시약 2 mL만큼 밀려난 시료를 빼지 않았어요.\n1000/(V₁ − R) = 1000/298 이에요.' },
+        { t: '50.3 mg/L', bad: '0.2를 2로 넣으면 이렇게 나와요.\n5.03 mg/L예요.' }
       ],
       setup: SETUP.T08,
       enter: function () {
         return wait(300).then(function () { tween(S, 'stA', 0, .6); tween(S, 'ep', 0, .5); tween(S, 'res', 1, .7, easeOut); });
       },
       run: function () {
-        say('DO = a × f × 0.2 × 1000 ÷ V₂', 'ok');
+        say('DO = a × f × V₁/V₂ × 1000/(V₁ − R) × 0.2', 'ok');
         return wait(1500).then(function () {
-          say('= 5.0 × 1.00 × 0.2 × 1000 ÷ 200\n= 5.0 mg/L 예요.', 'ok');
+          say('= 5.00 × 1.00 × 300/200 × 1000/298 × 0.2\n= 5.0336 → 5.03 mg/L예요.', 'ok');
           return wait(2600);
         });
       }

@@ -43,4 +43,9 @@ i = html.index('<script>')                  # 첫 스크립트(엔진) 앞에 �
 html = html[:i] + shim + html[i:]
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(html, encoding='utf-8')
+# 펜 실습 노트도 같은 폴더에 파일 하나로(본 파일의 「펜으로 써 보기」가 paper.html 을 연다)
+paper = (HERE / 'paper.html').read_text(encoding='utf-8')
+paper = re.sub(r'<link rel="stylesheet" href="(css/[^"]+\.css)">', css, paper)
+paper = re.sub(r'<script src="(js/[^"]+\.js)"></script>', js, paper).replace('href="index.html"', 'href="%s"' % OUT.name)
+(OUT.parent / 'paper.html').write_text(paper, encoding='utf-8')
 print('saved', OUT, '%.1f MB' % (OUT.stat().st_size / 1048576), '· 그림', len(imgs), '개')

@@ -84,8 +84,7 @@
     waiting: { slip: ['soft', 1], id: ['soft', 1], open: ['write', 1], coat: ['soft', 1], bib: ['pop', 1] },
     oral: { card: ['whoosh'] },
     sulfuric: { rot: ['slosh'], chk: ['ding', 1] },
-    report: { pen: ['soft', 1], a: ['write', 1], type: ['pop', 1], c1: ['write', 1], c2: ['write', 1], c3: ['write', 1], c4: ['write', 1],
-      f1: ['write', 1], f2: ['write', 1], f3: ['write', 1], f4: ['write', 1], f5: ['write', 1], eq: ['write', 1], res: ['ding', 1], res3: ['ding', 1], note: ['write', 1], stamp: ['stamp', 1] }
+    report: {}   // 글씨·도장 소리는 장면이 MG.fx 로 직접 낸다
   };
   function on(scene, k, from, to) {
     if (from === to) return;

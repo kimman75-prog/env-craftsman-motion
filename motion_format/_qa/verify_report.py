@@ -80,19 +80,23 @@ def main(shots, section, sizes):
             sc = no_scroll(pg)
             rec('[%s] 무스크롤(1단계)' % tag, scroll_ok(sc), sc)
             rec('[%s] 열린 단계 = R01' % tag, (state(pg) or {}).get('id') == 'R01', state(pg))
+            pg.wait_for_timeout(2500)              # 카메라가 자리를 잡을 때까지
             # 용지가 무대 폭을 제대로 채우는지(카메라 fit 이 어긋나 작게 들어가지 않게)
             #   데스크톱은 단계 카메라가 1.1배로 당겨 용지가 무대의 60% 남짓, 휴대폰은 용지 폭에 맞춰 85% 이상
             fit = pg.evaluate("""(() => { const r = document.getElementById('pPaper').getBoundingClientRect();
                 const s = document.getElementById('stage').getBoundingClientRect();
                 return {ratio: Math.round(r.width / s.width * 100) / 100, pw: Math.round(r.width)}; })()""")
-            need = 0.85 if w <= 560 else 0.6
-            rec('[%s] 용지가 무대 폭의 %d%% 이상' % (tag, need * 100), fit['ratio'] >= need, fit)
+            need = 0.85 if w <= 560 else 0.8
+            if w > 560:   # 세로로 긴 답안지라 넓은 화면에서는 무대 「높이」를 얼마나 쓰는지 본다
+                fit = pg.evaluate("(() => { const r = document.getElementById('pPaper').getBoundingClientRect(), s = document.getElementById('stage').getBoundingClientRect(); return {ratio: Math.round(Math.max(r.height / s.height, r.width / s.width) * 100) / 100, ph: Math.round(r.height)}; })()")
+            rec('[%s] 용지가 무대 폭(넓은 화면은 높이)의 %d%% 이상' % (tag, need * 100), fit['ratio'] >= need, fit)
             if shots and (w, h) == (1440, 900):
                 pg.screenshot(path=str(SHOTS / '01-기록지-빈칸.png'))
             pg.goto(INDEX + '?scene=report&demo=1')
             try:
                 wait_step(pg, 'end', timeout=300000)
-                pg.wait_for_timeout(2800)          # 끝 화면(제목·다음 단추)이 다 뜰 때까지
+                pg.wait_for_function("document.querySelector('#choices .ch-one')", timeout=30000)
+                pg.wait_for_timeout(1200)          # 끝 화면(제목·다음 단추)이 다 뜰 때까지
                 done = pg.evaluate("document.getElementById('stepName').textContent")
                 st = state(pg)
                 rec('[%s] 시연 완주 · 실수 0' % tag, done == DONE_LABEL and st['miss'] == 0, {'done': done, 'miss': st['miss']})
@@ -104,8 +108,8 @@ def main(shots, section, sizes):
                     {'title': ttl, 'next': nx})
                 fin = state(pg)
                 rec('[%s] 시연 끝 값(적정량·계산·보고·도장)' % tag,
-                    fin['a'] >= 0.99 and fin['res'] >= 0.99 and fin['stamp'] >= 0.99 and fin['stat'] >= 0.99,
-                    {k: fin[k] for k in ('a', 'rv', 'eq', 'type', 'res3', 'res', 'f1', 'stamp', 'stat')})
+                    all(fin[k] >= 0.99 for k in ('a', 'eq', 'item', 'cal', 'res', 'dev', 'gas')),
+                    {k: fin[k] for k in ('a', 'eq', 'item', 'cal', 'res', 'dev', 'gas')})
                 rec('[%s] 무스크롤(끝 화면)' % tag, scroll_ok(no_scroll(pg)), no_scroll(pg))
                 if shots and (w, h) == (1440, 900):
                     pg.screenshot(path=str(SHOTS / '09-끝-화면.png'))
