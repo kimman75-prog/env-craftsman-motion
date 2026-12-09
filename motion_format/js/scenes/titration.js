@@ -108,7 +108,7 @@
   var CK_AT = { x: 588, y: 450, s: .30, rot: -28 };     // 코크 손잡이 자리(각도는 S.cock 따라 조금씩 돈다)
   var ST_AT = { x: 2, y: -88, s: .09, rot: 0 };         // 전분 점적병 목(병 좌표계 · 원점 = 병 바닥 가운데)
   function handImg(tag, H) {
-    return '<image href="img/hands/hand_' + tag + '.png" x="' + -H.ax + '" y="' + -H.ay +
+    return '<image href="img/hands/hand_' + tag + '.webp" x="' + -H.ax + '" y="' + -H.ay +
       '" width="' + H.w + '" height="' + H.h + '"/>';
   }
 
@@ -427,6 +427,7 @@
     $('tStHand').setAttribute('transform', 'translate(' + ST_AT.x + ' ' + ST_AT.y + ') rotate(' + ST_AT.rot + ') scale(' + ST_AT.s + ')');
   }
   function drop(x, y, col, st) {
+    MG.fx('drop');
     S.drops.push({ x: x, y: y, v: 260 + Math.random() * 90, r: 3.4 + Math.random() * 1.6, life: 1.6, col: col, st: st });
   }
   var ACT = {
@@ -760,6 +761,7 @@
     fresh: fresh,
     mount: mount,
     render: render,
+    flow: function () { return Math.max(S.bflow || 0, (S.flow || 0) * .7); },   // 물 흐르는 소리 크기(js/sound.js)
     outro: function () { tween(S, 'read', 0, .4); tween(S, 'ep', 0, .4); tween(S, 'chk', 0, .4); tween(S, 'bkA', 0, .4); tween(S, 'fun', 0, .4); return camTo('wide', 1.6); },
     inspect: function () {
       return {

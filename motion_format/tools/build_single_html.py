@@ -19,7 +19,8 @@ html = re.sub(r'<link rel="stylesheet" href="(css/[^"]+\.css)">', css, html)
 html = re.sub(r'<script src="(js/[^"]+\.js)"></script>', js, html)
 
 # 장면 코드가 쓰지 않는 옛 시도의 그림(되돌린 자세 그림 · 손 관절 조각 · 옛 손 그림)은 뺀다 — 파일이 4 MB 줄어 구글드라이브 올리기 한도(10 MB) 안에 든다
-SKIP = re.compile(r'^(pose_|hand_(base|index|thumb)|right_grip|left_hold)')
+# 화면이 쓰는 손 그림은 webp 판이라, 같은 이름의 png(원본)도 뺀다
+SKIP = re.compile(r'^(pose_|hand_(base|index|thumb)|right_grip|left_hold|(grip2|grip2_tip|pf_[sed]|hand_(grip|cock))\.png$)')
 imgs = {}
 for p in sorted((HERE / 'img').rglob('*')):
     if not p.is_file() or '_tools' in p.parts or p.name.startswith('_check') or p.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif'):

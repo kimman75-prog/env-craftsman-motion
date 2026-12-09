@@ -18,6 +18,13 @@ PURPOSE = {
     'motion_format/img/hands/pf_s.png': '피펫필러를 한 손으로 쥔 그림 — 엄지로 S(빨아올리기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-S.png',
     'motion_format/img/hands/pf_e.png': '피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-E.png',
     'motion_format/img/hands/pf_d.png': '피펫필러 한 손 그립 — 끝방울: 검지로 옆관 끝 마개를 덮고 당기는 자세. 원본 _원본그림/pf-v10/pf-v10-drop.png',
+    'motion_format/img/hands/grip2.webp': 'grip2.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)',
+    'motion_format/img/hands/grip2_tip.webp': 'grip2_tip.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)',
+    'motion_format/img/hands/pf_s.webp': 'pf_s.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)',
+    'motion_format/img/hands/pf_e.webp': 'pf_e.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)',
+    'motion_format/img/hands/pf_d.webp': 'pf_d.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)',
+    'motion_format/img/hands/hand_grip.webp': 'hand_grip.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)',
+    'motion_format/img/hands/hand_cock.webp': 'hand_cock.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)',
     'motion_format/img/hands/pf_poses.json': 'pf_s·pf_e·pf_d 그림마다 결속부(필러 줄기)와 고무구의 자리(cx·cy·r) — 화면에 놓을 때 쓴다',
     'motion_format/img/hands/hand_grip.png': '무엇이든 감싸 쥐는 오른손(흰 가운 소매·5손가락·도구 없음) — ⑦ 메스실린더를 쥔 손 · ⑦ BOD병을 양손으로 쥘 때(회전·200 mL 취하기) · ⑧ 전분 점적병을 쥔 손. 원본 _원본그림/손-v2/hand-grip.png',
     'motion_format/img/hands/hand_cock.png': '엄지·검지 끝으로 집는 손(흰 가운 소매) — ⑧ 뷰렛 코크 손잡이를 돌린다. 원본 _원본그림/손-v2/hand-cock.png',
@@ -51,16 +58,19 @@ PURPOSE = {
 
 # 지금 화면이 실제로 쓰는 그림 — 사람이 정한다(코드가 이름을 조립해 참조하는 경우가 있어 글자 검색만으로는 알 수 없다)
 ACTIVE = {
-    'motion_format/img/hands/grip2.png': ['part5'],
-    'motion_format/img/hands/grip2_tip.png': ['part5'],
-    'motion_format/img/hands/pf_s.png': ['part5', 'part7'],
-    'motion_format/img/hands/pf_e.png': ['part5', 'part7'],
-    'motion_format/img/hands/pf_d.png': ['part5'],
+    'motion_format/img/hands/grip2.webp': ['part5'],
+    'motion_format/img/hands/grip2_tip.webp': ['part5'],
+    'motion_format/img/hands/pf_s.webp': ['part5', 'part7'],
+    'motion_format/img/hands/pf_e.webp': ['part5', 'part7'],
+    'motion_format/img/hands/pf_d.webp': ['part5'],
     'motion_format/img/hands/pf_poses.json': ['part5'],
-    'motion_format/img/hands/hand_grip.png': ['part7', 'part8'],
-    'motion_format/img/hands/hand_cock.png': ['part8'],
+    'motion_format/img/hands/hand_grip.webp': ['part7', 'part8'],
+    'motion_format/img/hands/hand_cock.webp': ['part8'],
     'motion_format/img/hands/hand_poses.json': ['part7', 'part8'],
 }
+
+# 화면은 webp 판을 쓰고, 이 png 들은 다시 자르거나 고칠 때의 원본으로 남긴다
+WEBP_SRC = {'motion_format/img/hands/%s.png' % n for n in ('grip2', 'grip2_tip', 'pf_s', 'pf_e', 'pf_d', 'hand_grip', 'hand_cock')}
 
 FOLDER_RULE = [
     ('motion_format/img/hands/_tools/_probe/', 'probe', '그림 자르기 실험 산출물(런타임 아님)'),
@@ -130,7 +140,7 @@ def main():
         used = refs_of(rel, runtime, cache)
         tools = refs_of(rel, [t for t in texts if t not in runtime], cache)
         st = 'active' if rel in ACTIVE else status_of(rel)
-        if st == 'active' and rel not in ACTIVE and not used:
+        if st == 'active' and rel not in ACTIVE and (not used or rel in WEBP_SRC):
             st = 'unused'
         images.append({
             'path': rel,
@@ -151,17 +161,17 @@ def main():
         {'part': 3, 'name': '번호표·대기', 'scene': 'motion_format/js/scenes/waiting.js', 'style': 'motion_format/css/engine.css', 'images': [], 'note': '사람·비번호·등번호는 코드 SVG'},
         {'part': 4, 'name': '물 받기', 'scene': 'motion_format/js/scenes/sampling.js', 'style': 'motion_format/css/scenes/sampling.css', 'images': [], 'note': '사이펀·BOD병·손은 코드 SVG'},
         {'part': 5, 'name': '시약 넣기', 'scene': 'motion_format/js/scenes/reagent.js', 'style': 'motion_format/css/scenes/reagent.css',
-         'images': ['motion_format/img/hands/grip2.png', 'motion_format/img/hands/grip2_tip.png',
-                    'motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png',
-                    'motion_format/img/hands/pf_d.png', 'motion_format/img/hands/pf_poses.json'],
+         'images': ['motion_format/img/hands/grip2.webp', 'motion_format/img/hands/grip2_tip.webp',
+                    'motion_format/img/hands/pf_s.webp', 'motion_format/img/hands/pf_e.webp',
+                    'motion_format/img/hands/pf_d.webp', 'motion_format/img/hands/pf_poses.json'],
          'note': '손에 든 필러는 grip2 그림, 피펫·병·꽂이는 코드 SVG'},
         {'part': 6, 'name': '실기 구성평가', 'scene': 'motion_format/js/scenes/oral.js', 'style': 'motion_format/css/scenes/oral.css', 'images': [], 'note': '면접관·테이블·원리 카드 전부 코드 SVG(그림 파일 0개)'},
         {'part': 7, 'name': '황산 넣기', 'scene': 'motion_format/js/scenes/sulfuric.js', 'style': 'motion_format/css/scenes/sulfuric.css',
-         'images': ['motion_format/img/hands/pf_s.png', 'motion_format/img/hands/pf_e.png',
-                    'motion_format/img/hands/hand_grip.png', 'motion_format/img/hands/hand_poses.json'],
+         'images': ['motion_format/img/hands/pf_s.webp', 'motion_format/img/hands/pf_e.webp',
+                    'motion_format/img/hands/hand_grip.webp', 'motion_format/img/hands/hand_poses.json'],
          'note': '황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 필러를 쥔 손은 pf_s·pf_e, 실린더를 쥔 손과 BOD병을 쥔 두 손은 hand_grip'},
         {'part': 8, 'name': '적정', 'scene': 'motion_format/js/scenes/titration.js', 'style': 'motion_format/css/scenes/titration.css',
-         'images': ['motion_format/img/hands/hand_cock.png', 'motion_format/img/hands/hand_grip.png',
+         'images': ['motion_format/img/hands/hand_cock.webp', 'motion_format/img/hands/hand_grip.webp',
                     'motion_format/img/hands/hand_poses.json'],
          'note': '뷰렛·코크·삼각플라스크·전분 점적병은 코드 SVG, 코크를 집는 손은 hand_cock, 점적병을 쥔 손은 hand_grip'},
         {'part': 9, 'name': '보고서', 'scene': 'motion_format/js/scenes/report.js', 'style': 'motion_format/css/scenes/report.css', 'images': [], 'note': '보고서 용지·기록 칸·계산식·확인 도장 전부 코드 SVG(그림 파일 0개)'},

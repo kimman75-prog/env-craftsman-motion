@@ -336,6 +336,7 @@
   }
 
   function splash() {
+    MG.fx('splash');
     for (var i = 0; i < 14; i++) {
       var side = i % 2 ? 1 : -1;
       S.parts.push({ x: 1000 + side * (40 + Math.random() * 6), y: 476, vx: side * (90 + Math.random() * 160), vy: -(160 + Math.random() * 220), r: 3 + Math.random() * 4, life: 1.2 });
@@ -509,6 +510,7 @@
     mount: mount,
     fresh: fresh,
     render: render,
+    flow: function () { return flowing() && S.hoseA > .5 ? (tipInBottle() ? .6 : 1) : 0; },   // 물 흐르는 소리 크기(js/sound.js)
     /** 끝난 뒤 처음 모습으로 되돌리는 마무리 — 다 끝나면 엔진이 완료 제목·자막을 띄운다 */
     outro: function () {
       tween(S, 'ok', 0, .5); tween(S, 'hold', 0, .4); tween(S, 'hoseA', 1, 1.2); tankFade(1);

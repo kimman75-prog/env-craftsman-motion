@@ -21,6 +21,16 @@ _qa/compare.py          원본 대 새 판 비교(Playwright)
 `?run=4,5,7` 파트 번호 순서로 진행 · `?unlock` 첫 연습 잠금 풀기(검사·녹화용). 주소가 없으면 시작 화면(intro).
 `?step=` 만 있으면 처음 등록된 장면(채수)의 그 단계.
 
+## 말소리 · 효과음 · 빠르기 (`js/sound.js`) · 그리기 가볍게 (`js/fast.js`)
+
+- 단추 3개(말소리 · 효과음 · 1/1.5/2배속, 기본 1.5배) — 넓은 화면은 위 띠, 820px 이하는 아래 도구 줄. `localStorage['lab2d_sound']` 에 저장.
+- 주소 `?speed=1`(원래 속도) · `?mute`(소리 끔)는 그때만 적용(검사·녹화용).
+- 말소리: 기기의 한국어 음성(speechSynthesis)이 자막을 읽고, 다 읽은 뒤 다음으로 넘어간다. 음성이 없으면 단추를 숨기고 자막만.
+  안드로이드 앱 안 화면(WebView)은 이 기능이 없어 말소리가 나오지 않는다 — 앱에 넣으려면 네이티브 TTS 연결이 따로 필요하다.
+- 효과음: 파일 없이 Web Audio 로 만든다. 동작(tween 키) → 소리 표는 `sound.js` 의 `BASE`·`MAP`. 물소리는 장면의 `flow()` (0–1).
+- 엔진: 빠르기는 tween · wait · later · render(dt) 에 함께 곱한다. 자막 읽을 틈은 글자 수만큼 남긴다.
+- 끊김: 값이 그대로면 SVG 에 다시 적지 않음(`fast.js`) · 보기를 기다릴 때 다가가는 움직임은 viewBox 대신 화면 확대 · 글자는 geometricPrecision.
+
 ## 시작 화면 · 박스 메뉴 · 진행 순서 (`js/menu.js` · `css/menu.css`, 확정 시안 menu_mockups B)
 
 - 시작 화면(intro): 제목·방법·출처(문구는 `intro.js` 의 `SRC` 한 곳) 아래에 단추 3개 —

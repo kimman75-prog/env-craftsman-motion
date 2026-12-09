@@ -19,13 +19,22 @@
   function easeSB(t) { var c1 = .6, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
   function easeBack(t) { var c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
   var tweens = [];
+  var SND = window.MGSound;                                   // 말소리·효과음·빠르기(js/sound.js)
+  function pace() { return SND ? SND.set.speed : 1; }         // 1 = 원래 속도. 움직임·기다림·물 차는 속도에 함께 곱한다
+  var saidAt = 0, saidLen = 0;                                // 마지막 자막이 뜬 때 · 글자 수
   function tween(o, k, to, sec, ez) {
+    if (SND && SC && o !== cam && o !== E) SND.on(SC.id, k, o[k], to);
     tweens = tweens.filter(function (w) { if (w.o === o && w.k === k) { w.res(); return false; } return true; });
     return new Promise(function (res) {
-      tweens.push({ o: o, k: k, a: o[k], b: to, d: Math.max(1, sec * 1000), t0: performance.now(), e: ez || easeIO, res: res });
+      tweens.push({ o: o, k: k, a: o[k], b: to, d: Math.max(1, sec * 1000 / (o === cam && idle ? 1 : pace())), t0: performance.now(), e: ez || easeIO, res: res });
     });
   }
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /** 빠르기만큼 줄여 기다리되, 자막 읽을 틈(글자 수만큼 · 원래 시간은 넘지 않음)과 말소리가 끝날 때까지는 지킨다 */
+  function wait(ms) {
+    var now = performance.now(), read = saidAt ? Math.min(ms, 500 + saidLen * 45 - (now - saidAt)) : 0;
+    return new Promise(function (r) { setTimeout(r, Math.max(ms / pace(), ms >= 900 ? read : 0)); }).then(function () { return ms >= 900 ? hushed() : null; });
+  }
+  function hushed() { return SND && SND.speaking() ? until(function () { return !SND.speaking(); }) : Promise.resolve(); }
   function until(fn) { return new Promise(function (r) { (function chk() { if (fn()) r(); else setTimeout(chk, 60); })(); }); }
   function r1(v) { return Math.round(v * 10) / 10; }
 
@@ -48,8 +57,18 @@
     return [(box[0] + box[2]) / 2 - vw / 2, (box[1] + box[3]) / 2 - top / 2, vw, vh];
   }
   var cam = { x: 0, y: 0, w: 1600, h: 900 };
-  function camSet(name) { camName = name; sv.setAttribute('data-cam', name); var c = fit(CAM[name]); cam.x = c[0]; cam.y = c[1]; cam.w = c[2]; cam.h = c[3]; }
+  var idle = false, breath = null;   // idle = 엔진이 천천히 다가가는 동안(빠르기를 곱하지 않는다)
+  /** 천천히 다가가던 것(breathe)을 멈추고, 그때 보이던 크기를 그대로 카메라 값으로 옮긴다 */
+  function settle() {
+    if (!breath) return;
+    var m = /matrix\(([^,]+)/.exec(getComputedStyle(sv).transform), z = m ? parseFloat(m[1]) : 1;
+    breath.cancel(); breath = null;
+    cam.x += cam.w * (1 - 1 / z) / 2; cam.y += cam.h * (1 - 1 / z) / 2; cam.w /= z; cam.h /= z;
+  }
+  function camSet(name) { settle(); camName = name; sv.setAttribute('data-cam', name); var c = fit(CAM[name]); cam.x = c[0]; cam.y = c[1]; cam.w = c[2]; cam.h = c[3]; }
   function camTo(name, sec) {
+    settle();
+    if (SND && name !== camName) SND.fx('whoosh');
     camName = name; sv.setAttribute('data-cam', name);
     var c = fit(CAM[name]);
     var dist = Math.hypot(c[0] + c[2] / 2 - cam.x - cam.w / 2, c[1] + c[3] / 2 - cam.y - cam.h / 2) + Math.abs(c[2] - cam.w) * .5;
@@ -59,6 +78,7 @@
   }
   window.addEventListener('resize', function () {
     if (!SC) return;
+    settle();
     tweens = tweens.filter(function (w) { if (w.o === cam) { w.res(); return false; } return true; });
     camSet(camName);
   });
@@ -78,7 +98,8 @@
     var ccx = cam.x + cam.w / 2 - 800, ccy = cam.y + cam.h / 2 - 450;
     $('bgPar').setAttribute('transform', 'translate(' + r1(ccx * .7) + ' ' + r1(ccy * .7) + ')');
     $('bgDots').setAttribute('transform', 'translate(' + r1((ccx * .4) % 28) + ' ' + r1((ccy * .4) % 28) + ')');
-    SC.render(dt);
+    SC.render(dt * pace());
+    if (SND) SND.flow(SC.flow && !document.hidden ? SC.flow() : 0);
     titleG.style.opacity = E.title;
     requestAnimationFrame(frame);
   }
@@ -88,6 +109,8 @@
   function say(text, tone) {
     clearTimeout(capTimer);
     capT.classList.remove('on');
+    saidAt = performance.now(); saidLen = text.length;
+    if (SND) SND.talk(text);
     capTimer = setTimeout(function () {
       capT.textContent = text;
       capT.className = 'on' + (tone ? ' ' + tone : '');
@@ -98,7 +121,7 @@
   var miss = 0, idx = -1, busy = false, demo = false, runId = 0;
 
   /** 지금 판이 살아 있을 때만 ms 뒤에 fn 을 부른다(처음부터·다시 시작하면 무효) */
-  function later(fn, ms) { var my = runId; setTimeout(function () { if (my === runId) fn(); }, ms); }
+  function later(fn, ms) { var my = runId; setTimeout(function () { if (my === runId) fn(); }, ms / pace()); }
 
   function setProg() {
     Array.prototype.forEach.call(prog.children, function (li, i) { li.className = i < idx ? 'done' : (i === idx ? 'now' : ''); });
@@ -121,6 +144,11 @@
 
   /** 보기를 기다리는 동안 카메라가 6 초에 1.5 % 천천히 다가감(정지 화면 방지) */
   function breathe() {
+    if (sv.animate) {   // viewBox 를 바꾸면 매 프레임 전체를 다시 배치한다 → 같은 움직임을 화면 확대로 대신한다(훨씬 가볍다)
+      settle();
+      breath = sv.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.0152)' }], { duration: 6000, easing: 'ease-in-out', fill: 'forwards' });
+      return;
+    }
     var z = .985, c0 = { x: cam.x, y: cam.y, w: cam.w, h: cam.h };
     tween(cam, 'w', c0.w * z, 6, easeIO); tween(cam, 'h', c0.h * z, 6, easeIO);
     tween(cam, 'x', c0.x + c0.w * (1 - z) / 2, 6, easeIO); tween(cam, 'y', c0.y + c0.h * (1 - z) / 2, 6, easeIO);
@@ -146,13 +174,14 @@
   function guideBack() {
     var bk = idx, m1 = runId;
     clearTimeout(backT);
-    backT = setTimeout(function () { if (m1 === runId && idx === bk && !busy) say(STEPS[bk].guide); }, 2800);
+    backT = setTimeout(function () { hushed().then(function () { if (m1 === runId && idx === bk && !busy) say(STEPS[bk].guide); }); }, 2800);
   }
   function pick(i) {
     if (busy || idx < 0 || idx >= STEPS.length) return;
     var st = STEPS[idx], c = st.ch[i], b = buttons()[i];
     if (!c || !b) return;
     var r = c.guard ? c.guard() : null;
+    if (SND) SND.fx(r && r.info ? 'tap' : (r && r.bad) || c.bad ? 'wrong' : 'right');
     if (r && r.info) { say(r.info); guideBack(); return; }
     if ((r && r.bad) || c.bad) {
       miss++; $('miss').textContent = '실수 ' + miss;
@@ -167,7 +196,7 @@
     buttons().forEach(function (x, j) { x.disabled = true; if (j !== i) x.classList.add('dim'); });
     b.classList.add('right');
     capT.classList.add('dim');
-    st.run().then(function () { if (my === runId) go(idx + 1); });
+    st.run().then(hushed).then(function () { if (my === runId) go(idx + 1); });
   }
 
   /** 보기 대신 장면이 아래 띠를 그리는 단계(step.tray)가 쓰는 신호: bad = 틀림(실수+1) · info = 안내(실수 아님) · ok = 맞음 안내 · done = 단계 끝(run 뒤 다음 단계) */
@@ -175,15 +204,15 @@
     bad: function (msg) {
       miss++; $('miss').textContent = '실수 ' + miss;
       $('miss').classList.remove('bump'); void $('miss').offsetWidth; $('miss').classList.add('bump');
-      say(msg, 'bad'); guideBack();
+      if (SND) SND.fx('wrong'); say(msg, 'bad'); guideBack();
     },
     info: function (msg) { say(msg); guideBack(); },
-    ok: function (msg) { say(msg, 'ok'); guideBack(); },
+    ok: function (msg) { if (SND) SND.fx('right'); say(msg, 'ok'); guideBack(); },
     done: function () {
       if (busy || idx < 0 || idx >= STEPS.length) return;
       busy = true; var my = runId, st = STEPS[idx];
       clearTimeout(backT); capT.classList.add('dim');
-      st.run().then(function () { if (my === runId) go(idx + 1); });
+      st.run().then(hushed).then(function () { if (my === runId) go(idx + 1); });
     }
   };
 
@@ -211,11 +240,15 @@
       titleH.textContent = SC.done.label;
       titleS.textContent = SC.done.sub(miss);
       tween(E, 'title', 1, .8);
+      if (SND) SND.fx('done');
       say(SC.done.say(miss), 'ok');
       demo = false; $('btnDemo').classList.remove('on');
+      settle();
       var c0 = { x: cam.x, y: cam.y, w: cam.w, h: cam.h }, z = .97;
+      idle = true;
       tween(cam, 'w', c0.w * z, 4, easeOut); tween(cam, 'h', c0.h * z, 4, easeOut);
       tween(cam, 'x', c0.x + c0.w * (1 - z) / 2, 4, easeOut); tween(cam, 'y', c0.y + c0.h * (1 - z) / 2, 4, easeOut);
+      idle = false;
       Array.prototype.forEach.call(prog.children, function (li, i) { setTimeout(function () { li.classList.add('shine'); }, i * 60); });
       // 진행 순서(?run=…)가 있으면 js/menu.js 가 「다음」(큐의 다음 파트 · 마지막이면 처음으로)을 정한다. 없으면 장면의 next.
       var fl = window.MGFlow ? MGFlow.after(SC, wasDemo, scenes) : null;
@@ -231,7 +264,7 @@
           : (SC.next.home ? (location.search.indexOf('unlock') >= 0 ? '?unlock' : '?') : null));
       b.disabled = !to;
       if (to) b.addEventListener('click', function () { location.search = to; });
-      if (fl && fl.auto) later(function () { location.search = to; }, 2500); // 시연 보기 중: 끝 화면 2.5초 뒤 저절로 다음 장면(demo 주소 유지)
+      if (fl && fl.auto) later(function () { hushed().then(function () { location.search = to; }); }, 2500); // 시연 보기 중: 끝 화면 2.5초 뒤 저절로 다음 장면(demo 주소 유지)
       chBox.appendChild(b);
       requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add('in'); }); });
     });
@@ -242,7 +275,7 @@
     from = from > 0 && from < STEPS.length ? from : 0;
     runId++;
     tweens.forEach(function (w) { w.res(); }); tweens = [];
-    clearTimeout(capTimer); clearTimeout(backT);
+    clearTimeout(capTimer); clearTimeout(backT); saidAt = 0; if (SND) SND.hush();
     SC.fresh(); E.title = 0; miss = 0; idx = -1; busy = true;
     if (from > 0 && STEPS[from].setup) STEPS[from].setup();
     $('miss').textContent = '실수 0';
@@ -260,6 +293,7 @@
       if (from > 0) { if (my === runId) go(from); return; }
       sv.classList.add('callout-on');
       tween(E, 'title', 1, .9);
+      if (SND) SND.fx('title');
       setProg();
       wait(3400).then(function () {
         if (my !== runId) return;
@@ -332,6 +366,7 @@
     scene: register,
     el: $, tween: tween, wait: wait, until: until, later: later,
     ease: { io: easeIO, out: easeOut, sb: easeSB, back: easeBack },
-    say: say, camTo: camTo, camSet: camSet
+    say: say, camTo: camTo, camSet: camSet,
+    fx: function (n) { if (SND) SND.fx(n); }
   };
 })();

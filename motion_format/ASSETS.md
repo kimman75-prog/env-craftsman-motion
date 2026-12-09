@@ -37,6 +37,9 @@
 | `img/hands/hand_grip.png` | PNG 840×810 · 494 KB | 무엇이든 감싸 쥐는 오른손(흰 가운 소매 · 5손가락 · 도구 없음) — ⑦ 메스실린더 · ⑦ BOD병을 쥔 두 손 · ⑧ 전분 점적병 | `_원본그림/손-v2/hand-grip.png` |
 | `img/hands/hand_cock.png` | PNG 806×950 · 562 KB | 엄지·검지 끝으로 집는 손(흰 가운 소매) — ⑧ 뷰렛 코크 손잡이를 돌린다 | `_원본그림/손-v2/hand-cock.png` |
 
+> 화면은 위 7장의 **`.webp` 판**(같은 이름·같은 픽셀 크기, 합계 4.4 MB → 0.26 MB)을 읽는다. `.png` 는 원본으로 남긴다.
+> 그림을 다시 자르면 webp 도 다시 만든다: `Image.open(png).save(webp, quality=88, method=6, alpha_quality=100)`
+
 자리표 `img/hands/pf_poses.json` — 위 세 그림에서 **결속부(필러 줄기)** 와 **고무구**가 그림 안 어디에 있는지
 (`w·h·cx·cy·r`). `reagent.js` 의 `POSE3` 상수가 이 값을 그대로 쓴다(그림을 바꾸면 여기 숫자도 다시 잰다).
 

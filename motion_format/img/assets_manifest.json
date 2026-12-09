@@ -57,18 +57,18 @@
    "scene": "motion_format/js/scenes/reagent.js",
    "style": "motion_format/css/scenes/reagent.css",
    "images": [
-    "motion_format/img/hands/grip2.png",
-    "motion_format/img/hands/grip2_tip.png",
-    "motion_format/img/hands/pf_s.png",
-    "motion_format/img/hands/pf_e.png",
-    "motion_format/img/hands/pf_d.png",
+    "motion_format/img/hands/grip2.webp",
+    "motion_format/img/hands/grip2_tip.webp",
+    "motion_format/img/hands/pf_s.webp",
+    "motion_format/img/hands/pf_e.webp",
+    "motion_format/img/hands/pf_d.webp",
     "motion_format/img/hands/pf_poses.json"
    ],
    "note": "손에 든 필러는 grip2 그림, 피펫·병·꽂이는 코드 SVG"
   },
   {
    "part": 6,
-   "name": "구술평가",
+   "name": "실기 구성평가",
    "scene": "motion_format/js/scenes/oral.js",
    "style": "motion_format/css/scenes/oral.css",
    "images": [],
@@ -80,9 +80,9 @@
    "scene": "motion_format/js/scenes/sulfuric.js",
    "style": "motion_format/css/scenes/sulfuric.css",
    "images": [
-    "motion_format/img/hands/pf_s.png",
-    "motion_format/img/hands/pf_e.png",
-    "motion_format/img/hands/hand_grip.png",
+    "motion_format/img/hands/pf_s.webp",
+    "motion_format/img/hands/pf_e.webp",
+    "motion_format/img/hands/hand_grip.webp",
     "motion_format/img/hands/hand_poses.json"
    ],
    "note": "황산병·BOD병·메스실린더·삼각플라스크는 코드 SVG, 필러를 쥔 손은 pf_s·pf_e, 실린더를 쥔 손과 BOD병을 쥔 두 손은 hand_grip"
@@ -93,8 +93,8 @@
    "scene": "motion_format/js/scenes/titration.js",
    "style": "motion_format/css/scenes/titration.css",
    "images": [
-    "motion_format/img/hands/hand_cock.png",
-    "motion_format/img/hands/hand_grip.png",
+    "motion_format/img/hands/hand_cock.webp",
+    "motion_format/img/hands/hand_grip.webp",
     "motion_format/img/hands/hand_poses.json"
    ],
    "note": "뷰렛·코크·삼각플라스크·전분 점적병은 코드 SVG, 코크를 집는 손은 hand_cock, 점적병을 쥔 손은 hand_grip"
@@ -279,9 +279,9 @@
    "used_by": [],
    "used_by_tools": [
     "motion_format/img/hands/hands.json",
-    "motion_format/img/hands/_tools/_check.html",
     "motion_format/img/hands/_tools/cut_hands.py",
-    "motion_format/img/hands/_tools/make_check.py"
+    "motion_format/img/hands/_tools/make_check.py",
+    "motion_format/img/hands/_tools/_check.html"
    ]
   },
   {
@@ -298,9 +298,9 @@
    ],
    "used_by_tools": [
     "motion_format/ASSETS.md",
-    "motion_format/img/hands/_tools/cut_grip2.py",
     "motion_format/img/hands/_tools/cut_hand_rig.py",
-    "motion_format/img/hands/_tools/vec_hand.py"
+    "motion_format/img/hands/_tools/vec_hand.py",
+    "motion_format/img/hands/_tools/cut_grip2.py"
    ]
   },
   {
@@ -592,6 +592,90 @@
    "used_by_tools": []
   },
   {
+   "path": "motion_format/_qa/opt/phone_big_O01.png",
+   "format": "png",
+   "bytes": 84095,
+   "w": 780,
+   "h": 1122,
+   "md5": "e4ef4824a340",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/opt/oral_options.html"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/opt/phone_big_O06.png",
+   "format": "png",
+   "bytes": 82369,
+   "w": 780,
+   "h": 1126,
+   "md5": "46918c83fa94",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/opt/oral_options.html"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/opt/phone_full_O01.png",
+   "format": "png",
+   "bytes": 82452,
+   "w": 780,
+   "h": 1122,
+   "md5": "6e633b3259df",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/opt/oral_options.html"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/opt/phone_full_O06.png",
+   "format": "png",
+   "bytes": 79352,
+   "w": 780,
+   "h": 1126,
+   "md5": "c111dbee63b1",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/opt/oral_options.html"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/opt/phone_now_O01.png",
+   "format": "png",
+   "bytes": 86114,
+   "w": 780,
+   "h": 1122,
+   "md5": "139efdcbaac5",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/opt/oral_options.html"
+   ]
+  },
+  {
+   "path": "motion_format/_qa/opt/phone_now_O06.png",
+   "format": "png",
+   "bytes": 83422,
+   "w": 780,
+   "h": 1126,
+   "md5": "58dc6a496caf",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": [
+    "motion_format/_qa/opt/oral_options.html"
+   ]
+  },
+  {
    "path": "motion_format/_qa/shot_grip2_K02.png",
    "format": "png",
    "bytes": 170470,
@@ -682,10 +766,10 @@
   {
    "path": "motion_format/_qa/shot_intro.png",
    "format": "png",
-   "bytes": 117178,
+   "bytes": 127193,
    "w": 1280,
    "h": 800,
-   "md5": "66c311812afd",
+   "md5": "50b6ab708e74",
    "status": "qa_capture",
    "purpose": "헤드리스 검사 확인 캡처",
    "used_by": [],
@@ -696,10 +780,10 @@
   {
    "path": "motion_format/_qa/shot_menu_1280x600.png",
    "format": "png",
-   "bytes": 71593,
+   "bytes": 104682,
    "w": 1280,
    "h": 600,
-   "md5": "0d987d9cbe69",
+   "md5": "672b5a64b46f",
    "status": "qa_capture",
    "purpose": "헤드리스 검사 확인 캡처",
    "used_by": [],
@@ -710,10 +794,10 @@
   {
    "path": "motion_format/_qa/shot_menu_start_1280x800.png",
    "format": "png",
-   "bytes": 128409,
+   "bytes": 230053,
    "w": 1280,
    "h": 800,
-   "md5": "d0e467ba97e4",
+   "md5": "3e5465eab629",
    "status": "qa_capture",
    "purpose": "헤드리스 검사 확인 캡처",
    "used_by": [],
@@ -748,6 +832,258 @@
    "used_by_tools": [
     "motion_format/_qa/compare.py"
    ]
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_desk_O01.png",
+   "format": "png",
+   "bytes": 105983,
+   "w": 1280,
+   "h": 800,
+   "md5": "3782ea1f2fcf",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_desk_O02.png",
+   "format": "png",
+   "bytes": 116529,
+   "w": 1280,
+   "h": 800,
+   "md5": "f24a35c012b7",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_desk_O03.png",
+   "format": "png",
+   "bytes": 106306,
+   "w": 1280,
+   "h": 800,
+   "md5": "e50922a60c55",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_desk_O04.png",
+   "format": "png",
+   "bytes": 117892,
+   "w": 1280,
+   "h": 800,
+   "md5": "4fb461a4e0c9",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_desk_O06.png",
+   "format": "png",
+   "bytes": 102702,
+   "w": 1280,
+   "h": 800,
+   "md5": "eb4a4410e08f",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_desk_O02.png",
+   "format": "png",
+   "bytes": 100765,
+   "w": 1280,
+   "h": 800,
+   "md5": "78051bc77f32",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_desk_O06.png",
+   "format": "png",
+   "bytes": 99730,
+   "w": 1280,
+   "h": 800,
+   "md5": "1728617281ff",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_desk_full.png",
+   "format": "png",
+   "bytes": 102922,
+   "w": 1280,
+   "h": 800,
+   "md5": "3085196bc235",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_desk_mid.png",
+   "format": "png",
+   "bytes": 101325,
+   "w": 1280,
+   "h": 800,
+   "md5": "5c687d8da939",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_phone_O02.png",
+   "format": "png",
+   "bytes": 46898,
+   "w": 390,
+   "h": 844,
+   "md5": "1b56f98b8615",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_phone_O06.png",
+   "format": "png",
+   "bytes": 49678,
+   "w": 390,
+   "h": 844,
+   "md5": "4385c02a73fd",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_phone_full.png",
+   "format": "png",
+   "bytes": 49788,
+   "w": 390,
+   "h": 844,
+   "md5": "9c3353f0af3a",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_drag_phone_mid.png",
+   "format": "png",
+   "bytes": 48766,
+   "w": 390,
+   "h": 844,
+   "md5": "cc410dd2b1f2",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_phone_O01.png",
+   "format": "png",
+   "bytes": 106830,
+   "w": 780,
+   "h": 1688,
+   "md5": "95fd5aa74d0d",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_phone_O02.png",
+   "format": "png",
+   "bytes": 106307,
+   "w": 780,
+   "h": 1688,
+   "md5": "73698f88e3fe",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_phone_O03.png",
+   "format": "png",
+   "bytes": 110769,
+   "w": 780,
+   "h": 1688,
+   "md5": "bff3fa2102a0",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_phone_O04.png",
+   "format": "png",
+   "bytes": 126062,
+   "w": 780,
+   "h": 1688,
+   "md5": "0e6580f1efe0",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_phone_O05.png",
+   "format": "png",
+   "bytes": 113408,
+   "w": 780,
+   "h": 1688,
+   "md5": "29c8b4907cbb",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_phone_O06.png",
+   "format": "png",
+   "bytes": 113648,
+   "w": 780,
+   "h": 1688,
+   "md5": "03ef3b776c33",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_phone_O07.png",
+   "format": "png",
+   "bytes": 115612,
+   "w": 780,
+   "h": 1688,
+   "md5": "8e5b107eaf2f",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
+  },
+  {
+   "path": "motion_format/_qa/shot_oral_title.png",
+   "format": "png",
+   "bytes": 113355,
+   "w": 1280,
+   "h": 800,
+   "md5": "9fd864544143",
+   "status": "qa_capture",
+   "purpose": "헤드리스 검사 확인 캡처",
+   "used_by": [],
+   "used_by_tools": []
   },
   {
    "path": "motion_format/_qa/shot_orig_end.png",
@@ -802,8 +1138,8 @@
    "purpose": "헤드리스 검사 확인 캡처",
    "used_by": [],
    "used_by_tools": [
-    "motion_format/_qa/verify_reagent.py",
-    "motion_format/_qa/shot_hand.py"
+    "motion_format/_qa/shot_hand.py",
+    "motion_format/_qa/verify_reagent.py"
    ]
   },
   {
@@ -817,8 +1153,8 @@
    "purpose": "헤드리스 검사 확인 캡처",
    "used_by": [],
    "used_by_tools": [
-    "motion_format/_qa/verify_reagent.py",
-    "motion_format/_qa/shot_hand.py"
+    "motion_format/_qa/shot_hand.py",
+    "motion_format/_qa/verify_reagent.py"
    ]
   },
   {
@@ -1041,8 +1377,8 @@
    "used_by": [],
    "used_by_tools": [
     "motion_format/ASSETS.md",
-    "motion_format/img/hands/_tools/make_check.py",
-    "motion_format/img/hands/_tools/cut_hand_rig.py"
+    "motion_format/img/hands/_tools/cut_hand_rig.py",
+    "motion_format/img/hands/_tools/make_check.py"
    ]
   },
   {
@@ -1056,8 +1392,8 @@
    "purpose": "자르기 실험용 원본 복사본",
    "used_by": [],
    "used_by_tools": [
-    "motion_format/img/hands/_tools/_check.html",
-    "motion_format/img/hands/_tools/make_check.py"
+    "motion_format/img/hands/_tools/make_check.py",
+    "motion_format/img/hands/_tools/_check.html"
    ]
   },
   {
@@ -1359,15 +1695,29 @@
    "w": 688,
    "h": 1045,
    "md5": "b6adb01ca045",
-   "status": "active",
+   "status": "unused",
    "purpose": "오른손 하나가 필러를 감싸 쥐고 피펫까지 든 그림(② 시약 넣기에서 실제 사용). 원본 _원본그림/피펫잡은손_v2.png",
    "used_by": [
-    "part5"
+    "motion_format/js/scenes/reagent.js"
    ],
    "used_by_tools": [
     "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/cut_grip2.py"
    ]
+  },
+  {
+   "path": "motion_format/img/hands/grip2.webp",
+   "format": "webp",
+   "bytes": 28608,
+   "w": 688,
+   "h": 1045,
+   "md5": "e02a46cddbb3",
+   "status": "active",
+   "purpose": "grip2.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": []
   },
   {
    "path": "motion_format/img/hands/grip2_tip.png",
@@ -1376,15 +1726,29 @@
    "w": 90,
    "h": 491,
    "md5": "8e06a4a1ee7e",
-   "status": "active",
+   "status": "unused",
    "purpose": "끝방울 단계에서 검지가 옆관 마개를 덮은 모습만 따로 잘라 낸 그림",
    "used_by": [
-    "part5"
+    "motion_format/js/scenes/reagent.js"
    ],
    "used_by_tools": [
     "motion_format/ASSETS.md",
     "motion_format/img/hands/_tools/cut_grip2.py"
    ]
+  },
+  {
+   "path": "motion_format/img/hands/grip2_tip.webp",
+   "format": "webp",
+   "bytes": 2866,
+   "w": 90,
+   "h": 491,
+   "md5": "186c2e157122",
+   "status": "active",
+   "purpose": "grip2_tip.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": []
   },
   {
    "path": "motion_format/img/hands/hand_base.png",
@@ -1407,15 +1771,29 @@
    "w": 806,
    "h": 950,
    "md5": "799db5b7b600",
-   "status": "active",
+   "status": "unused",
    "purpose": "엄지·검지 끝으로 집는 손(흰 가운 소매) — ⑧ 뷰렛 코크 손잡이를 돌린다. 원본 _원본그림/손-v2/hand-cock.png",
    "used_by": [
-    "part8"
+    "motion_format/js/scenes/titration.js"
    ],
    "used_by_tools": [
     "motion_format/ASSETS.md",
     "motion_format/img/hands/hand_poses.json"
    ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_cock.webp",
+   "format": "webp",
+   "bytes": 35928,
+   "w": 806,
+   "h": 950,
+   "md5": "e01ab40bc416",
+   "status": "active",
+   "purpose": "hand_cock.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)",
+   "used_by": [
+    "part8"
+   ],
+   "used_by_tools": []
   },
   {
    "path": "motion_format/img/hands/hand_grip.png",
@@ -1424,17 +1802,32 @@
    "w": 860,
    "h": 830,
    "md5": "9e5a282f3624",
-   "status": "active",
+   "status": "unused",
    "purpose": "무엇이든 감싸 쥐는 오른손(흰 가운 소매·5손가락·도구 없음) — ⑦ 메스실린더를 쥔 손 · ⑦ BOD병을 양손으로 쥘 때(회전·200 mL 취하기) · ⑧ 전분 점적병을 쥔 손. 원본 _원본그림/손-v2/hand-grip.png",
    "used_by": [
-    "part7",
-    "part8"
+    "motion_format/js/scenes/titration.js",
+    "motion_format/js/scenes/sulfuric.js"
    ],
    "used_by_tools": [
     "motion_format/ASSETS.md",
     "motion_format/_qa/shot_svghand.py",
     "motion_format/img/hands/hand_poses.json"
    ]
+  },
+  {
+   "path": "motion_format/img/hands/hand_grip.webp",
+   "format": "webp",
+   "bytes": 54512,
+   "w": 860,
+   "h": 830,
+   "md5": "66086f570e5a",
+   "status": "active",
+   "purpose": "hand_grip.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)",
+   "used_by": [
+    "part7",
+    "part8"
+   ],
+   "used_by_tools": []
   },
   {
    "path": "motion_format/img/hands/hand_index.png",
@@ -1491,9 +1884,9 @@
    "used_by": [],
    "used_by_tools": [
     "motion_format/img/hands/hands.json",
-    "motion_format/img/hands/_tools/_check.html",
     "motion_format/img/hands/_tools/cut_hands.py",
-    "motion_format/img/hands/_tools/make_check.py"
+    "motion_format/img/hands/_tools/make_check.py",
+    "motion_format/img/hands/_tools/_check.html"
    ]
   },
   {
@@ -1518,16 +1911,30 @@
    "w": 926,
    "h": 1698,
    "md5": "4ed2362a492d",
-   "status": "active",
+   "status": "unused",
    "purpose": "피펫필러 한 손 그립 — 끝방울: 검지로 옆관 끝 마개를 덮고 당기는 자세. 원본 _원본그림/pf-v10/pf-v10-drop.png",
    "used_by": [
-    "part5"
+    "motion_format/js/scenes/reagent.js"
    ],
    "used_by_tools": [
     "README.md",
     "motion_format/ASSETS.md",
     "motion_format/img/hands/pf_poses.json"
    ]
+  },
+  {
+   "path": "motion_format/img/hands/pf_d.webp",
+   "format": "webp",
+   "bytes": 50856,
+   "w": 926,
+   "h": 1698,
+   "md5": "9d50143e27d0",
+   "status": "active",
+   "purpose": "pf_d.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)",
+   "used_by": [
+    "part5"
+   ],
+   "used_by_tools": []
   },
   {
    "path": "motion_format/img/hands/pf_e.png",
@@ -1536,11 +1943,10 @@
    "w": 926,
    "h": 1698,
    "md5": "d22ec64676fa",
-   "status": "active",
+   "status": "unused",
    "purpose": "피펫필러 한 손 그립 — 엄지로 E(내보내기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-E.png",
    "used_by": [
-    "part5",
-    "part7"
+    "motion_format/js/scenes/reagent.js"
    ],
    "used_by_tools": [
     "README.md",
@@ -1549,23 +1955,52 @@
    ]
   },
   {
+   "path": "motion_format/img/hands/pf_e.webp",
+   "format": "webp",
+   "bytes": 49872,
+   "w": 926,
+   "h": 1698,
+   "md5": "0d2b9707dfc0",
+   "status": "active",
+   "purpose": "pf_e.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)",
+   "used_by": [
+    "part5",
+    "part7"
+   ],
+   "used_by_tools": []
+  },
+  {
    "path": "motion_format/img/hands/pf_s.png",
    "format": "png",
    "bytes": 792739,
    "w": 926,
    "h": 1698,
    "md5": "3dadc1a3fd31",
-   "status": "active",
+   "status": "unused",
    "purpose": "피펫필러를 한 손으로 쥔 그림 — 엄지로 S(빨아올리기)를 누르는 자세(② 시약 넣기 · ⑦ 황산 넣기). 원본 _원본그림/pf-v10/pf-v10-S.png",
    "used_by": [
-    "part5",
-    "part7"
+    "motion_format/js/scenes/reagent.js"
    ],
    "used_by_tools": [
     "README.md",
     "motion_format/ASSETS.md",
     "motion_format/img/hands/pf_poses.json"
    ]
+  },
+  {
+   "path": "motion_format/img/hands/pf_s.webp",
+   "format": "webp",
+   "bytes": 50154,
+   "w": 926,
+   "h": 1698,
+   "md5": "75324ac07baf",
+   "status": "active",
+   "purpose": "pf_s.png 를 가볍게 바꾼 판 — 화면은 이 파일을 쓴다(크기·자리표는 png 와 같음)",
+   "used_by": [
+    "part5",
+    "part7"
+   ],
+   "used_by_tools": []
   },
   {
    "path": "motion_format/img/hands/pose_d.png",
@@ -1622,9 +2057,9 @@
    "used_by": [],
    "used_by_tools": [
     "motion_format/img/hands/hands.json",
-    "motion_format/img/hands/_tools/_check.html",
     "motion_format/img/hands/_tools/cut_hands.py",
-    "motion_format/img/hands/_tools/make_check.py"
+    "motion_format/img/hands/_tools/make_check.py",
+    "motion_format/img/hands/_tools/_check.html"
    ]
   },
   {

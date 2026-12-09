@@ -55,13 +55,13 @@
   var CY_HAND = { w: 860, h: 830, ax: 310, ay: 550 };            // hand_grip.png 크기 · 쥐는 자리
   var CY_AT = { x: 1345, y: 648, s: .26, rot: 45 };               // 실린더 좌표계에 얹는 자리(회전·크기)
   function cyHandSVG() {
-    return '<image href="img/hands/hand_grip.png" x="' + -CY_HAND.ax + '" y="' + -CY_HAND.ay +
+    return '<image href="img/hands/hand_grip.webp" x="' + -CY_HAND.ax + '" y="' + -CY_HAND.ay +
       '" width="' + CY_HAND.w + '" height="' + CY_HAND.h + '"/>';
   }
   // BOD병을 양손으로 쥘 때(④ 마개 닫고 회전 · ⑤ 200 mL 취하기) — 같은 그림을 좌우로 마주 보게 놓는다
   var HOLD_S = .24;
   function holdHandSVG() {
-    return '<image href="img/hands/hand_grip.png" x="' + -CY_HAND.ax + '" y="' + -CY_HAND.ay +
+    return '<image href="img/hands/hand_grip.webp" x="' + -CY_HAND.ax + '" y="' + -CY_HAND.ay +
       '" width="' + CY_HAND.w + '" height="' + CY_HAND.h + '"/>';
   }
 
@@ -71,7 +71,7 @@
     var s = '<g id="sPose" opacity="0" style="pointer-events:none">';
     ['s', 'e'].forEach(function (k) {
       var P = POSE3[k], f = TOOL.bulb.rx / P.r;
-      s += '<image id="sPose' + k + '" href="img/hands/pf_' + k + '.png" x="' + r2(-P.cx * f) + '" y="' + r2(-P.cy * f) + '" width="' + r2(P.w * f) + '" height="' + r2(P.h * f) + '" opacity="0"/>';
+      s += '<image id="sPose' + k + '" href="img/hands/pf_' + k + '.webp" x="' + r2(-P.cx * f) + '" y="' + r2(-P.cy * f) + '" width="' + r2(P.w * f) + '" height="' + r2(P.h * f) + '" opacity="0"/>';
     });
     return s + '</g>';
   }
@@ -385,6 +385,7 @@
   }
 
   function splash() {
+    MG.fx('splash');
     for (var i = 0; i < 10; i++) {
       var sd = i % 2 ? 1 : -1;
       S.parts.push({ x: 1000 + sd * (40 + Math.random() * 8), y: 470, vx: sd * (60 + Math.random() * 110), vy: -(110 + Math.random() * 150), r: 3 + Math.random() * 3, life: 1, col: '#e6b25e', floor: 800 });
@@ -631,6 +632,7 @@
     fresh: fresh,
     mount: mount,
     render: render,
+    flow: function () { return Math.max(S.pour || 0, (S.tool.flow || 0) * .5); },   // 물 흐르는 소리 크기(js/sound.js)
     outro: function () { tween(S, 'line', 0, .5); tween(S, 'chk', 0, .4); return camTo('wide', 1.6); },
     inspect: function () {
       return {

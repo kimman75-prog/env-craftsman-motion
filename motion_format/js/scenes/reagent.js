@@ -321,7 +321,7 @@
     var s = '<g id="rPose" opacity="0" style="pointer-events:none;display:none">';
     ['s', 'e', 'd'].forEach(function (k) {
       var P = POSE3[k], f = TOOL.bulb.rx / P.r;   // 크기는 고무구 반지름을 도구의 고무구(rx)에 맞춘다
-      s += '<image id="rPose' + k + '" href="img/hands/pf_' + k + '.png" x="' + r2(-P.cx * f) + '" y="' + r2(-P.cy * f) + '" width="' + r2(P.w * f) + '" height="' + r2(P.h * f) + '" opacity="0"/>';
+      s += '<image id="rPose' + k + '" href="img/hands/pf_' + k + '.webp" x="' + r2(-P.cx * f) + '" y="' + r2(-P.cy * f) + '" width="' + r2(P.w * f) + '" height="' + r2(P.h * f) + '" opacity="0"/>';
     });
     return s + '</g>';
   }
@@ -337,7 +337,7 @@
   }
   /** 손에 든 도구 그림 grip2 위 장(손·필러·피펫 윗부분). 도구(rT) 바로 아래 층 — 고무구·액면·밸브는 rT 가 그 위에 그린다 */
   function gripSVG(i, d) {
-    return '<g class="pop" style="--d:' + d + 's"><g id="rGrip' + i + '" opacity="0" style="pointer-events:none;display:none"><image href="img/hands/grip2.png" x="' + r2(GIMG.x) + '" y="' + r2(GIMG.y) + '" width="' + r2(GIMG.w) + '" height="' + r2(GIMG.h) + '"/></g></g>';
+    return '<g class="pop" style="--d:' + d + 's"><g id="rGrip' + i + '" opacity="0" style="pointer-events:none;display:none"><image href="img/hands/grip2.webp" x="' + r2(GIMG.x) + '" y="' + r2(GIMG.y) + '" width="' + r2(GIMG.w) + '" height="' + r2(GIMG.h) + '"/></g></g>';
   }
   function toolSVG(i, d) {
     var id = 'rT' + i, c = COL[i], G = TOOL;
@@ -361,7 +361,7 @@
       '<ellipse id="' + id + 'Bulb" cx="' + G.bulb.x + '" cy="' + G.bulb.y + '" rx="' + G.bulb.rx + '" ry="' + G.bulb.ry + '" ' + RUB + '/>' +
       '<ellipse id="' + id + 'Hi" cx="-12" cy="-13" rx="6" ry="4.5" fill="#ffffff" opacity=".22"/>' +
       // 그림 grip2 의 아래 장(피펫 끝 줄기) — 위 장(손·필러)은 gripSVG 가 도구 바로 아래 층에 따로 둔다(겉 상자를 손과 피펫으로 나눠 자막 띠 검사가 맞게)
-      '<image id="' + id + 'Tip" href="img/hands/grip2_tip.png" x="' + r2(GTIP.x) + '" y="' + r2(GTIP.y) + '" width="' + r2(GTIP.w) + '" height="' + r2(GTIP.h) + '" opacity="0" style="pointer-events:none"/>' +
+      '<image id="' + id + 'Tip" href="img/hands/grip2_tip.webp" x="' + r2(GTIP.x) + '" y="' + r2(GTIP.y) + '" width="' + r2(GTIP.w) + '" height="' + r2(GTIP.h) + '" opacity="0" style="pointer-events:none"/>' +
       // (소매는 그림 안에서 손목 아래로 흐려 끝낸다 — cut_grip2.py. 길게 이으면 가까운 카메라에서 팔이 자막 띠를 지난다)
       // 피펫 속 시약(그림 위에 덧그림 — 안쪽 유리 면으로 자른다)
       '<g transform="' + PIP_TF + '"><g clip-path="url(#rcPip)"><path id="' + id + 'Liq" d="" fill="' + c.l + '" opacity=".72"/><path id="' + id + 'Men" d="" fill="none" stroke="' + c.d + '" stroke-width=".45"/></g></g>' +
@@ -853,6 +853,7 @@
   }
   function dripToMark(i) { return ACT.drip(i, LV_OVER + 1).then(function () { return ACT.drip(i, LV_OVER + 2); }).then(function () { return ACT.drip(i, LV_MARK); }); }
   function splash() {
+    MG.fx('splash');
     for (var i = 0; i < 10; i++) {
       var side = i % 2 ? 1 : -1;
       S.parts.push({ x: 1000 + side * (42 + Math.random() * 6), y: 476, vx: side * (70 + Math.random() * 120), vy: -(120 + Math.random() * 160), r: 3 + Math.random() * 3, life: 1.1, col: '#8fcbec', floor: 780 });
@@ -1177,6 +1178,7 @@
     mount: mount,
     fresh: fresh,
     render: render,
+    flow: function () { return S.T[S.act].flow * .5; },   // 물 흐르는 소리 크기(js/sound.js)
     outro: function () { tween(S, 'line13', 0, .8); return camTo('wide', 1.6); },
     inspect: function () {
       var a = S.T[0], b = S.T[1];
