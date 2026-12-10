@@ -162,6 +162,33 @@
      }
     ],
     "note": "새 필러(A·S·E 버튼)로 다시 그린 끝방울: 검지가 꼬다리 끝을 덮고 E 버튼은 가려짐. 앞의 capb2/capb3 는 버튼 없는 필러라 구판으로 보존."
+   },
+   "long_filler": {
+    "recommended": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_drop_3.png",
+      "sha": "08a291e90c16"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_drop_1.png",
+      "sha": "efbb98e6da1c"
+     }
+    ],
+    "all": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_drop_1.png",
+      "sha": "efbb98e6da1c"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_drop_2.png",
+      "sha": "3436b3d8e6f7"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_drop_3.png",
+      "sha": "08a291e90c16"
+     }
+    ],
+    "note": "기준 필러(길게)로 다시 그린 최신판. 투명 처리본은 ai_v2/alpha/pfL_*_alpha.png. 끝방울 drop_2 는 검지가 몸통 위로 떠 부적합."
    }
   },
   {
@@ -206,6 +233,37 @@
      }
     ],
     "note": "새 필러+피펫(2 mL 표시·표선)을 든 기본 손. A·S·E 모두 보임. 기존 grip2.png 는 보존. grip2_tip(끝방울 조각)은 연결 때 새 그림에서 다시 자른다."
+   },
+   "long_filler": {
+    "recommended": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_hold_3.png",
+      "sha": "08f6f4750b3b"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_hold_4.png",
+      "sha": "26e08aa502c5"
+     }
+    ],
+    "all": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_hold_1.png",
+      "sha": "0f88ba38f2ad"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_hold_2.png",
+      "sha": "5d95cb8082ca"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_hold_3.png",
+      "sha": "08f6f4750b3b"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_hold_4.png",
+      "sha": "26e08aa502c5"
+     }
+    ],
+    "note": "기준 필러(길게)로 다시 그린 최신판. 투명 처리본은 ai_v2/alpha/pfL_*_alpha.png. 끝방울 drop_2 는 검지가 몸통 위로 떠 부적합."
    }
   },
   {
@@ -358,7 +416,30 @@
      "path": "motion_format/img/ai_v2/pfASE_A_grip1.png",
      "sha": "75e5a096045d"
     }
-   ]
+   ],
+   "long_filler": {
+    "recommended": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_A_1.png",
+      "sha": "efd440d57cc9"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_A_2.png",
+      "sha": "78047d95dfb7"
+     }
+    ],
+    "all": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_A_1.png",
+      "sha": "efd440d57cc9"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_A_2.png",
+      "sha": "78047d95dfb7"
+     }
+    ],
+    "note": "기준 필러(길게)로 다시 그린 최신판. 투명 처리본은 ai_v2/alpha/pfL_*_alpha.png. 끝방울 drop_2 는 검지가 몸통 위로 떠 부적합."
+   }
   },
   {
    "id": "H-PF-ASE-S",
@@ -424,7 +505,42 @@
      "path": "motion_format/img/ai_v2/pfASE_S_full.png",
      "sha": "abd5de8408ce"
     }
-   ]
+   ],
+   "long_filler": {
+    "recommended": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_S_1.png",
+      "sha": "06e8fac9aaa8"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_S_mid.png",
+      "sha": "2034ac89309b"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_S_full.png",
+      "sha": "cf545f65b451"
+     }
+    ],
+    "all": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_S_1.png",
+      "sha": "06e8fac9aaa8"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_S_2.png",
+      "sha": "adc33f4fcbc0"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_S_full.png",
+      "sha": "cf545f65b451"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_S_mid.png",
+      "sha": "2034ac89309b"
+     }
+    ],
+    "note": "기준 필러(길게)로 다시 그린 최신판. 투명 처리본은 ai_v2/alpha/pfL_*_alpha.png. 끝방울 drop_2 는 검지가 몸통 위로 떠 부적합."
+   }
   },
   {
    "id": "H-PF-ASE-E",
@@ -482,7 +598,30 @@
      "path": "motion_format/img/ai_v2/pfASE_E_full.png",
      "sha": "2daaca47e8a7"
     }
-   ]
+   ],
+   "long_filler": {
+    "recommended": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_E_1.png",
+      "sha": "68a7bbbdaf15"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_E_2.png",
+      "sha": "bc9732aef33c"
+     }
+    ],
+    "all": [
+     {
+      "path": "motion_format/img/ai_v2/pfL_E_1.png",
+      "sha": "68a7bbbdaf15"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfL_E_2.png",
+      "sha": "bc9732aef33c"
+     }
+    ],
+    "note": "기준 필러(길게)로 다시 그린 최신판. 투명 처리본은 ai_v2/alpha/pfL_*_alpha.png. 끝방울 drop_2 는 검지가 몸통 위로 떠 부적합."
+   }
   }
  ],
  "apparatus": [
@@ -720,6 +859,66 @@
     "sha": "e71bc5aa4069"
    },
    {
+    "path": "motion_format/img/ai_v2/alpha/pfL_A_1_alpha.png",
+    "sha": "9b8db0defb43"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_A_2_alpha.png",
+    "sha": "378a3de65e37"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_E_1_alpha.png",
+    "sha": "d4f118768b5a"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_E_2_alpha.png",
+    "sha": "ea93301ffeaa"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_S_1_alpha.png",
+    "sha": "6f37bd422227"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_S_2_alpha.png",
+    "sha": "0cef08b19d6a"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_S_full_alpha.png",
+    "sha": "4ffa85c44afd"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_S_mid_alpha.png",
+    "sha": "e62da1778389"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_drop_1_alpha.png",
+    "sha": "8a0d5efff6ec"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_drop_2_alpha.png",
+    "sha": "74a6207fefa0"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_drop_3_alpha.png",
+    "sha": "9bb609628248"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_hold_1_alpha.png",
+    "sha": "859f99789285"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_hold_2_alpha.png",
+    "sha": "39a673275492"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_hold_3_alpha.png",
+    "sha": "bfdf08ad291a"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfL_hold_4_alpha.png",
+    "sha": "5d37690c8159"
+   },
+   {
     "path": "motion_format/img/ai_v2/alpha/pfNEW_drop_1_alpha.png",
     "sha": "8c5ee15f1ad0"
    },
@@ -754,7 +953,8 @@
   ]
  },
  "standard_filler": {
-  "asset": "motion_format/img/apparatus/pipette_filler_ASE_ai_1.png",
-  "rule": "이후 필러가 나오는 모든 그림은 이 A·S·E 버튼 필러를 기준으로 한다(2026-12-10 사용자 지시). 구판(pf_s/pf_e/pf_d/grip2, 버튼 없음)은 폐기하지 않고 보존."
+  "asset": "motion_format/img/apparatus/pipette_filler_ASE_std.png",
+  "rule": "필러가 나오는 모든 그림은 이 기준 필러(A·S·E 버튼 · 공 아래 몸통 길게)를 따른다(2026-12-10 사용자 지시 · 웹: 필러 높이 약 130 mm·공 지름 54 mm, 2 mL 피펫 약 335 mm → 피펫은 필러 높이의 약 2.5배). 이전 판(pf_s/pf_e/pf_d/grip2 구판, pfASE_*, pfNEW_*)은 폐기하지 않고 보존.",
+  "pipette_ratio_note": "hold_3/4 는 피펫이 필러의 약 1.8배(목표 2.5배에 못 미침). 화면에서는 피펫을 코드로 더 길게 이어 그리거나 위쪽만 잘라 쓴다."
  }
 }
