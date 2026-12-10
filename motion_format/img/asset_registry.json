@@ -276,7 +276,7 @@
   {
    "id": "APP-FILLER",
    "kind": "apparatus",
-   "name": "피펫필러(A·S·E 밸브)",
+   "name": "피펫필러(3밸브 · A 위 · S 아래 · E 옆)",
    "origin": "svg-code",
    "scenes": "reagent, sulfuric",
    "driven_by": [
@@ -284,7 +284,32 @@
     "H-PF-E",
     "H-PF-D",
     "H-GRIP2"
-   ]
+   ],
+   "files": {
+    "svg": {
+     "path": "motion_format/img/apparatus/pipette_filler_ASE.svg",
+     "sha": "5c1e7698b36a"
+    },
+    "svg_png": {
+     "path": "motion_format/img/apparatus/pipette_filler_ASE_svg.png",
+     "sha": "fff1e9b4e172"
+    },
+    "ai_1": {
+     "path": "motion_format/img/apparatus/pipette_filler_ASE_ai_1.png",
+     "sha": "be3f537bd51f"
+    },
+    "ai_2": {
+     "path": "motion_format/img/apparatus/pipette_filler_ASE_ai_2.png",
+     "sha": "7ff5aaaf4969"
+    }
+   },
+   "usage": "A: 누른 채 공을 짜서 공기 빼기(오른손 엄지·검지로 A, 왼손으로 공) → A를 놓으면 공이 찌그러진 채 유지 · S: 눌러 액 빨아올리기 · E: 눌러 내보내기",
+   "sources": [
+    "https://www.novatech-usa.com/pdf/Fischer%20Technical%20Pipette%20Filler%20Instructions.pdf",
+    "https://chemtl.york.ac.uk/techniques/quantification/volumetrics/using-pipettes",
+    "https://www.belart.com/corporate/instructions/937881002.pdf"
+   ],
+   "note": "SVG=도해 DB(해설작성규범.db glassware) 정본 그대로 · ai_1/ai_2=나노바나나3 그림(화풍 통일, 글자 A·S·E 확인됨). 기존 손 그림(pf_*)의 필러는 글자 없는 그림 — 손 그림 위에 라벨을 얹을 때는 코드로 얹는다."
   },
   {
    "id": "APP-REAGENT-BOTTLES",

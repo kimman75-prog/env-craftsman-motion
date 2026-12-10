@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 100" width="296" height="400">
+<!-- 피펫필러(3밸브) — 정본: 0_shared-master/lecture-authoring/해설작성규범.db glassware 표 · A=공기 빼기(위) · S=빨아올리기(아래) · E=내보내기(옆) -->
+<style>.bond{stroke:#2b2f45;stroke-width:1.4;fill:none}.rub{fill:#C9CDD4;stroke:#2b2f45;stroke-width:1.4}.gwf{fill:#fff;stroke:#2b2f45;stroke-width:1.6}.symS{font:700 8px system-ui,"Malgun Gothic",sans-serif;text-anchor:middle;fill:#2b2f45}</style>
+<ellipse class="rub" cx="30" cy="52" rx="24" ry="27"/><path class="rub" d="M26 26v-8h8v8z"/><circle class="gwf" cx="30" cy="13" r="7"/><text class="symS" x="30" y="17">A</text><path class="rub" d="M26 78v10h8V78z"/><circle class="gwf" cx="30" cy="86" r="6.5"/><text class="symS" x="30" y="90">S</text><path class="bond" d="M27 93v6M33 93v6"/><path class="rub" d="M52 48h6v8h-6z"/><circle class="gwf" cx="65" cy="52" r="6.5"/><text class="symS" x="65" y="56">E</text>
+</svg>
