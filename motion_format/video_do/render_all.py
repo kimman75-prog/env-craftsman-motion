@@ -10,6 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 FPS = 30
+T0 = 1700000000000
 SPEED = {'home': .8, 'sampling': .8, 'reagent': .8, 'oral': .8, 'sulfuric': .8, 'titration': .8, 'report': .9}   # 서술이 더 느려서 시연을 천천히 찍는다(소리 기준으로 다시 맞춤)
 TAIL = {'report': 15.0}          # 'end' 이후 더 찍을 초(보고서는 끝 훑기·a=4.60 카드까지)
 TAIL_DEFAULT = 4.0
@@ -43,7 +44,7 @@ def cap_scene(root, out, name, clean):
     d = Path(out) / name; d.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b, pg = launch(p, css=HIDE_CHROME if clean else HIDE_CAP)
-        pg.clock.install()
+        pg.clock.install(time=T0); pg.clock.pause_at(T0 + 1000)   # 시계를 멈춰 둔다(안 멈추면 실제 시간이 더해져 장면이 4~5배 빨라진다)
         pg.goto('%s/index.html?scene=%s&demo&mute&speed=%s&unlock' % (root, name, SPEED.get(name, 1.5)))
         steps, last, n, end_f = [], None, 0, None
         t0 = time.time()
@@ -73,7 +74,7 @@ def cap_card(root, out, name):
     d = Path(out) / name; d.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b, pg = launch(p, css='')
-        pg.clock.install()
+        pg.clock.install(time=T0); pg.clock.pause_at(T0 + 1000)   # 시계를 멈춰 둔다(안 멈추면 실제 시간이 더해져 장면이 4~5배 빨라진다)
         pg.goto('%s/video_do/cards.html?card=%s' % (root, name))
         n = 0
         while n < 10 * FPS:
