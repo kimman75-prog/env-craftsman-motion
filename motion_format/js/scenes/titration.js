@@ -41,7 +41,7 @@
   // 비이커(뷰렛 끝 아래) — 입 y=636 · 바닥 y=780
   var BKX = 560, BKRIM = 636, BKBOT = 780, BKW = 80;
   // 뷰렛 위 깔때기 — 입 y=-10 · 꼭지 끝 y=66(뷰렛 입 48~57 에 들어간다)
-  var FNX = 560, FNRIM = -10, FNSTEM = 66;
+  var FNX = 560, FNRIM = -10, FNSTEM = 92;   // 꼭지 끝 y=92: 뷰렛 입(48~57)을 지나 관 속 0 눈금(y=96) 바로 위까지 꽂는다
   function lvlY(v) { return LY0 + PXML * v; }
 
   // ───────────────────────────── 삼각플라스크 모양
@@ -133,7 +133,7 @@
     '<clipPath id="tFlClip"><path d="' + FLASK + '"/></clipPath>',
     '<clipPath id="tBuClip"><rect x="550" y="58" width="20" height="382"/></clipPath>',
     '<clipPath id="tBkClip"><path d="' + BEAKER + '"/></clipPath>',
-    '<clipPath id="tFnClip"><path d="M504 -8 L616 -8 L569 38 L552 38 Z"/><rect x="553" y="30" width="14" height="34"/></clipPath>',
+    '<clipPath id="tFnClip"><path d="M504 -8 L616 -8 L569 38 L552 38 Z"/><rect x="553" y="30" width="14" height="60"/></clipPath>',
     '<filter id="tShS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3d4280" flood-opacity=".18"/></filter>',
     '<filter id="tBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>'
   ].join('\n');
@@ -177,7 +177,7 @@
     '<g id="tFnGrp" opacity="0">',
     ' <g clip-path="url(#tFnClip)"><rect id="tFnLiq" x="496" y="38" width="128" height="0" fill="url(#tThio)"/></g>',
     ' <path d="M502 -10 L618 -10 L570 40 L551 40 Z" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="2.8" stroke-linejoin="round"/>',
-    ' <rect x="552" y="34" width="16" height="34" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="2.4"/>',
+    ' <rect x="553" y="34" width="14" height="58" rx="2" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="2.4"/>',
     ' <ellipse cx="560" cy="-10" rx="58" ry="8" fill="none" stroke="#8f97cf" stroke-width="2.8"/>',
     ' <path d="M512 -2 L554 34" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>',
     '</g>',
