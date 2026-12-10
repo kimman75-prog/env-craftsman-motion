@@ -13,8 +13,9 @@
   var KEY = 'lab2d_paper', strokes = [], redo = [], v, penSeen = false, finger = true, big = false, tool = 'pen', mode = 'blank', marks = [0, 0, 0, 0, 0], k = 1;
   var INK = '#1d2a6b';
 
-  // 파일 하나로 묶은 판에서는 실험 화면 위에 겹쳐 열리므로, 돌아가기는 그 틀을 닫는다
-  if (window.__PQ !== undefined) $('mBack').addEventListener('click', function (e) { e.preventDefault(); parent.__shut(); });
+  // 실험 화면 위에 겹쳐 열리므로, 돌아가기는 그 틀을 닫는다
+  var IN = window.__PQ !== undefined || /[?&]in=1/.test(location.search);
+  if (IN) $('mBack').addEventListener('click', function (e) { e.preventDefault(); parent.postMessage('pen-shut', '*'); });
 
   // ───────────────────────────── 문제
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -213,7 +214,7 @@
   if (QM) mode = QM[1]; else try { if (localStorage.getItem(KEY + '_mode') === 'trace') mode = 'trace'; } catch (e) { /* 저장 못 읽음 */ }
   var had = load(); setMode(mode); paintMore(); size();
   if (had && strokes.length) { $('q').hidden = true; note('쓰던 노트를 이어서 열었어요.'); } else if (QM) start(mode);
-  if (window.__PQ === undefined && window.self !== window.top) $('mBack').hidden = true;   // 홈페이지 안에 넣어 쓸 때
+  if (!IN && window.self !== window.top) $('mBack').hidden = true;   // 홈페이지 안에 넣어 쓸 때
   if (window.ResizeObserver) { var ro = new ResizeObserver(size); ro.observe(desk); } else window.addEventListener('resize', size);
   window.__paper = { state: function () { return { strokes: strokes.length, v: v, finger: finger, pen: penSeen, marks: marks, tool: tool, mode: mode }; } };
 })();

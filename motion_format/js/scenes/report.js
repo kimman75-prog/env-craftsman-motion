@@ -228,7 +228,7 @@
       say: function () { return 'a = ' + NEXT_A + ' mL일 때도 이렇게\n모든 내용을 적고 계산해야 해요.'; }
     },
     next: { k: '←', t: '처음으로', home: true },
-    extra: { k: '✎', t: '펜으로 직접 써 보기', href: 'paper.html?a=' + NEXT_A },
+    extra: { k: '✎', t: '펜으로 직접 써 보기', href: 'paper.html?a=' + NEXT_A, auto: 5000 },
     steps: STEPS,
     fresh: fresh,
     mount: mount,

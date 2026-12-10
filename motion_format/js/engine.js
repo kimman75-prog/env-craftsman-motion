@@ -270,12 +270,31 @@
         var x = document.createElement('button');
         x.type = 'button'; x.className = 'ch ch-one'; x.innerHTML = '<span class="ch-k"></span><span class="ch-t"></span>';
         x.firstChild.textContent = SC.extra.k; x.lastChild.textContent = SC.extra.t;
-        x.addEventListener('click', function () { if (window.__paper) window.__paper(SC.extra.href); else location.href = SC.extra.href; });
-        chBox.appendChild(x);
+        x.addEventListener('click', function () { openExtra(); });
+        chBox.insertBefore(x, b);
+        var run = runId;                      // 끝나면 저절로 이어진다(시연 보기는 빼고)
+        if (SC.extra.auto && !/[?&]demo/.test(location.search)) later(function () { hushed().then(function () { if (run === runId && !document.getElementById('penF')) openExtra(); }); }, SC.extra.auto);
       }
       requestAnimationFrame(function () { requestAnimationFrame(function () { Array.prototype.forEach.call(chBox.children, function (c) { c.classList.add('in'); }); }); });
     });
   }
+
+  // ───────────────────────────── 펜 실습 노트: 다른 쪽으로 옮겨 가지 않고 실험 화면 위에 전체 화면으로 겹쳐 연다
+  window.__shut = function () { var f = document.getElementById('penF'); if (f) f.remove(); };
+  window.__paper = function (href) {
+    window.__shut();
+    var f = document.createElement('iframe'), q = href.split('?')[1] || '';
+    f.id = 'penF'; f.title = '펜 실습 노트';
+    f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#22244a';
+    if (window.__PAPER) f.srcdoc = window.__PAPER.replace('<head>', '<head><script>window.__PQ=' + JSON.stringify(q ? '?' + q : '') + '<\/script>');   // 파일 하나로 묶은 판
+    else f.src = 'paper.html?in=1' + (q ? '&' + q : '');
+    document.body.appendChild(f);
+  };
+  window.addEventListener('message', function (e) { if (e.data === 'pen-shut') window.__shut(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="paper.html"]'); if (a) { e.preventDefault(); window.__paper(a.getAttribute('href')); }
+  }, true);
+  function openExtra() { window.__paper(SC.extra.href); }
 
   /** from = 시작할 단계 번호. 0 이면 여는 화면(제목·콜아웃)부터, 1 이상이면 그 단계의 setup() 으로 상태를 만들고 바로 들어간다 */
   function start(from) {

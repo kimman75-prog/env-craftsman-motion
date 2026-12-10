@@ -45,24 +45,9 @@ html = html[:i] + shim + html[i:]
 paper = read('paper.html')
 paper = re.sub(r'<link rel="stylesheet" href="(css/[^"]+\.css)">', css, paper)
 paper = re.sub(r'<script src="(js/[^"]+\.js)"></script>', js, paper)
-pen = '<script>\nwindow.__PAPER = %s;\n%s\n</script>\n' % (json.dumps(paper, ensure_ascii=False).replace('</', '<\\/').replace('<!--', '<\\u0021--'), r"""(function () {
-  var f;
-  window.__shut = function () { if (f) { f.remove(); f = null; } };
-  window.__paper = function (href) {
-    window.__shut(); f = document.createElement('iframe'); f.title = '펜 실습 노트';
-    f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#22244a';
-    f.srcdoc = window.__PAPER.replace(/<head>/, '<head><script>window.__PQ=' + JSON.stringify((href.split('?')[1] ? '?' + href.split('?')[1] : '')) + '<\/script>');
-    document.body.appendChild(f);
-  };
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="paper.html"]'); if (a) { e.preventDefault(); window.__paper(a.getAttribute('href')); }
-  }, true);
-})();""")
+pen = '<script>\nwindow.__PAPER = %s;\n</script>\n' % (json.dumps(paper, ensure_ascii=False).replace('</', '<\\/').replace('<!--', '<\\u0021--'))
 i = html.index('<script>')
 html = html[:i] + pen + html[i:]
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(html, encoding='utf-8')
-# 홈페이지에 올릴 펜 실습 노트만 따로(파일 하나 · 다른 파일 필요 없음)
-solo = re.sub(r'\s*<a id="mBack".*?</a>', '\n  <a id="mBack" hidden></a>', paper)
-(OUT.parent / (OUT.stem + '_펜쓰기.html')).write_text(solo, encoding='utf-8')
 print('saved', OUT, '%.1f MB' % (OUT.stat().st_size / 1048576), '· 그림', len(imgs), '개')

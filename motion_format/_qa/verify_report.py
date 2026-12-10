@@ -101,7 +101,7 @@ def main(shots, section, sizes):
                 st = state(pg)
                 rec('[%s] 시연 완주 · 실수 0' % tag, done == DONE_LABEL and st['miss'] == 0, {'done': done, 'miss': st['miss']})
                 ttl = pg.evaluate("document.querySelector('#title .sv-title').textContent")
-                nx = pg.evaluate("""() => { const b = document.querySelector('#choices .ch-one');
+                nx = pg.evaluate("""() => { const b = document.querySelector('#choices .ch-one:last-child');
                     return b ? {disabled: b.disabled, text: b.textContent} : null; }""")
                 rec('[%s] 끝 화면 · 완료 제목·처음으로 단추' % tag,
                     ttl == DONE_LABEL and bool(nx) and nx['disabled'] is False and '처음으로' in nx['text'],
@@ -200,7 +200,7 @@ def main(shots, section, sizes):
             except Exception:
                 pass
             pg.wait_for_timeout(400)
-            btn = pg.evaluate("""() => { const b = document.querySelector('#choices .ch-one');
+            btn = pg.evaluate("""() => { const b = document.querySelector('#choices .ch-one:last-child');
                 return b ? {disabled: b.disabled, text: b.textContent} : null; }""")
             rec('8번 끝 화면 「다음 파트」 단추 활성', bool(btn) and btn['disabled'] is False, btn)
             if btn and not btn['disabled']:
