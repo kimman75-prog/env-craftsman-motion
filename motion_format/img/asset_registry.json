@@ -130,7 +130,11 @@
       "sha": "f5ac914ad5fe"
      }
     ],
-    "note": "끝방울: 검지 끝으로 옆 꼬다리 끝을 덮어 막고 안으로 당김(2026-12-10 사용자 요청). capb3 가 가장 가까움. cap1~3 은 A·E 글자가 생성돼 부적합(보존)."
+    "note": "끝방울: 검지 끝으로 옆 꼬다리 끝을 덮어 막고 안으로 당김(2026-12-10 사용자 요청). capb3 가 가장 가까움. cap1~3 은 A·E 글자가 생성돼 부적합(보존). 사용자 승인: capb2·capb3 둘 다 '완벽'(2026-12-10).",
+    "approved": [
+     "motion_format/img/ai_v2/pf_d_v2_capb2.png",
+     "motion_format/img/ai_v2/pf_d_v2_capb3.png"
+    ]
    }
   },
   {
@@ -221,6 +225,38 @@
     "titration"
    ],
    "note": "누르는/돌리는 손. 자리표 다시 재기. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py)."
+  },
+  {
+   "id": "H-PF-AIR",
+   "kind": "hand",
+   "name": "에어 빼기(A) — 오른손 엄지·검지로 위 밸브를 집고 왼손으로 공을 짜 홀쭉하게",
+   "origin": "png",
+   "original": null,
+   "v2": null,
+   "v2_status": "candidate",
+   "drives": [
+    "APP-FILLER",
+    "APP-PIPETTE"
+   ],
+   "scenes": [
+    "reagent",
+    "sulfuric"
+   ],
+   "candidates": [
+    {
+     "path": "motion_format/img/ai_v2/pf_air_v2_1.png",
+     "sha": "8264926c2cc3"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pf_air_v2_2.png",
+     "sha": "e8492258224b"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pf_air_v2_3.png",
+     "sha": "246bd4b20281"
+    }
+   ],
+   "note": "원래 코드/그림에 없던 새 자세(기존 그림 폐기 없음). 두 손. 화면 연결 시 알파 자르기·자리표 필요. 후보 3장 중 사용자 선택 대기. 첫 시도(한 손, pf_a_v2_*)는 틀린 자세라 보존만."
   }
  ],
  "apparatus": [
