@@ -799,6 +799,21 @@
    "origin": "svg-code",
    "scenes": "titration",
    "driven_by": []
+  },
+  {
+   "id": "APP-STAND",
+   "kind": "apparatus",
+   "name": "뷰렛 스탠드(받침 판·막대·보스헤드·뷰렛 집게)",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": [],
+   "structure": "쇠 받침 판(고무 발) 위에 막대가 뷰렛 가까이 서고, 막대의 보스헤드(위·옆 조임 나사)에서 뻗은 집게가 뷰렛 관을 두 갈래로 감싸 옆 나사로 조인다.",
+   "code": "motion_format/js/scenes/titration.js standSVG() · STAND_X=760",
+   "note": "2026-12-10 사용자 지적으로 수정: 이전에는 막대가 뷰렛에서 440px 떨어지고 긴 막대 하나가 위에서 뻗은 비현실적 모양이었음. 웹(Wikipedia Burette clamp, LK Labkorea 카탈로그 등) 확인. 받침 판은 하단 자막 띠에 가려 화면에서 안 보임.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Burette_clamp",
+    "https://www.thelabstockroom.com/blogs/articles/lab-stand-guide-metal-retort-stands-rods-and-clamps"
+   ]
   }
  ],
  "people": [
