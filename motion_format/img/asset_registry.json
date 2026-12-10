@@ -256,7 +256,91 @@
      "sha": "246bd4b20281"
     }
    ],
-   "note": "원래 코드/그림에 없던 새 자세(기존 그림 폐기 없음). 두 손. 화면 연결 시 알파 자르기·자리표 필요. 후보 3장 중 사용자 선택 대기. 첫 시도(한 손, pf_a_v2_*)는 틀린 자세라 보존만."
+   "note": "원래 코드/그림에 없던 새 자세(기존 그림 폐기 없음). 두 손. 화면 연결 시 알파 자르기·자리표 필요. 후보 3장 중 사용자 선택 대기. 첫 시도(한 손, pf_a_v2_*)는 틀린 자세라 보존만. → 버튼 없는 그림이라 H-PF-ASE-A/S/E 로 대체(삭제하지 않음)."
+  },
+  {
+   "id": "H-PF-ASE-A",
+   "kind": "hand",
+   "name": "A 버튼(위) — 오른손 엄지·검지로 누르고 왼손으로 공을 짜 홀쭉하게",
+   "origin": "png",
+   "original": null,
+   "v2": null,
+   "v2_status": "candidate",
+   "drives": [
+    "APP-FILLER"
+   ],
+   "scenes": [
+    "reagent",
+    "sulfuric"
+   ],
+   "candidates": [
+    {
+     "path": "motion_format/img/ai_v2/pfASE_A_1.png",
+     "sha": "ed713fda50d4"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_A_2.png",
+     "sha": "eb8b9b8f3540"
+    }
+   ],
+   "recommended": "motion_format/img/ai_v2/pfASE_A_2.png",
+   "note": "새 필러(apparatus/pipette_filler_ASE_ai_1.png, A·S·E 버튼 있음) 위에 그린 누르는 손. 사용자 최종 선택 대기. 화면 연결 시 알파 자르기·자리표 필요."
+  },
+  {
+   "id": "H-PF-ASE-S",
+   "kind": "hand",
+   "name": "S 버튼(공 아래) — 오른손 엄지·검지로 누름",
+   "origin": "png",
+   "original": null,
+   "v2": null,
+   "v2_status": "candidate",
+   "drives": [
+    "APP-FILLER"
+   ],
+   "scenes": [
+    "reagent",
+    "sulfuric"
+   ],
+   "candidates": [
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_1.png",
+     "sha": "9e3c3b95604f"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_2.png",
+     "sha": "6701e512ef90"
+    }
+   ],
+   "recommended": "motion_format/img/ai_v2/pfASE_S_2.png",
+   "note": "새 필러(apparatus/pipette_filler_ASE_ai_1.png, A·S·E 버튼 있음) 위에 그린 누르는 손. 사용자 최종 선택 대기. 화면 연결 시 알파 자르기·자리표 필요."
+  },
+  {
+   "id": "H-PF-ASE-E",
+   "kind": "hand",
+   "name": "E 버튼(옆 꼬다리) — 오른손 엄지·검지로 누름",
+   "origin": "png",
+   "original": null,
+   "v2": null,
+   "v2_status": "candidate",
+   "drives": [
+    "APP-FILLER"
+   ],
+   "scenes": [
+    "reagent",
+    "sulfuric"
+   ],
+   "candidates": [
+    {
+     "path": "motion_format/img/ai_v2/pfASE_E_1.png",
+     "sha": "689daa322475"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_E_2.png",
+     "sha": "97b1b7e77773"
+    }
+   ],
+   "recommended": "motion_format/img/ai_v2/pfASE_E_1.png",
+   "note": "새 필러(apparatus/pipette_filler_ASE_ai_1.png, A·S·E 버튼 있음) 위에 그린 누르는 손. 사용자 최종 선택 대기. 화면 연결 시 알파 자르기·자리표 필요."
   }
  ],
  "apparatus": [
