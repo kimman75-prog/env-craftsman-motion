@@ -135,6 +135,33 @@
      "motion_format/img/ai_v2/pf_d_v2_capb2.png",
      "motion_format/img/ai_v2/pf_d_v2_capb3.png"
     ]
+   },
+   "new_filler": {
+    "approved": [
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_drop_2.png",
+      "sha": "cf5533689e01"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_drop_3.png",
+      "sha": "c33c1523bc07"
+     }
+    ],
+    "candidates": [
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_drop_1.png",
+      "sha": "ced677d9a285"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_drop_2.png",
+      "sha": "cf5533689e01"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_drop_3.png",
+      "sha": "c33c1523bc07"
+     }
+    ],
+    "note": "새 필러(A·S·E 버튼)로 다시 그린 끝방울: 검지가 꼬다리 끝을 덮고 E 버튼은 가려짐. 앞의 capb2/capb3 는 버튼 없는 필러라 구판으로 보존."
    }
   },
   {
@@ -158,7 +185,28 @@
    "scenes": [
     "reagent"
    ],
-   "note": "개선본에서 A·E·S 글자와 2 mL 표시가 사라짐 → 그대로 쓰면 숫자·글자 보존 규칙 위반. 글자는 코드로 따로 얹거나 다시 생성."
+   "note": "개선본에서 A·E·S 글자와 2 mL 표시가 사라짐 → 그대로 쓰면 숫자·글자 보존 규칙 위반. 글자는 코드로 따로 얹거나 다시 생성.",
+   "new_filler": {
+    "recommended": {
+     "path": "motion_format/img/ai_v2/pfNEW_hold_3.png",
+     "sha": "f48e78bdb8ac"
+    },
+    "candidates": [
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_hold_1.png",
+      "sha": "388d19704994"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_hold_2.png",
+      "sha": "e67c354d3610"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pfNEW_hold_3.png",
+      "sha": "f48e78bdb8ac"
+     }
+    ],
+    "note": "새 필러+피펫(2 mL 표시·표선)을 든 기본 손. A·S·E 모두 보임. 기존 grip2.png 는 보존. grip2_tip(끝방울 조각)은 연결 때 새 그림에서 다시 자른다."
+   }
   },
   {
    "id": "H-GRIP2-TIP",
@@ -643,5 +691,70 @@
    "origin": "svg-code",
    "scenes": "travel"
   }
- ]
+ ],
+ "alpha_set": {
+  "note": "흰 바탕을 투명하게 자른 화면용 그림(png·webp). 소매 가장자리는 약간 거침(화면 바탕이 거의 흰색이라 무방). 위치 값(자리표)은 아직 재지 않음.",
+  "files": [
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfASE_A_grip1_alpha.png",
+    "sha": "885387a3c879"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfASE_E_full_alpha.png",
+    "sha": "de76e07f286e"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfASE_E_grip1_alpha.png",
+    "sha": "b7f1c2eaae4b"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfASE_S_full_alpha.png",
+    "sha": "d41c694b3de2"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfASE_S_grip2_alpha.png",
+    "sha": "2a7405195297"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfASE_S_mid_alpha.png",
+    "sha": "e71bc5aa4069"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfNEW_drop_1_alpha.png",
+    "sha": "8c5ee15f1ad0"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfNEW_drop_2_alpha.png",
+    "sha": "3c2d3d499611"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfNEW_drop_3_alpha.png",
+    "sha": "f5476d505897"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfNEW_hold_1_alpha.png",
+    "sha": "bc349e9c9614"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfNEW_hold_2_alpha.png",
+    "sha": "bdf5bf58a013"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pfNEW_hold_3_alpha.png",
+    "sha": "cbd36d7f1820"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pf_d_v2_capb2_alpha.png",
+    "sha": "fbc5125c899c"
+   },
+   {
+    "path": "motion_format/img/ai_v2/alpha/pf_d_v2_capb3_alpha.png",
+    "sha": "9c56751b010e"
+   }
+  ]
+ },
+ "standard_filler": {
+  "asset": "motion_format/img/apparatus/pipette_filler_ASE_ai_1.png",
+  "rule": "이후 필러가 나오는 모든 그림은 이 A·S·E 버튼 필러를 기준으로 한다(2026-12-10 사용자 지시). 구판(pf_s/pf_e/pf_d/grip2, 버튼 없음)은 폐기하지 않고 보존."
+ }
 }
