@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영상용 카드 — 인트로 · 엔딩</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<!-- 주소: cards.html?card=intro | end   (시간은 performance.now 로 흘러 가상 시계로도 그대로 찍힌다) -->
+<div id="stage">
+  <div class="bgdots"></div><div class="orb o1"></div><div class="orb o2"></div>
+
+  <section id="intro" class="card">
+    <div class="tag" id="iTag">환경기능사 실기 · 용존산소</div>
+    <h1 id="iTitle">환경기능사 실기시험법</h1>
+    <p id="iSub">용존산소 측정 · 적정법</p>
+    <ol id="iSteps"></ol>
+  </section>
+
+  <section id="end" class="card">
+    <svg id="eFlask" viewBox="0 0 300 380" aria-hidden="true">
+      <defs>
+        <clipPath id="eClip"><path d="M118 40 H182 V140 L262 320 Q272 352 238 352 H62 Q28 352 38 320 L118 140 Z"/></clipPath>
+        <linearGradient id="eGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#dfe3f8" stop-opacity=".6"/></linearGradient>
+      </defs>
+      <rect id="eLiq" x="0" y="190" width="300" height="200" clip-path="url(#eClip)" fill="#c88a2e"/>
+      <path d="M118 40 H182 V140 L262 320 Q272 352 238 352 H62 Q28 352 38 320 L118 140 Z" fill="url(#eGlass)" fill-opacity=".25" stroke="#8f97cf" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="108" y="26" width="84" height="16" rx="8" fill="#fff" stroke="#8f97cf" stroke-width="5"/>
+      <text x="150" y="300" text-anchor="middle" style="font-size:30px;font-weight:800;fill:#4f57a8;paint-order:stroke;stroke:#fff;stroke-width:5">250 mL</text>
+    </svg>
+    <div id="eChips"></div>
+    <div id="eSay">색 변화를 기억하세요</div>
+    <div id="eBrand"><b>윙크 환경기능사</b><span>loveinshine.pages.dev</span></div>
+  </section>
+</div>
+<script src="cards.js"></script>
+</body>
+</html>
