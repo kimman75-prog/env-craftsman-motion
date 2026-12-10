@@ -122,7 +122,8 @@
     [25, 75, 125, 175, 225].forEach(function (v) {
       s += '<path d="M1272 ' + r1(cy(v)) + ' H1280" stroke="#b9bfe2" stroke-width="1.6"/>';
     });
-    s += '<text x="1330" y="737" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#5b5f78">' + NAME.cyl + '</text>';
+    s += '<text x="1330" y="725" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#5b5f78">' + NAME.cyl + '</text>' +
+      '<text x="1330" y="745" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#4f57a8">250 mL</text>';   // 용량(내 자료: 메스실린더 250 mL)
     return s;
   }
   var FLASK_D = 'M-14 -66 L-34 -10 Q-37 0 -27 0 L27 0 Q37 0 34 -10 L14 -66 Z';
@@ -131,7 +132,8 @@
       '<path d="' + FLASK_D + '" fill="url(#sgGlass)" stroke="#8f97cf" stroke-width="1.8" stroke-linejoin="round"/>' +
       '<path d="M-12 -100 L-12 -64 L12 -64 L12 -100 Z" fill="url(#sgGlass)" stroke="#8f97cf" stroke-width="1.8"/>' +
       '<rect x="-15" y="-104" width="30" height="7" rx="3" fill="#c9cdec"/>' +
-      '<path d="M-30 4 Q-6 -4 12 2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/></g>';
+      '<path d="M-30 4 Q-6 -4 12 2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/>' +
+      '<text x="0" y="-22" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#4f57a8">250 mL</text></g>';   // 용량(내 자료: 삼각플라스크 250 mL)
   }
 
   // ───────────────────────────── 장면 그림

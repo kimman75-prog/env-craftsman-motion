@@ -4,7 +4,8 @@
  "rules": [
   "기존 그림은 폐기하지 않는다. 개선본은 img/ai_v2/ 에 따로 둔다.",
   "v2 는 candidate 일 뿐 화면 연결 전에 자리표 재측정·알파 자르기·글자 보존 확인을 거친다.",
-  "숫자·단위·시약 이름은 그림 안에서 바뀌면 rejected."
+  "숫자·단위·시약 이름은 그림 안에서 바뀌면 rejected.",
+  "모든 실험기구는 가능하면 용량을 적는다(내 자료 lab3d 의 용량 기준). 숫자는 임의로 만들지 않는다."
  ],
  "generator": {
   "model": "gemini-nano-banana-3 (Vertex AI, global)",
@@ -636,7 +637,8 @@
     "H-PF-E",
     "H-PF-D",
     "H-GRIP2"
-   ]
+   ],
+   "capacity": "1 mL(황산망간·알칼리성 아자이드·전분) 또는 2 mL(황산) — 내 자료 lab3d"
   },
   {
    "id": "APP-FILLER",
@@ -694,7 +696,8 @@
    "scenes": "sulfuric",
    "driven_by": [
     "H-GRIP"
-   ]
+   ],
+   "capacity": "250 mL (눈금 0~250)"
   },
   {
    "id": "APP-BOD",
@@ -704,7 +707,8 @@
    "scenes": "sampling, reagent, sulfuric",
    "driven_by": [
     "H-GRIP"
-   ]
+   ],
+   "capacity": "300 mL"
   },
   {
    "id": "APP-FLASK",
@@ -716,14 +720,15 @@
    "files": {
     "svg": {
      "path": "motion_format/img/apparatus/erlenmeyer_flask.svg",
-     "sha": "a72369db4492"
+     "sha": "29d3e5d43bee"
     },
     "png": {
      "path": "motion_format/img/apparatus/erlenmeyer_flask.png",
-     "sha": "057187d31090"
+     "sha": "bb033902517f"
     }
    },
-   "export_note": "titration.js 가 그리는 SVG 를 장면에서 그대로 뽑은 단독 에셋(2026-12-10). 코드가 정본이고 이 파일은 사본·확인용."
+   "export_note": "titration.js 가 그리는 SVG 를 장면에서 그대로 뽑은 단독 에셋(2026-12-10). 코드가 정본이고 이 파일은 사본·확인용.",
+   "capacity": "250 mL (200 mL 표선까지 시료 · 내 자료 do_erlenmeyer)"
   },
   {
    "id": "APP-H2SO4-BOTTLE",
@@ -741,7 +746,8 @@
    "name": "뷰렛(50 mL · 0 눈금 y=96)",
    "origin": "svg-code",
    "scenes": "titration",
-   "driven_by": []
+   "driven_by": [],
+   "capacity": "50 mL (0.025 N 티오황산나트륨)"
   },
   {
    "id": "APP-BURETTE-COCK",
@@ -763,14 +769,15 @@
    "files": {
     "svg": {
      "path": "motion_format/img/apparatus/funnel.svg",
-     "sha": "0a1cbab717ac"
+     "sha": "6af7838e1c20"
     },
     "png": {
      "path": "motion_format/img/apparatus/funnel.png",
-     "sha": "a36216dc2bca"
+     "sha": "2eaaba74c00f"
     }
    },
-   "export_note": "titration.js 가 그리는 SVG 를 장면에서 그대로 뽑은 단독 에셋(2026-12-10). 코드가 정본이고 이 파일은 사본·확인용."
+   "export_note": "titration.js 가 그리는 SVG 를 장면에서 그대로 뽑은 단독 에셋(2026-12-10). 코드가 정본이고 이 파일은 사본·확인용.",
+   "shape": "꼭지 끝: 왼쪽이 길고 오른쪽이 비스듬히 잘린 뾰족한 모양(2026-12-10 사용자 지적 반영)"
   },
   {
    "id": "APP-BEAKER",
@@ -782,14 +789,15 @@
    "files": {
     "svg": {
      "path": "motion_format/img/apparatus/beaker.svg",
-     "sha": "4273d0aca07f"
+     "sha": "b0cbb20767dd"
     },
     "png": {
      "path": "motion_format/img/apparatus/beaker.png",
-     "sha": "64c372bc94c3"
+     "sha": "371ad74fddc8"
     }
    },
-   "export_note": "titration.js 가 그리는 SVG 를 장면에서 그대로 뽑은 단독 에셋(2026-12-10). 코드가 정본이고 이 파일은 사본·확인용."
+   "export_note": "titration.js 가 그리는 SVG 를 장면에서 그대로 뽑은 단독 에셋(2026-12-10). 코드가 정본이고 이 파일은 사본·확인용.",
+   "capacity": "100 mL (뷰렛 세척용 · 내 자료 lab3d do_beaker_rinse) · 20 mL 간격 눈금"
   },
   {
    "id": "APP-THIO-BOTTLE",
@@ -852,7 +860,7 @@
    "files": {
     "svg": {
      "path": "motion_format/img/apparatus/burette_stand.svg",
-     "sha": "6174360231f8"
+     "sha": "59114c792ed4"
     },
     "png": {
      "path": "motion_format/img/apparatus/burette_stand.png",
@@ -860,7 +868,7 @@
     },
     "scene_with_burette": {
      "path": "motion_format/img/apparatus/burette_with_stand_scene.png",
-     "sha": "595ccd522f50"
+     "sha": "382e63bc67fc"
     }
    },
    "export_note": "titration.js 가 그리는 SVG 를 장면에서 그대로 뽑은 단독 에셋(2026-12-10). 코드가 정본이고 이 파일은 사본·확인용.",

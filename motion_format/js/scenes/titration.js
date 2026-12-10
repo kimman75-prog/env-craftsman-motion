@@ -152,7 +152,7 @@
     '<clipPath id="tFlClip"><path d="' + FLASK + '"/></clipPath>',
     '<clipPath id="tBuClip"><rect x="550" y="58" width="20" height="382"/></clipPath>',
     '<clipPath id="tBkClip"><path d="' + BEAKER + '"/></clipPath>',
-    '<clipPath id="tFnClip"><path d="M504 -8 L616 -8 L569 38 L552 38 Z"/><rect x="553" y="30" width="14" height="60"/></clipPath>',
+    '<clipPath id="tFnClip"><path d="M504 -8 L616 -8 L569 38 L552 38 Z"/><path d="M553 30 V98 L567 78 V30 Z"/></clipPath>',
     '<filter id="tShS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3d4280" flood-opacity=".18"/></filter>',
     '<filter id="tBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>'
   ].join('\n');
@@ -191,12 +191,15 @@
     '<rect x="400" y="196" width="114" height="52" rx="11" fill="#ffffff" fill-opacity=".94" stroke="#c9cdec" stroke-width="2"/>' +
     '<text x="457" y="218" text-anchor="middle" style="font-size:13.5px;font-weight:800;fill:#4f57a8">0.025 N</text>' +
     '<text x="457" y="238" text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:#5b5f78">Na₂S₂O₃</text></g>',
+    // 뷰렛 용량(50 mL)
+    '<text x="540" y="128" text-anchor="end" style="font-size:12px;font-weight:800;fill:#4f57a8">50 mL</text>',
 
     // ── 깔때기(뷰렛 위 · S.funY 만큼 들어 올려 꽂고 뺀다)
     '<g id="tFnGrp" opacity="0">',
     ' <g clip-path="url(#tFnClip)"><rect id="tFnLiq" x="496" y="38" width="128" height="0" fill="url(#tThio)"/></g>',
     ' <path d="M502 -10 L618 -10 L570 40 L551 40 Z" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="2.8" stroke-linejoin="round"/>',
-    ' <rect x="553" y="34" width="14" height="58" rx="2" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="2.4"/>',
+    // 꼭지: 왼쪽이 길고 오른쪽이 짧게 비스듬히 잘린 뾰족한 끝(실물 깔때기 꼭지)
+    ' <path d="M553 34 V98 L567 78 V34 Z" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="2.4" stroke-linejoin="round"/>',
     ' <ellipse cx="560" cy="-10" rx="58" ry="8" fill="none" stroke="#8f97cf" stroke-width="2.8"/>',
     ' <path d="M512 -2 L554 34" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>',
     '</g>',
@@ -211,8 +214,17 @@
     ' <path d="' + BEAKER + '" fill="url(#tGlass)" stroke="#8f97cf" stroke-width="3" stroke-linejoin="round"/>',
     ' <ellipse cx="' + BKX + '" cy="' + BKRIM + '" rx="' + BKW + '" ry="7.5" fill="none" stroke="#8f97cf" stroke-width="2.8"/>',
     ' <path d="M480 636 q-9 -1 -12 7" fill="none" stroke="#8f97cf" stroke-width="2.6" stroke-linecap="round"/>',
-    ' <path d="M618 654 h11 M618 682 h11 M618 710 h11" stroke="#b9bfe2" stroke-width="1.6"/>',
-    ' <text x="' + (BKX - 44) + '" y="666" style="font-size:12px;font-weight:700;fill:#8a90c8">비이커</text>',
+    // 눈금: 100 mL 비이커(내 자료: 뷰렛 세척용 100 mL) — 20 mL 간격 큰 눈금(숫자) 사이 작은 눈금, 바닥 y=776 이 0
+    ' <g stroke="#9aa0cf" stroke-width="1.6" fill="none"><path d="' + [0, 1, 2, 3, 4].map(function (k) {
+      var y = 776 - (k + 1) * 26, w = 626 - (776 - y) * 15 / 144;       // 오른쪽 벽 안쪽
+      return 'M' + (w - 16) + ' ' + y + ' H' + (w - 2) + ' M' + (w - 9) + ' ' + (y + 13) + ' H' + (w - 2);
+    }).join(' ') + '"/></g>',
+    ' <g style="font-size:11px;font-weight:700;fill:#7f87c0" text-anchor="end">' + [[1, '20'], [2, '40'], [3, '60'], [4, '80'], [5, '100']].map(function (q) {
+      var y = 776 - q[0] * 26, w = 626 - (776 - y) * 15 / 144;
+      return '<text x="' + (w - 19) + '" y="' + (y + 4) + '">' + q[1] + '</text>';
+    }).join('') + '</g>',
+    ' <text x="' + (BKX - 46) + '" y="662" style="font-size:12px;font-weight:700;fill:#8a90c8">비이커</text>',
+    ' <text x="' + (BKX - 46) + '" y="678" style="font-size:11px;font-weight:700;fill:#8a90c8">100 mL</text>',
     '</g>',
 
     // ── 삼각플라스크(속 → 유리 → 손)
@@ -225,6 +237,8 @@
     ' </g>',
     ' <path d="' + FLASK + '" fill="none" stroke="#8f97cf" stroke-width="3.4" stroke-linejoin="round"/>',
     ' <path d="' + FLASK + '" fill="url(#tGlass)"/>',
+    // 용량 표시(내 자료: 삼각플라스크 250 mL · 시료는 200 mL 표선까지)
+    ' <text x="' + FLX + '" y="752" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#4f57a8;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round">250 mL</text>',
     ' <rect x="' + (FLX - FNW - 5) + '" y="' + (FRIM - 7) + '" width="' + (2 * FNW + 10) + '" height="11" rx="5" fill="#eef1fb" stroke="#8f97cf" stroke-width="2.4"/>',
     ' <path d="M512 700 L512 744" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>',
     '</g>',

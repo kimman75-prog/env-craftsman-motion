@@ -8,17 +8,18 @@
 <clipPath id="tFlClip"><path d="M543 556 L543 604 C543 634 493 650 493 690 L493 756 Q493 772 511 772 L609 772 Q627 772 627 756 L627 690 C627 650 577 634 577 604 L577 556 Z"></path></clipPath>
 <clipPath id="tBuClip"><rect x="550" y="58" width="20" height="382"></rect></clipPath>
 <clipPath id="tBkClip"><path d="M480 636 L489 772 Q489 780 499 780 L621 780 Q631 780 631 772 L640 636 Z"></path></clipPath>
-<clipPath id="tFnClip"><path d="M504 -8 L616 -8 L569 38 L552 38 Z"></path><rect x="553" y="30" width="14" height="60"></rect></clipPath>
+<clipPath id="tFnClip"><path d="M504 -8 L616 -8 L569 38 L552 38 Z"></path><path d="M553 30 V98 L567 78 V30 Z"></path></clipPath>
 <filter id="tShS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3d4280" flood-opacity=".18"></feDropShadow></filter>
 <filter id="tBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs><g id="tFlGrp">
  <g clip-path="url(#tFlClip)">
   <rect id="tLiq" x="470" y="679.4" width="180" height="94.6" fill="rgb(223,164,71)"></rect>
   <rect id="tLiqTop" x="470" y="679.4" width="180" height="26" fill="#ffffff" opacity=".18"></rect>
-  <ellipse id="tSwirl" cx="584.2" cy="725.4" rx="44" ry="10" fill="#ffffff"  style="opacity: 0;"></ellipse>
+  <ellipse id="tSwirl" cx="530" cy="725.4" rx="44" ry="10" fill="#ffffff"  style="opacity: 0;"></ellipse>
   <path id="tSurf" d="M498 679.4 H622" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".85"></path>
  </g>
  <path d="M543 556 L543 604 C543 634 493 650 493 690 L493 756 Q493 772 511 772 L609 772 Q627 772 627 756 L627 690 C627 650 577 634 577 604 L577 556 Z" fill="none" stroke="#8f97cf" stroke-width="3.4" stroke-linejoin="round"></path>
  <path d="M543 556 L543 604 C543 634 493 650 493 690 L493 756 Q493 772 511 772 L609 772 Q627 772 627 756 L627 690 C627 650 577 634 577 604 L577 556 Z" fill="url(#tGlass)"></path>
+ <text x="560" y="752" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#4f57a8;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round">250 mL</text>
  <rect x="538" y="549" width="44" height="11" rx="5" fill="#eef1fb" stroke="#8f97cf" stroke-width="2.4"></rect>
  <path d="M512 700 L512 744" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"></path>
 </g></svg>
