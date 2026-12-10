@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 FPS = 30
-SPEED = {'home': 1.0, 'sampling': 1.5, 'reagent': 1.5, 'oral': 1.5, 'sulfuric': 1.5, 'titration': 1.5, 'report': 1.2}
+SPEED = {'home': .8, 'sampling': .8, 'reagent': .8, 'oral': .8, 'sulfuric': .8, 'titration': .8, 'report': .9}   # 서술이 더 느려서 시연을 천천히 찍는다(소리 기준으로 다시 맞춤)
 TAIL = {'report': 15.0}          # 'end' 이후 더 찍을 초(보고서는 끝 훑기·a=4.60 카드까지)
 TAIL_DEFAULT = 4.0
 CAP_MAX = {'home': 120, 'sampling': 240, 'reagent': 420, 'oral': 240, 'sulfuric': 240, 'titration': 360, 'report': 300}
@@ -56,15 +56,14 @@ def cap_scene(root, out, name, clean):
                     k = s['id']
                     if k != last:
                         steps.append([n, k]); last = k
-                    if k == 'end' and not s['busy'] and end_f is None:
-                        end_f = n
-                    if k == 'end' and end_f is None and len(steps) and steps[-1][1] == 'end':
-                        pass
+                    if k == 'end' and end_f is None and any(x[1] != 'end' for x in steps):
+                        end_f = n          # 단계를 하나라도 거친 뒤 'end' = 장면 끝(처음의 'end' 는 시작 전 상태)
             n += 1
             if end_f is not None and n - end_f > int(TAIL.get(name, TAIL_DEFAULT) * FPS):
                 break
         # 'end' 로 처음 바뀐 프레임(끝 화면 시작)
-        endstart = next((f for f, k in steps if k == 'end'), n)
+        first_real = next((i for i, (f, k) in enumerate(steps) if k != 'end'), 0)
+        endstart = next((f for f, k in steps[first_real:] if k == 'end'), n)
         json.dump({'fps': FPS, 'frames': n, 'steps': steps, 'end_frame': endstart, 'speed': SPEED.get(name, 1.5), 'clean': clean}, open(d / 'timeline.json', 'w'), ensure_ascii=False)
         b.close()
     print(name, 'frames', n, 'sec', round(n / FPS, 1), 'wall', round(time.time() - t0), 's', steps, flush=True)
