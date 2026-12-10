@@ -37,7 +37,7 @@
   var TOP200 = 678;                                   // 시료 200 mL 액면
   var BUX = 560, BTOP = 56, LY0 = 96, PXML = (418 - 96) / 50, BTUBE = 440;
   var TIP_Y = 566;
-  var STAND_X = 760;   // 막대 x — 뷰렛(560)에서 200px(실물은 8~10 cm쯤: 뷰렛 가까이)
+  var STAND_X = 660;   // 막대 x — 뷰렛(560)에서 100px(사용자 3D 모델: 팔 90 mm ≈ 뷰렛 가까이)
   // 비이커(뷰렛 끝 아래) — 입 y=636 · 바닥 y=780
   var BKX = 560, BKRIM = 636, BKBOT = 780, BKW = 80;
   // 뷰렛 위 깔때기 — 입 y=-10 · 꼭지 끝 y=66(뷰렛 입 48~57 에 들어간다)
@@ -92,10 +92,10 @@
   // 실제 스탠드(웹 확인): 직사각 쇠 받침 판 → 뷰렛 가까이 선 막대 → 막대에 보스헤드(조임쇠 · 나사 둘) → 보스헤드에서 뻗은 뷰렛 집게(두 갈래가 관을 감싸고 옆 나사로 조임)
   function standSVG() {
     var S = STAND_X, M = '#8f97cf', F = '#c7cce6';
-    return '<g class="pop" style="--d:.35s">' +
+    return '<g id="tStand" class="pop" style="--d:.35s">' +
       // 받침 판 + 고무 발
-      '<rect x="' + (S - 330) + '" y="774" width="400" height="22" rx="5" fill="#a7aedb" stroke="#7f87c0" stroke-width="2.4"/>' +
-      '<path d="M' + (S - 322) + ' 777 H' + (S + 62) + '" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>' +
+      '<rect x="' + (S - 330) + '" y="774" width="400" height="22" rx="5" fill="#f4f5fd" stroke="#c9cdec" stroke-width="2.4"/>' +
+      '<path d="M' + (S - 322) + ' 777 H' + (S + 62) + '" stroke="#dfe3f2" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>' +
       '<rect x="' + (S - 316) + '" y="796" width="30" height="7" rx="3" fill="#6f76ac"/>' +
       '<rect x="' + (S + 26) + '" y="796" width="30" height="7" rx="3" fill="#6f76ac"/>' +
       // 막대(받침에 박힘) + 받침 쪽 플랜지
@@ -103,18 +103,18 @@
       '<path d="M' + (S - 3) + ' 48 V768" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>' +
       '<ellipse cx="' + S + '" cy="774" rx="21" ry="6" fill="#b9bfe2" stroke="' + M + '" stroke-width="2.2"/>' +
       // 뷰렛 집게 팔(보스헤드 → 집게)
-      '<rect x="584" y="64" width="' + (S - 18 - 584) + '" height="12" rx="5" fill="' + F + '" stroke="' + M + '" stroke-width="2.2"/>' +
+      '<rect x="584" y="64" width="' + (S - 18 - 584) + '" height="12" rx="5" fill="#5a6090" stroke="#3d4280" stroke-width="2.2"/>' +
       // 보스헤드(막대를 감싼 조임쇠) + 위·옆 조임 나사
-      '<rect x="' + (S - 19) + '" y="56" width="38" height="34" rx="7" fill="#b9bfe2" stroke="' + M + '" stroke-width="2.4"/>' +
+      '<rect x="' + (S - 19) + '" y="56" width="38" height="34" rx="7" fill="#5a6090" stroke="#3d4280" stroke-width="2.4"/>' +
       '<rect x="' + (S - 5) + '" y="44" width="10" height="14" rx="3" fill="' + F + '" stroke="' + M + '" stroke-width="2"/>' +
       '<circle cx="' + S + '" cy="40" r="8" fill="#6e76c8" stroke="#4f57a8" stroke-width="2"/>' +
       '<rect x="' + (S + 18) + '" y="68" width="16" height="9" rx="3" fill="' + F + '" stroke="' + M + '" stroke-width="2"/>' +
       '<circle cx="' + (S + 38) + '" cy="72.5" r="7" fill="#6e76c8" stroke="#4f57a8" stroke-width="2"/>' +
       // 뷰렛 집게: 관 양옆 두 갈래(고무 입힘) + 잇는 몸통 + 옆 조임 나사
-      '<rect x="534" y="52" width="15" height="44" rx="6" fill="#eef0fb" stroke="' + M + '" stroke-width="2.2"/>' +
-      '<rect x="571" y="52" width="15" height="44" rx="6" fill="#eef0fb" stroke="' + M + '" stroke-width="2.2"/>' +
-      '<rect x="530" y="58" width="60" height="10" rx="4" fill="' + F + '" stroke="' + M + '" stroke-width="2.2"/>' +
-      '<rect x="504" y="60" width="26" height="7" rx="3" fill="' + F + '" stroke="' + M + '" stroke-width="2"/>' +
+      '<rect x="534" y="52" width="15" height="30" rx="6" fill="#5a6090" stroke="#3d4280" stroke-width="2.2"/>' +
+      '<rect x="571" y="52" width="15" height="30" rx="6" fill="#5a6090" stroke="#3d4280" stroke-width="2.2"/>' +
+      '<rect x="530" y="58" width="60" height="10" rx="4" fill="#5a6090" stroke="#3d4280" stroke-width="2.2"/>' +
+      '<rect x="504" y="60" width="26" height="7" rx="3" fill="#5a6090" stroke="#3d4280" stroke-width="2"/>' +
       '<circle cx="500" cy="63.5" r="7.5" fill="#6e76c8" stroke="#4f57a8" stroke-width="2"/>' +
       '</g>';
   }
