@@ -107,7 +107,7 @@
   // ───────────────────────────── 펜 입력
   var cur = null, gone = null, id = null, rect = null, pan = null, last = null;
   function pt(e) { return [(e.clientX - rect.left) * S.W / rect.width, (e.clientY - rect.top) * S.H / rect.height]; }
-  function width(e) { var p = e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : .5; return Math.round((1.5 + p * 3.1) * 10) / 10; }
+  function width(e) { var p = e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : .5; return Math.round((1.2 + p * 2.48) * 10) / 10; }
   ink.addEventListener('pointerdown', function (e) {
     shut();
     if (e.pointerType === 'pen' && !penSeen) { penSeen = true; finger = false; paintMore(); if (cur && id !== e.pointerId) { strokes.splice(strokes.indexOf(cur), 1); cur = null; id = null; paint(); } }   // 펜보다 먼저 닿은 손바닥 자국은 지운다

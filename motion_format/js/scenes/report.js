@@ -44,7 +44,7 @@
     ANS.map(function (a, i) { return '<g clip-path="url(#pw' + i + ')">' + SHEET.handSVG(a, INKC, 'pA' + i) + '</g>'; }).join(''),
     // 끝: 다음에 풀 가상의 a
     // 쥔 펜
-    '<g id="pPen" opacity="0"><g transform="rotate(34)"><rect x="-7" y="-190" width="14" height="158" rx="7" fill="#4f57a8"/><rect x="-7" y="-196" width="14" height="20" rx="6" fill="#8a90c8"/><path d="M-7 -34 L7 -34 L1.6 -2 L-1.6 -2 Z" fill="#23263a"/></g></g>',
+    '<g id="pPen" opacity="0"><g transform="rotate(34) scale(.8)"><rect x="-7" y="-190" width="14" height="158" rx="7" fill="#4f57a8"/><rect x="-7" y="-196" width="14" height="20" rx="6" fill="#8a90c8"/><path d="M-7 -34 L7 -34 L1.6 -2 L-1.6 -2 Z" fill="#23263a"/></g></g>',
     '</g>',
     '<g id="pVa" opacity="0" transform="translate(' + (PHONE ? X0 + 150 : 60) + ' 760)"><rect width="' + (PHONE ? 700 : 500) + '" height="190" rx="24" fill="#4f57a8"/>' +
       '<text x="34" y="62" style="font-size:30px;font-weight:700;fill:#d9dcf5">이번에는 가상의 값으로</text>' +
