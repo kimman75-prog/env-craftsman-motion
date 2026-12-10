@@ -28,7 +28,8 @@
   var CAM = {
     wide: PHONE ? [X0, 0, X0 + 1000, 1320] : [10, -10, 1650, 1330],
     amt: box(0, 120, 1000, 400), eq: box(0, 270, 1000, 580), item: box(0, 390, 1000, 740),
-    calc: box(0, 740, 1000, 1020), air: box(0, 1016, 1000, 1290)
+    calc: box(0, 740, 1000, 1020), air: box(0, 1016, 1000, 1290),
+    top: box(0, 110, 1000, 750), bot: box(0, 730, 1000, 1310)
   };
   var RO = null;   // 무대 크기 변화 감시(참조를 들고 있어야 관찰이 유지된다)
 
@@ -233,7 +234,11 @@
     mount: mount,
     render: render,
     outro: function () {
-      return camTo('wide', 1.5).then(function () { say('완성한 답이에요.\n빨간색 글자대로 모두 적어요.', 'ok'); return wait(3200); })
+      // 완성본을 위·아래로 크게 훑은 뒤 전체를 보여 준다
+      say('완성한 답이에요.\n빨간색 글자대로 모두 적어요.', 'ok');
+      return camTo('top', 1.3).then(function () { return wait(2100); })
+        .then(function () { return camTo('bot', 1.6); }).then(function () { return wait(2100); })
+        .then(function () { return camTo('wide', 1.4); })
         .then(function () { say('이번에는 가상의 a 값을 줄게요.', 'ok'); return tween(S, 'va', 1, .6, easeOut); })
         .then(function () { return wait(1400); });
     },
