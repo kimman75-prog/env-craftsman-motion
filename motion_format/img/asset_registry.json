@@ -1,0 +1,366 @@
+{
+ "version": 1,
+ "updated": "2026-12-10",
+ "rules": [
+  "기존 그림은 폐기하지 않는다. 개선본은 img/ai_v2/ 에 따로 둔다.",
+  "v2 는 candidate 일 뿐 화면 연결 전에 자리표 재측정·알파 자르기·글자 보존 확인을 거친다.",
+  "숫자·단위·시약 이름은 그림 안에서 바뀌면 rejected."
+ ],
+ "generator": {
+  "model": "gemini-nano-banana-3 (Vertex AI, global)",
+  "date": "2026-12-10",
+  "prompt": "같은 자세·구도·평면 파스텔 스타일 유지, 해부학·음영만 정리, 흰 바탕, 글자·소품 추가 금지"
+ },
+ "hands": [
+  {
+   "id": "H-PF-S",
+   "kind": "hand",
+   "name": "필러 한 손 — 엄지로 S(빨아올리기)",
+   "origin": "png",
+   "original": {
+    "path": "motion_format/img/hands/pf_s.png",
+    "sha": "f13b1e83f3c4"
+   },
+   "v2": {
+    "path": "motion_format/img/ai_v2/pf_s_v2.png",
+    "sha": "8a8ea8915537"
+   },
+   "v2_status": "candidate",
+   "drives": [
+    "APP-FILLER",
+    "APP-PIPETTE"
+   ],
+   "scenes": [
+    "reagent",
+    "sulfuric"
+   ],
+   "note": "누르는 손. 엄지 위치 유지. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py).",
+   "v2_index_finger": {
+    "path": "motion_format/img/ai_v2/pf_s_v2_index.png",
+    "sha": "c8ee5e6ea166",
+    "note": "옆 밸브를 중지 대신 검지로 누르는 변형(2026-12-10 사용자 요청). 눈으로 최종 확인 필요."
+   }
+  },
+  {
+   "id": "H-PF-E",
+   "kind": "hand",
+   "name": "필러 한 손 — 엄지로 E(내보내기)",
+   "origin": "png",
+   "original": {
+    "path": "motion_format/img/hands/pf_e.png",
+    "sha": "28fb6d588741"
+   },
+   "v2": {
+    "path": "motion_format/img/ai_v2/pf_e_v2.png",
+    "sha": "763a284d59ab"
+   },
+   "v2_status": "candidate",
+   "drives": [
+    "APP-FILLER",
+    "APP-PIPETTE"
+   ],
+   "scenes": [
+    "reagent",
+    "sulfuric"
+   ],
+   "note": "누르는 손. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py).",
+   "v2_index_finger": {
+    "path": "motion_format/img/ai_v2/pf_e_v2_index.png",
+    "sha": "703297d2cf85",
+    "note": "옆 밸브를 중지 대신 검지로 누르는 변형(2026-12-10 사용자 요청). 눈으로 최종 확인 필요."
+   }
+  },
+  {
+   "id": "H-PF-D",
+   "kind": "hand",
+   "name": "필러 한 손 — 끝방울(검지로 마개)",
+   "origin": "png",
+   "original": {
+    "path": "motion_format/img/hands/pf_d.png",
+    "sha": "8695a69b31fc"
+   },
+   "v2": {
+    "path": "motion_format/img/ai_v2/pf_d_v2.png",
+    "sha": "79b588ba649d"
+   },
+   "v2_status": "candidate",
+   "drives": [
+    "APP-FILLER",
+    "APP-PIPETTE"
+   ],
+   "scenes": [
+    "reagent"
+   ],
+   "note": "누르는 손. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py)."
+  },
+  {
+   "id": "H-GRIP2",
+   "kind": "hand",
+   "name": "피펫을 든 오른손(A·E·S 글자 · 2 mL 표시 포함)",
+   "origin": "png",
+   "original": {
+    "path": "motion_format/img/hands/grip2.png",
+    "sha": "ca5d1c4f85fc"
+   },
+   "v2": {
+    "path": "motion_format/img/ai_v2/grip2_v2.png",
+    "sha": "26c0e51d0c3f"
+   },
+   "v2_status": "rejected_as_is",
+   "drives": [
+    "APP-FILLER",
+    "APP-PIPETTE"
+   ],
+   "scenes": [
+    "reagent"
+   ],
+   "note": "개선본에서 A·E·S 글자와 2 mL 표시가 사라짐 → 그대로 쓰면 숫자·글자 보존 규칙 위반. 글자는 코드로 따로 얹거나 다시 생성."
+  },
+  {
+   "id": "H-GRIP2-TIP",
+   "kind": "hand",
+   "name": "끝방울 단계 검지 조각",
+   "origin": "png",
+   "original": {
+    "path": "motion_format/img/hands/grip2_tip.png",
+    "sha": "64976c06a75c"
+   },
+   "v2": null,
+   "v2_status": "none",
+   "drives": [
+    "APP-PIPETTE"
+   ],
+   "scenes": [
+    "reagent"
+   ],
+   "note": "grip2 에서 잘라 낸 조각. grip2 를 바꾸면 다시 잘라야 한다."
+  },
+  {
+   "id": "H-GRIP",
+   "kind": "hand",
+   "name": "감싸 쥐는 오른손(소매 포함)",
+   "origin": "png",
+   "original": {
+    "path": "motion_format/img/hands/hand_grip.png",
+    "sha": "200d85a91e3f"
+   },
+   "v2": {
+    "path": "motion_format/img/ai_v2/hand_grip_v2.png",
+    "sha": "232fb0f3926e"
+   },
+   "v2_status": "candidate",
+   "drives": [
+    "APP-CYLINDER",
+    "APP-BOD",
+    "APP-STARCH"
+   ],
+   "scenes": [
+    "sulfuric",
+    "titration"
+   ],
+   "note": "쥐는 자리 ax·ay(hand_poses.json)를 다시 잰다. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py)."
+  },
+  {
+   "id": "H-COCK",
+   "kind": "hand",
+   "name": "엄지·검지로 집는 손 — 뷰렛 코크 돌리기",
+   "origin": "png",
+   "original": {
+    "path": "motion_format/img/hands/hand_cock.png",
+    "sha": "3670df20535d"
+   },
+   "v2": {
+    "path": "motion_format/img/ai_v2/hand_cock_v2.png",
+    "sha": "579c89ca086b"
+   },
+   "v2_status": "candidate",
+   "drives": [
+    "APP-BURETTE-COCK"
+   ],
+   "scenes": [
+    "titration"
+   ],
+   "note": "누르는/돌리는 손. 자리표 다시 재기. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py)."
+  }
+ ],
+ "apparatus": [
+  {
+   "id": "APP-PIPETTE",
+   "kind": "apparatus",
+   "name": "피펫(2 mL 눈금)",
+   "origin": "svg-code",
+   "scenes": "reagent",
+   "driven_by": [
+    "H-PF-S",
+    "H-PF-E",
+    "H-PF-D",
+    "H-GRIP2"
+   ]
+  },
+  {
+   "id": "APP-FILLER",
+   "kind": "apparatus",
+   "name": "피펫필러(A·S·E 밸브)",
+   "origin": "svg-code",
+   "scenes": "reagent, sulfuric",
+   "driven_by": [
+    "H-PF-S",
+    "H-PF-E",
+    "H-PF-D",
+    "H-GRIP2"
+   ]
+  },
+  {
+   "id": "APP-REAGENT-BOTTLES",
+   "kind": "apparatus",
+   "name": "시약병·꽂이(황산망간 · 알칼리성 요오드화포타슘-아자이드화소듐)",
+   "origin": "svg-code",
+   "scenes": "reagent",
+   "driven_by": []
+  },
+  {
+   "id": "APP-CYLINDER",
+   "kind": "apparatus",
+   "name": "메스실린더",
+   "origin": "svg-code",
+   "scenes": "sulfuric",
+   "driven_by": [
+    "H-GRIP"
+   ]
+  },
+  {
+   "id": "APP-BOD",
+   "kind": "apparatus",
+   "name": "BOD병",
+   "origin": "svg-code",
+   "scenes": "sampling, reagent, sulfuric",
+   "driven_by": [
+    "H-GRIP"
+   ]
+  },
+  {
+   "id": "APP-FLASK",
+   "kind": "apparatus",
+   "name": "삼각플라스크",
+   "origin": "svg-code",
+   "scenes": "sulfuric, titration",
+   "driven_by": []
+  },
+  {
+   "id": "APP-H2SO4-BOTTLE",
+   "kind": "apparatus",
+   "name": "황산병",
+   "origin": "svg-code",
+   "scenes": "sulfuric",
+   "driven_by": [
+    "H-PF-S"
+   ]
+  },
+  {
+   "id": "APP-BURETTE",
+   "kind": "apparatus",
+   "name": "뷰렛(50 mL · 0 눈금 y=96)",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": []
+  },
+  {
+   "id": "APP-BURETTE-COCK",
+   "kind": "apparatus",
+   "name": "뷰렛 코크(손잡이 tKnob)",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": [
+    "H-COCK"
+   ]
+  },
+  {
+   "id": "APP-FUNNEL",
+   "kind": "apparatus",
+   "name": "깔때기(꼭지 y=92까지 관에 꽂음 · 2026-12-10 수정)",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": []
+  },
+  {
+   "id": "APP-BEAKER",
+   "kind": "apparatus",
+   "name": "받침 비이커",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": []
+  },
+  {
+   "id": "APP-THIO-BOTTLE",
+   "kind": "apparatus",
+   "name": "티오황산나트륨 시약병 0.025 N",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": []
+  },
+  {
+   "id": "APP-STARCH",
+   "kind": "apparatus",
+   "name": "전분 점적병 1 %",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": [
+    "H-GRIP"
+   ]
+  },
+  {
+   "id": "APP-SIPHON-HOSE",
+   "kind": "apparatus",
+   "name": "사이펀·호스·물통",
+   "origin": "svg-code",
+   "scenes": "sampling",
+   "driven_by": []
+  },
+  {
+   "id": "APP-GAS-TRAIN",
+   "kind": "apparatus",
+   "name": "가스 시료채취장치 도식(연결 순서 · 흡수액)",
+   "origin": "svg-code",
+   "scenes": "oral",
+   "driven_by": []
+  },
+  {
+   "id": "APP-EYE-GUIDE",
+   "kind": "apparatus",
+   "name": "눈높이 안내(눈)",
+   "origin": "svg-code",
+   "scenes": "titration",
+   "driven_by": []
+  }
+ ],
+ "people": [
+  {
+   "id": "PPL-EXAMINEE",
+   "kind": "person",
+   "name": "수험자",
+   "origin": "svg-code",
+   "scenes": "waiting, oral, travel"
+  },
+  {
+   "id": "PPL-PROCTOR",
+   "kind": "person",
+   "name": "감독위원",
+   "origin": "svg-code",
+   "scenes": "waiting"
+  },
+  {
+   "id": "PPL-INTERVIEWER",
+   "kind": "person",
+   "name": "면접관",
+   "origin": "svg-code",
+   "scenes": "oral"
+  },
+  {
+   "id": "PPL-WALKER",
+   "kind": "person",
+   "name": "걷는 사람",
+   "origin": "svg-code",
+   "scenes": "travel"
+  }
+ ]
+}
