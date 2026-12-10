@@ -101,7 +101,37 @@
    "scenes": [
     "reagent"
    ],
-   "note": "누르는 손. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py)."
+   "note": "누르는 손. 자리표(pf_poses.json / hand_poses.json)를 다시 재야 하고, 흰 바탕을 알파로 잘라야 화면에 쓸 수 있다(_tools/cut_grip_cock.py).",
+   "v2_cap_finger": {
+    "selected": "motion_format/img/ai_v2/pf_d_v2_capb3.png",
+    "candidates": [
+     {
+      "path": "motion_format/img/ai_v2/pf_d_v2_cap1.png",
+      "sha": "f5ca5868c4ba"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pf_d_v2_cap2.png",
+      "sha": "f777a3d5bb89"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pf_d_v2_cap3.png",
+      "sha": "d8eb4608b889"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pf_d_v2_capb1.png",
+      "sha": "29ae2e46a293"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pf_d_v2_capb2.png",
+      "sha": "105614d95cd1"
+     },
+     {
+      "path": "motion_format/img/ai_v2/pf_d_v2_capb3.png",
+      "sha": "f5ac914ad5fe"
+     }
+    ],
+    "note": "끝방울: 검지 끝으로 옆 꼬다리 끝을 덮어 막고 안으로 당김(2026-12-10 사용자 요청). capb3 가 가장 가까움. cap1~3 은 A·E 글자가 생성돼 부적합(보존)."
+   }
   },
   {
    "id": "H-GRIP2",
