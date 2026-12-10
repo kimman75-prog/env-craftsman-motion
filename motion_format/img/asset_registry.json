@@ -283,6 +283,14 @@
      "sha": "eb8b9b8f3540"
     },
     {
+     "path": "motion_format/img/ai_v2/pfASE_A_grip1.png",
+     "sha": "75e5a096045d"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_A_grip2.png",
+     "sha": "aa5e522a0286"
+    },
+    {
      "path": "motion_format/img/ai_v2/pfASE_A_pinch1.png",
      "sha": "6f5d86ccdc20"
     },
@@ -295,8 +303,14 @@
      "sha": "a6af68dcfc81"
     }
    ],
-   "recommended": "motion_format/img/ai_v2/pfASE_A_pinch1.png",
-   "note": "사용자 설명(2026-12-10): A·S·E 모두 앞뒤 양쪽에 버튼 패드가 있는 집기 밸브 — 엄지는 보이는 쪽, 검지는 반대쪽 패드를 눌러 고무관 속에 공간을 만든다(공기가 드나듦). *_pinch* 가 이 구조 반영본, 한쪽만 누르던 *_1,_2 는 대체(보존). E 는 검지가 덜 분명해 사용자 확인 필요. 화면 연결 시 알파 자르기·자리표 필요."
+   "recommended": "motion_format/img/ai_v2/pfASE_A_grip1.png",
+   "note": "사용자 설명(2026-12-10): A·S·E 모두 앞뒤 양쪽에 버튼 패드가 있는 집기 밸브 — 엄지는 보이는 쪽, 검지는 반대쪽 패드를 눌러 고무관 속에 공간을 만든다(공기가 드나듦). *_pinch* 가 이 구조 반영본, 한쪽만 누르던 *_1,_2 는 대체(보존). E 는 검지가 덜 분명해 사용자 확인 필요. 화면 연결 시 알파 자르기·자리표 필요. | *_grip*: 누르는 버튼은 엄지에 가려지고(글자 숨김) 검지가 반대편 약간 아래에서 마주 집는다(2026-12-10 사용자 지적 반영). 눌리지 않는 버튼 글자는 보임.",
+   "recommended_sequence": [
+    {
+     "path": "motion_format/img/ai_v2/pfASE_A_grip1.png",
+     "sha": "75e5a096045d"
+    }
+   ]
   },
   {
    "id": "H-PF-ASE-S",
@@ -323,6 +337,22 @@
      "sha": "6701e512ef90"
     },
     {
+     "path": "motion_format/img/ai_v2/pfASE_S_full.png",
+     "sha": "abd5de8408ce"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_grip1.png",
+     "sha": "1c9db59f0d24"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_grip2.png",
+     "sha": "0c28af7823f4"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_mid.png",
+     "sha": "8d5dd9e272d8"
+    },
+    {
      "path": "motion_format/img/ai_v2/pfASE_S_pinch1.png",
      "sha": "12d0ac3b1da9"
     },
@@ -331,8 +361,22 @@
      "sha": "e8591d5a7e5e"
     }
    ],
-   "recommended": "motion_format/img/ai_v2/pfASE_S_pinch1.png",
-   "note": "사용자 설명(2026-12-10): A·S·E 모두 앞뒤 양쪽에 버튼 패드가 있는 집기 밸브 — 엄지는 보이는 쪽, 검지는 반대쪽 패드를 눌러 고무관 속에 공간을 만든다(공기가 드나듦). *_pinch* 가 이 구조 반영본, 한쪽만 누르던 *_1,_2 는 대체(보존). E 는 검지가 덜 분명해 사용자 확인 필요. 화면 연결 시 알파 자르기·자리표 필요."
+   "recommended": "motion_format/img/ai_v2/pfASE_S_grip2.png",
+   "note": "사용자 설명(2026-12-10): A·S·E 모두 앞뒤 양쪽에 버튼 패드가 있는 집기 밸브 — 엄지는 보이는 쪽, 검지는 반대쪽 패드를 눌러 고무관 속에 공간을 만든다(공기가 드나듦). *_pinch* 가 이 구조 반영본, 한쪽만 누르던 *_1,_2 는 대체(보존). E 는 검지가 덜 분명해 사용자 확인 필요. 화면 연결 시 알파 자르기·자리표 필요. | *_grip*: 누르는 버튼은 엄지에 가려지고(글자 숨김) 검지가 반대편 약간 아래에서 마주 집는다(2026-12-10 사용자 지적 반영). 눌리지 않는 버튼 글자는 보임. | S 단계: 공을 홀쭉하게 만든 뒤 S 를 누르면 액이 올라온 만큼 공이 펴진다 → S_grip2(홀쭉) → S_mid(반쯤) → S_full(둥글게).",
+   "recommended_sequence": [
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_grip2.png",
+     "sha": "0c28af7823f4"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_mid.png",
+     "sha": "8d5dd9e272d8"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_S_full.png",
+     "sha": "abd5de8408ce"
+    }
+   ]
   },
   {
    "id": "H-PF-ASE-E",
@@ -359,6 +403,18 @@
      "sha": "97b1b7e77773"
     },
     {
+     "path": "motion_format/img/ai_v2/pfASE_E_full.png",
+     "sha": "2daaca47e8a7"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_E_grip1.png",
+     "sha": "6080b6550624"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_E_grip2.png",
+     "sha": "e288c9b4acaf"
+    },
+    {
      "path": "motion_format/img/ai_v2/pfASE_E_pinch1.png",
      "sha": "c029a6b8dba9"
     },
@@ -367,8 +423,18 @@
      "sha": "4d19202d2329"
     }
    ],
-   "recommended": "motion_format/img/ai_v2/pfASE_E_pinch1.png",
-   "note": "사용자 설명(2026-12-10): A·S·E 모두 앞뒤 양쪽에 버튼 패드가 있는 집기 밸브 — 엄지는 보이는 쪽, 검지는 반대쪽 패드를 눌러 고무관 속에 공간을 만든다(공기가 드나듦). *_pinch* 가 이 구조 반영본, 한쪽만 누르던 *_1,_2 는 대체(보존). E 는 검지가 덜 분명해 사용자 확인 필요. 화면 연결 시 알파 자르기·자리표 필요."
+   "recommended": "motion_format/img/ai_v2/pfASE_E_grip1.png",
+   "note": "사용자 설명(2026-12-10): A·S·E 모두 앞뒤 양쪽에 버튼 패드가 있는 집기 밸브 — 엄지는 보이는 쪽, 검지는 반대쪽 패드를 눌러 고무관 속에 공간을 만든다(공기가 드나듦). *_pinch* 가 이 구조 반영본, 한쪽만 누르던 *_1,_2 는 대체(보존). E 는 검지가 덜 분명해 사용자 확인 필요. 화면 연결 시 알파 자르기·자리표 필요. | *_grip*: 누르는 버튼은 엄지에 가려지고(글자 숨김) 검지가 반대편 약간 아래에서 마주 집는다(2026-12-10 사용자 지적 반영). 눌리지 않는 버튼 글자는 보임. | E 는 액을 채운 뒤(공이 둥근 상태)에 누른다 → E_full 사용.",
+   "recommended_sequence": [
+    {
+     "path": "motion_format/img/ai_v2/pfASE_E_grip1.png",
+     "sha": "6080b6550624"
+    },
+    {
+     "path": "motion_format/img/ai_v2/pfASE_E_full.png",
+     "sha": "2daaca47e8a7"
+    }
+   ]
   }
  ],
  "apparatus": [
@@ -422,7 +488,8 @@
     "https://www.belart.com/corporate/instructions/937881002.pdf"
    ],
    "note": "SVG=도해 DB(해설작성규범.db glassware) 정본 그대로 · ai_1/ai_2=나노바나나3 그림(화풍 통일, 글자 A·S·E 확인됨). 기존 손 그림(pf_*)의 필러는 글자 없는 그림 — 손 그림 위에 라벨을 얹을 때는 코드로 얹는다.",
-   "structure": "A·S·E 는 모두 앞뒤 양쪽에 패드가 있는 집기(핀치) 밸브. 엄지(앞)와 검지(뒤)로 양쪽에서 눌러 고무관을 열고 공기·액이 통하게 한다."
+   "structure": "A·S·E 는 모두 앞뒤 양쪽에 패드가 있는 집기(핀치) 밸브. 엄지(앞)와 검지(뒤)로 양쪽에서 눌러 고무관을 열고 공기·액이 통하게 한다.",
+   "behavior": "A로 공기를 빼 공이 홀쭉해진다 → S를 누르면 액이 올라온 만큼 공이 펴진다(액 높이 ∝ 공이 펴진 정도) → E를 누르면 액이 나간다. 영상 애니메이션은 공 크기를 액 높이에 연동한다."
   },
   {
    "id": "APP-REAGENT-BOTTLES",
