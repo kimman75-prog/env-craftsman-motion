@@ -270,7 +270,7 @@
         var x = document.createElement('button');
         x.type = 'button'; x.className = 'ch ch-one'; x.innerHTML = '<span class="ch-k"></span><span class="ch-t"></span>';
         x.firstChild.textContent = SC.extra.k; x.lastChild.textContent = SC.extra.t;
-        x.addEventListener('click', function () { location.href = SC.extra.href; });
+        x.addEventListener('click', function () { if (window.__paper) window.__paper(SC.extra.href); else location.href = SC.extra.href; });
         chBox.appendChild(x);
       }
       requestAnimationFrame(function () { requestAnimationFrame(function () { Array.prototype.forEach.call(chBox.children, function (c) { c.classList.add('in'); }); }); });

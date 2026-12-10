@@ -18,11 +18,12 @@
   </div>
   <div class="grp end">
     <button id="bQ"><svg viewBox="0 0 24 24"><path d="M10 3h4v14l-2 4-2-4zM10 7h4M10 11h4"/></svg><span>눈금 보기</span></button>
-    <button id="bAns" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.4l2.8 2.8L16 9.6"/></svg><span>모범답안</span></button>
+    <button id="bAns" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.4l2.8 2.8L16 9.6"/></svg><span id="ansT">모범답안</span></button>
     <button id="bMore" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>더 보기</span></button>
   </div>
 </header>
 <div id="more" hidden>
+  <button id="mMode"></button>
   <button id="mNew">새 문제로 다시</button>
   <button id="mClr">쓴 것 모두 지우기</button>
   <button id="mSave">그림으로 저장</button>
@@ -46,8 +47,11 @@
       <figure><svg id="bur" viewBox="0 0 260 420" role="img" aria-label="적정이 끝난 뒤 뷰렛의 액면"></svg></figure>
       <dl id="given"></dl>
     </div>
+    <div class="go">
+      <button id="qTr"><b>따라 쓰기</b><span>빨간색 글자대로 위에 써요</span></button>
+      <button id="qGo"><b>빈칸에 쓰기</b><span>혼자 새로 적고 채점해요</span></button>
+    </div>
     <p class="tip">펜을 대면 바로 써져요. 펜을 쓰는 동안에는 손바닥이 닿아도 그려지지 않아요.</p>
-    <button id="qGo">쓰기 시작</button>
   </div>
 </section>
 <script src="js/sheet.js"></script>

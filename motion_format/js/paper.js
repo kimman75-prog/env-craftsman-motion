@@ -2,14 +2,19 @@
  *  - 양식·모범답안은 js/sheet.js 한 곳. 여기에는 필기(획)·지우개·저장·문제 만들기·겹쳐 보기만 있다.
  *  - 획은 용지 좌표(1000 × 1320)로 기억해 화면 크기가 바뀌어도 그대로다: {p:[x,y,굵기, …]}
  *  - 펜이 한 번이라도 닿으면 손가락·손바닥은 그리지 않고 종이만 움직인다(손바닥 막기). 펜이 없으면 손가락으로 쓴다.
+ *  - 쓰는 방법 둘: 따라 쓰기(trace, 빨간 본보기 위에 겹쳐 쓴다) · 빈칸에 쓰기(blank, 쓰고 나서 모범답안으로 채점). 쓴 것은 방법마다 따로 남는다.
+ *    주소로 바로 열기(홈페이지용): paper.html?mode=trace · ?mode=blank · &a=4.60(가상의 a)
  *  - 쓰던 내용은 이 기기(localStorage 'lab2d_paper')에만 남는다.
  */
 (function () {
   'use strict';
   var S = window.SHEET, $ = function (i) { return document.getElementById(i); };
   var ink = $('ink'), g = ink.getContext('2d', { desynchronized: true }) || ink.getContext('2d'), sheet = $('sheet'), desk = $('desk');
-  var KEY = 'lab2d_paper', strokes = [], redo = [], v, penSeen = false, finger = true, big = false, tool = 'pen', marks = [0, 0, 0, 0, 0], k = 1;
+  var KEY = 'lab2d_paper', strokes = [], redo = [], v, penSeen = false, finger = true, big = false, tool = 'pen', mode = 'blank', marks = [0, 0, 0, 0, 0], k = 1;
   var INK = '#1d2a6b';
+
+  // 파일 하나로 묶은 판에서는 실험 화면 위에 겹쳐 열리므로, 돌아가기는 그 틀을 닫는다
+  if (window.__PQ !== undefined) $('mBack').addEventListener('click', function (e) { e.preventDefault(); parent.__shut(); });
 
   // ───────────────────────────── 문제
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -18,13 +23,15 @@
     return { b0: b, a: a, f: pick([.98, 1, 1, 1.02]), V1: 300, V2: 200, R: 2, gas: pick(Object.keys(S.GAS)) };
   }
   /** 실험 끝 화면에서 건네준 가상의 a(paper.html?a=4.60). 없으면 눈금을 그림에서 읽는 문제 */
-  var Q = /[?&]a=(\d+(?:\.\d+)?)/.exec(location.search), GA = Q && +Q[1] > 0 && +Q[1] <= 20 ? +Q[1] : 0;
+  var QS = window.__PQ || location.search, QM = /[?&]mode=(trace|blank)/.exec(QS), Q = /[?&]a=(\d+(?:\.\d+)?)/.exec(QS), GA = Q && +Q[1] > 0 && +Q[1] <= 20 ? +Q[1] : 0;
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v && (!GA || (o.v.given && o.v.a === GA)) && S.GAS[o.v.gas] && Array.isArray(o.s)) { v = o.v; strokes = o.s; if (Array.isArray(o.m)) marks = o.m; if (o.pen) { penSeen = true; finger = false; } return true; } } catch (e) { /* 저장 못 읽음 */ }
+    try { var o = JSON.parse(localStorage.getItem(key()) || 'null'); if (o && o.v && (!GA || (o.v.given && o.v.a === GA)) && S.GAS[o.v.gas] && Array.isArray(o.s)) { v = o.v; strokes = o.s; if (Array.isArray(o.m)) marks = o.m; if (o.pen) { penSeen = true; finger = false; } return true; } } catch (e) { /* 저장 못 읽음 */ }
     v = Object.assign({}, S.BASE, GA ? { a: GA, given: 1 } : {}); return false;
   }
+  function key() { return KEY + (mode === 'trace' ? '_trace' : ''); }
   var saveT = 0;
-  function save() { clearTimeout(saveT); saveT = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify({ v: v, s: strokes, m: marks, pen: penSeen })); } catch (e) { /* 저장 막힘·가득 참 */ } }, 400); }
+  function saveNow() { clearTimeout(saveT); saveT = 0; try { localStorage.setItem(key(), JSON.stringify({ v: v, s: strokes, m: marks, pen: penSeen })); } catch (e) { /* 저장 막힘·가득 참 */ } }
+  function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 400); }
 
   /** 뷰렛 확대 그림: 끝 눈금 둘레 1.6 mL */
   function burette() {
@@ -41,7 +48,7 @@
   function given() {
     burette();
     $('qH').innerHTML = v.given ? 'a = ' + v.a.toFixed(2) + ' mL예요.<br>모든 내용을 적고 계산하세요' : '뷰렛 눈금을 읽고<br>노트를 완성하세요';
-    $('given').innerHTML = [['처음 눈금', v.b0.toFixed(2) + ' mL'], ['끝 눈금', v.given ? (v.b0 + v.a).toFixed(2) + ' mL' : '그림에서 읽기'], ['표준용액 역가', v.f.toFixed(2)], ['전체 시료', v.V1 + ' mL'], ['적정한 시료', v.V2 + ' mL'], ['넣은 시약', '1 mL씩 2가지'], ['가상시료', v.gas]]
+    $('given').innerHTML = [['처음 눈금', v.b0.toFixed(2) + ' mL'], ['끝 눈금', v.given || mode === 'trace' ? (v.b0 + v.a).toFixed(2) + ' mL' : '그림에서 읽기'], ['표준용액 역가', v.f.toFixed(2)], ['전체 시료', v.V1 + ' mL'], ['적정한 시료', v.V2 + ' mL'], ['넣은 시약', '1 mL씩 2가지'], ['가상시료', v.gas]]
       .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
     $('model').innerHTML = S.ans(v).map(function (a) { return S.handSVG(a, '#d0312d'); }).join('');
   }
@@ -143,7 +150,7 @@
   var nT = 0;
   function note(s, ms) { var n = $('note'); n.textContent = s; n.classList.add('on'); clearTimeout(nT); nT = setTimeout(function () { n.classList.remove('on'); }, ms || 2600); }
   function shut() { $('more').hidden = true; $('bMore').setAttribute('aria-expanded', 'false'); }
-  function setTool(t) { if (document.body.classList.contains('ans')) showAns(false); tool = t; [['bPen', 'pen'], ['bEr', 'er']].forEach(function (b) { $(b[0]).classList.toggle('on', b[1] === t); $(b[0]).setAttribute('aria-pressed', b[1] === t); }); }
+  function setTool(t) { if (mode === 'blank' && document.body.classList.contains('ans')) showAns(false); tool = t; [['bPen', 'pen'], ['bEr', 'er']].forEach(function (b) { $(b[0]).classList.toggle('on', b[1] === t); $(b[0]).setAttribute('aria-pressed', b[1] === t); }); }
   function paintMore() { $('mTouch').lastElementChild.textContent = finger ? '켬' : '끔'; $('mTouch').setAttribute('aria-pressed', finger); $('mZoom').lastElementChild.textContent = big ? '켬' : '끔'; }
   var MK = ['채점', '○', '△', '✕'], MP = [['적정 소요량', 960, 152], ['계산식', 960, 340], ['항목 설명', 960, 560], ['계산 과정과 답', 960, 870], ['채취장치', 960, 1160]];
   function score() { var o = marks.filter(function (m) { return m === 1; }).length, d = marks.filter(Boolean).length; return d < 5 ? '동그라미를 눌러 스스로 채점해 보세요 (' + d + '/5)' : '5개 가운데 ' + o + '개를 맞혔어요'; }
@@ -159,12 +166,27 @@
   function showAns(on) { document.body.classList.toggle('ans', on); $('bAns').classList.toggle('on', on); $('bAns').setAttribute('aria-pressed', on); if (on) { drawMarks(); note(score(), 3600); } }
   $('bPen').onclick = function () { setTool('pen'); }; $('bEr').onclick = function () { setTool('er'); };
   $('bUn').onclick = undo; $('bRe').onclick = again;
-  $('bQ').onclick = function () { shut(); $('q').hidden = false; $('qGo').textContent = '노트로 돌아가기'; $('qGo').focus(); };
-  $('qGo').onclick = function () { $('q').hidden = true; };
-  $('bAns').onclick = function () { shut(); showAns(!document.body.classList.contains('ans')); };
+  /** 쓰는 방법 바꾸기. 쓴 것은 방법마다 따로 두고, 새로 시작하는 쪽은 지금 문제를 이어받는다 */
+  function setMode(m) {
+    var b = document.body.classList;
+    if (m !== mode) {
+      if (b.contains('ans')) showAns(false);
+      saveNow(); var now = v; mode = m; strokes = []; hist = []; redo = []; marks = [0, 0, 0, 0, 0];
+      if (!load() || !strokes.length) v = now;
+    }
+    b.toggle('trace', m === 'trace'); red(m === 'trace');
+    $('ansT').textContent = m === 'trace' ? '빨간 글자' : '모범답안'; $('mMode').textContent = m === 'trace' ? '빈칸에 쓰기로 바꾸기' : '따라 쓰기로 바꾸기';
+    given(); paint();
+  }
+  function red(on) { document.body.classList.toggle('red', on); $('bAns').classList.toggle('on', on); $('bAns').setAttribute('aria-pressed', on); }
+  function start(m) { setMode(m); try { localStorage.setItem(KEY + '_mode', m); } catch (e) { /* 저장 막힘 */ } $('q').hidden = true; note(m === 'trace' ? '빨간색 글자대로 따라 써 보세요.' : '빈칸에 새로 적어 보세요. 다 쓰면 모범답안을 눌러요.', 3600); }
+  $('bQ').onclick = function () { shut(); $('q').hidden = false; $(mode === 'trace' ? 'qTr' : 'qGo').focus(); };
+  $('qGo').onclick = function () { start('blank'); }; $('qTr').onclick = function () { start('trace'); };
+  $('mMode').onclick = function () { shut(); start(mode === 'trace' ? 'blank' : 'trace'); };
+  $('bAns').onclick = function () { shut(); if (mode === 'trace') red(!document.body.classList.contains('red')); else showAns(!document.body.classList.contains('ans')); };
   $('bMore').onclick = function () { var m = $('more'); m.hidden = !m.hidden; $('bMore').setAttribute('aria-expanded', !m.hidden); };
-  function wipe() { strokes = []; hist = []; redo = []; marks = [0, 0, 0, 0, 0]; showAns(false); paint(); save(); }
-  $('mNew').onclick = function () { shut(); if (strokes.length && !arm(this, '지우고 새 문제 받기')) return; v = fresh(); given(); wipe(); $('q').hidden = false; $('qGo').textContent = '쓰기 시작'; };
+  function wipe() { strokes = []; hist = []; redo = []; marks = [0, 0, 0, 0, 0]; if (mode === 'blank') showAns(false); paint(); save(); }
+  $('mNew').onclick = function () { shut(); if (strokes.length && !arm(this, '지우고 새 문제 받기')) return; v = fresh(); given(); wipe(); $('q').hidden = false; };
   $('mClr').onclick = function () {
     if (!strokes.length) { shut(); return; }
     shut(); var l = strokes.map(function (s, i) { return [0, s]; }); strokes = []; push({ t: 'del', l: l.reverse() }); paint(); note('모두 지웠어요. 되돌리기를 누르면 살아나요.');
@@ -188,8 +210,10 @@
 
   // ───────────────────────────── 시작
   $('form').innerHTML = S.svg();
-  var had = load(); given(); paintMore(); size();
-  if (had && strokes.length) { $('q').hidden = true; note('쓰던 노트를 이어서 열었어요.'); }
+  if (QM) mode = QM[1]; else try { if (localStorage.getItem(KEY + '_mode') === 'trace') mode = 'trace'; } catch (e) { /* 저장 못 읽음 */ }
+  var had = load(); setMode(mode); paintMore(); size();
+  if (had && strokes.length) { $('q').hidden = true; note('쓰던 노트를 이어서 열었어요.'); } else if (QM) start(mode);
+  if (window.__PQ === undefined && window.self !== window.top) $('mBack').hidden = true;   // 홈페이지 안에 넣어 쓸 때
   if (window.ResizeObserver) { var ro = new ResizeObserver(size); ro.observe(desk); } else window.addEventListener('resize', size);
-  window.__paper = { state: function () { return { strokes: strokes.length, v: v, finger: finger, pen: penSeen, marks: marks, tool: tool }; } };
+  window.__paper = { state: function () { return { strokes: strokes.length, v: v, finger: finger, pen: penSeen, marks: marks, tool: tool, mode: mode }; } };
 })();

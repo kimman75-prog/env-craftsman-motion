@@ -19,7 +19,7 @@
   var PHONE = window.innerWidth <= 560;
   var X0 = 620;                                          // 용지 왼쪽 자리(왼편은 제목)
   var NEXT_A = '4.60';                                   // 끝 화면에서 내주는 가상의 a(mL) → paper.html?a= 로 이어진다
-  var V = SHEET.BASE, ANS = SHEET.ans(V), INKC = '#2a3fae';
+  var V = SHEET.BASE, ANS = SHEET.ans(V), INKC = '#d0312d';
   /** 구역 이름 → 답 번호들 */
   function ids(s) { var r = []; ANS.forEach(function (a, i) { if (a.s === s) r.push(i); }); return r; }
 
@@ -123,7 +123,7 @@
       ],
       setup: upTo(0),
       run: function () {
-        say('종말점에서 읽은 눈금을 그대로 옮겨 적어요.', 'ok');
+        say('빨간색 글자대로 적으면 돼요.\n먼저 종말점에서 읽은 눈금이에요.', 'ok');
         return writeAll(ids('a'))
           .then(function () { say('끝 눈금에서 처음 눈금을 빼면\n소요량 a = 5.00 mL예요.', 'ok'); return wait(1300); });
       }
@@ -233,7 +233,7 @@
     mount: mount,
     render: render,
     outro: function () {
-      return camTo('wide', 1.5).then(function () { say('완성한 답이에요.\n처음부터 끝까지 이렇게 적어요.', 'ok'); return wait(3200); })
+      return camTo('wide', 1.5).then(function () { say('완성한 답이에요.\n빨간색 글자대로 모두 적어요.', 'ok'); return wait(3200); })
         .then(function () { say('이번에는 가상의 a 값을 줄게요.', 'ok'); return tween(S, 'va', 1, .6, easeOut); })
         .then(function () { return wait(1400); });
     },
