@@ -1,4 +1,4 @@
-/* 8 적정 — 뷰렛 세척 → 0.025 N 티오황산나트륨 채우기 → 메니스커스 0.0 mL → 유리 요오드 적정(청색 → 무색 종말점)
+/* 8 적정 — 뷰렛 세척 → 0.025 N 티오황산나트륨 채우기 → 메니스커스 0.00 mL → 유리 요오드 적정(청색 → 무색 종말점)
  *  - 엔진(js/engine.js)의 MG.scene({...}) 으로 등록한다. 카메라·자막·3지선다·감점은 엔진이 맡는다.
  *  - 문항 근거(원문): 수질오염공정시험기준 ES 04308.1 용존산소-적정법
  *      7.2.5 BOD병의 용액 200 mL를 정확히 취하여 황색이 될 때까지 티오황산나트륨용액으로 적정한 다음,
@@ -7,7 +7,7 @@
  *      8.1  DO(mg/L) = a × f × (V₁/V₂) × 1000/(V₁ − R) × 0.2   (V₁ = 300 · V₂ = 200 · R = 2 mL → a 5.00 이면 5.03 mg/L)
  *      종말점: 한 번 무색이 되면 다시 청색이 나타나도 더 적정하지 않는다(과적정 방지).
  *  - 실기 순서(유저 지시): ① 비커를 받치고 코크를 잠근 채 0.025 N 티오황산나트륨 미량으로 1~2회 세척(코크 열어 비이커로 버림)
- *      ② 깔때기를 꽂고 코크를 잠근 채 0 눈금보다 조금 더 천천히 채우기 ③ 깔때기를 빼고 코크로 메니스커스를 0.0 mL 에(공기방울 확인)
+ *      ② 깔때기를 꽂고 코크를 잠근 채 0 눈금보다 조금 더 천천히 채우기 ③ 깔때기를 빼고 코크로 메니스커스를 0.00 mL 에(공기방울 확인)
  *      ④ 황색까지 적정 → 전분 1 mL 청색 → 한 방울씩 무색 종말점 → 눈금 5.00 mL 읽기 → DO 계산.
  *  - 톤: ⑦ 황산 넣기와 같다. 기구·글자는 코드(SVG), 손은 그림(img/hands/hand_cock.png — 코크를 집는 손 ·
  *    img/hands/hand_grip.png — 전분 점적병을 쥐는 손). 코드 벡터 손은 쓰지 않는다.
@@ -264,7 +264,7 @@
     ' <path d="M546 96 H600" stroke="#c0505a" stroke-width="2" stroke-dasharray="7 5"/>',
     ' <g><rect x="600" y="66" width="214" height="60" rx="13" fill="#ffffff" fill-opacity=".96" stroke="#c9cdec" stroke-width="2.4"/>',
     '  <text x="616" y="90" style="font-size:13px;font-weight:700;fill:#666a85">메니스커스 0점</text>',
-    '  <text x="616" y="115" style="font-size:22px;font-weight:800;fill:#34374e">0.0 mL</text></g>',
+    '  <text x="616" y="115" style="font-size:22px;font-weight:800;fill:#34374e">0.00 mL</text></g>',
     '</g>',
     '<g id="tMenLab" opacity="0">',
     ' <path d="M545 104 L482 134" stroke="#c9cdec" stroke-width="2"/>',
@@ -626,11 +626,11 @@
     },
     {
       id: 'T03', name: '메니스커스 0점', cam: 'fill',
-      guide: '깔때기를 빼고 0.0 mL에 맞춰요.\n무엇을 확인하며 맞출까요?',
+      guide: '깔때기를 빼고 0.00 mL에 맞춰요.\n무엇을 확인하며 맞출까요?',
       ch: [
         { t: '공기방울은 두고 눈금만 0에 맞춰요', bad: '공기방울이 빠지면 눈금보다\n많은 양이 나가 적정량이 커져요.' },
         { t: '뷰렛을 기울여 용액을 버려 0에 맞춰요', bad: '기울이면 용액이 새고\n눈금도 흔들려요. 코크로 맞춰요.' },
-        { t: '코크를 조금씩 열어 공기방울을 빼고 메니스커스를 0.0에 맞춰요', ok: true }
+        { t: '코크를 조금씩 열어 공기방울을 빼고 메니스커스를 0.00에 맞춰요', ok: true }
       ],
       setup: SETUP.T03,
       enter: function () {
@@ -644,12 +644,12 @@
           .then(function () { return ACT.cockOpen(.55).then(function () { return ACT.bubble(); }); })
           .then(function () { return drainTo(0.8, 1.6); })
           .then(function () { return ACT.cockClose(); })
-          .then(function () { say('공기방울이 빠졌어요.\n이제 0.0 mL에 맞춰요.', 'ok'); return Promise.all([camTo('menis', 1.2), wait(900)]); })
+          .then(function () { say('공기방울이 빠졌어요.\n이제 0.00 mL에 맞춰요.', 'ok'); return Promise.all([camTo('menis', 1.2), wait(900)]); })
           .then(function () { return ACT.cockOpen(.6).then(function () { return drainTo(0, 1.4, .45); }); })
           .then(function () { return ACT.cockClose(); })
           .then(function () {
             tween(S, 'zero', 1, .6, easeOut); tween(S, 'men', 1, .6, easeOut); tween(S, 'chk', 1, .5, easeOut);
-            say('메니스커스가 0.0 mL에 맞았어요.\n여기서부터 소비량을 읽어요.', 'ok');
+            say('메니스커스가 0.00 mL에 맞았어요.\n여기서부터 소비량을 읽어요.', 'ok');
             return wait(2400);
           })
           .then(function () { say('비이커를 치우고 시료 200 mL를 놓아요.', 'ok'); tween(S, 'men', 0, .5); return camTo('flask', 1.3); })

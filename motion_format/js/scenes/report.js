@@ -196,14 +196,14 @@
       guide: '남은 칸은 채취장치 내용이에요.\n무엇을 적을까요?',
       ch: [
         { t: '흡수액 이름만 적고 농도는 빼요', bad: '농도까지 적어야 해요.\n붕산용액 0.5% 처럼 써요.' },
-        { t: '장치 순서만 적고 나머지는 비워요', bad: '가상시료에 맞는 흡수액과\n세척병 용액도 적어요.' },
-        { t: '장치 순서, 흡수액, 세척병 용액을 적어요', ok: true }
+        { t: '장치 순서만 적고 나머지는 비워요', bad: '가상시료에 맞는 흡수액과\n바이패스병 용액도 적어요.' },
+        { t: '장치 순서, 흡수액, 바이패스병 용액을 적어요', ok: true }
       ],
       setup: upTo(5),
       run: function () {
         say('굴뚝에서 멀어지는 쪽으로\n장치 순서를 적어요.', 'ok');
         return writeAll(ids('dev'))
-          .then(function () { say('주어진 가상시료를 보고\n흡수액과 세척병 용액을 농도까지 적어요.', 'ok'); return writeAll(ids('gas')); })
+          .then(function () { say('주어진 가상시료를 보고\n흡수액과 바이패스병 용액을 농도까지 적어요.', 'ok'); return writeAll(ids('gas')); })
           .then(function () { return wait(900); })
           .then(function () { say('빈칸 없이 다 적으면 완성이에요.', 'ok'); return wait(1500); });
       }
