@@ -66,20 +66,10 @@
       '<defs>' + defs + '</defs><g' + (S ? ' mask="url(#' + id + 'm)"' : '') + '>' + body + '</g></g>';
     return out;
   }
-  /* 왼손은 공과 새끼손가락 높이에서는 공과 같은 비율로 조이고, 그 아래로는 덜 조여 옆관 공(E)과 몸통 자리를 그대로 둔다.
-   * 가로 띠로 잘라 띠마다 비율(w: 1 → 0)을 다르게 준다(조립 좌표 y 392 → 476). */
-  var BANDS = (function () {
-    var list = [{ y: -200, h: 593, w: 1 }], n = 42, i;
-    for (i = 0; i < n; i++) list.push({ y: 392 + 2 * i, h: 3, w: 1 - (i + .5) / n });
-    list.push({ y: 476, h: 800, w: 0 });
-    return list;
-  })();
+  /* 왼손은 한 장 그대로 공과 같은 비율로 조인다. 공 아래 필러(연결부·옆관·몸통)는 손 위에 다시 그려 E 가 가려지지 않게 한다. */
   function leftHand(p) {
-    var s = '<defs><g id="' + p + 'lh">' + hand(p, 'L').replace('class="hd hd-L"', '').replace(' style="display:none"', '') + '</g>' +
-      BANDS.map(function (b, i) { return '<clipPath id="' + p + 'lb' + i + '"><rect x="-700" y="' + b.y + '" width="1600" height="' + b.h + '"/></clipPath>'; }).join('') + '</defs>';
-    return s + '<g class="hd hd-L" style="display:none">' + BANDS.map(function (b, i) {
-      return '<g class="squeeze" data-w="' + b.w + '"><g clip-path="url(#' + p + 'lb' + i + ')"><use href="#' + p + 'lh"/></g></g>';
-    }).join('') + '</g>';
+    return '<g class="hd hd-L" style="display:none"><g class="squeeze">' + hand(p, 'L').replace('class="hd hd-L"', '').replace(' style="display:none"', '') + '</g>' +
+      '<clipPath id="' + p + 'lo"><rect x="0" y="359" width="328" height="387"/></clipPath>' + img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'lo)"') + '</g>';
   }
   var LIQ = '#ef9fbc';
   /** 양(mL) → 피펫 안 액면 y(피펫 그림 좌표 0~1500). 배 부분은 천천히, 줄기는 빨리 오른다 */
@@ -110,7 +100,7 @@
   function parts(g) {
     var o = { g: g, liq: g.querySelector('.liq'), drop: g.querySelector('.drop'), bulb: g.querySelector('.bulb'), hd: {} };
     Object.keys(HAND).forEach(function (k) { o.hd[k] = g.querySelector('.hd-' + k); });
-    o.squeeze = Array.prototype.slice.call(g.querySelectorAll('.squeeze'));
+    o.squeeze = g.querySelector('.squeeze');
     o.back = g.querySelector('.bulbback');
     return o;
   }
@@ -246,7 +236,7 @@
     var k = 1 - SQZ * sim.sq;
     function narrow(f) { return 'translate(' + (BALL.x * (1 - f)).toFixed(1) + ' 0) scale(' + f.toFixed(3) + ' 1)'; }
     U.set(P.bulb, 'transform', narrow(pose === 'A' ? k * 1.03 : k));   // 손 밑으로 조금 넓게 그려 틈이 없게
-    P.squeeze.forEach(function (b) { U.set(b, 'transform', narrow(1 - SQZ * sim.sq * +b.getAttribute('data-w'))); });
+    U.set(P.squeeze, 'transform', narrow(k));
     U.set(P.back, 'transform', narrow(k));
     U.set(P.back, 'opacity', pose === 'A' ? '1' : '0');
     Object.keys(HAND).forEach(function (n) { U.set(P.hd[n], 'style', n === pose || (n === 'L' && pose === 'A') ? '' : 'display:none'); });
