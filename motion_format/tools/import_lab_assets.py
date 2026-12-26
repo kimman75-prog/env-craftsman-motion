@@ -7,9 +7,8 @@ import hashlib, json, pathlib, shutil, sys
 APP = pathlib.Path(__file__).resolve().parents[1]
 SRC = APP.parents[2] / '0_shared-master' / 'lab-assets'
 FILES = [('AP05', 'std/AP05.png'), ('AP18', 'std/AP18.png'), ('EV01', 'std/EV01.png'), ('EV02', 'std/EV02.png'),
-         ('EV03', 'std/EV03.png'), ('EV05', 'std/EV05.png'), ('EV06', 'std/EV06.png'), ('AP07', 'std/AP07.png'), ('EV09', 'std/EV09.png'),
-         ('HD18', 'hands/HD18.png'), ('HD19', 'hands/HD19.png')] + \
-        [('HD0%d' % i, 'hands/HD0%d.png' % i) for i in range(1, 6)]
+         ('EV03', 'std/EV03.png'), ('EV05', 'std/EV05.png'), ('EV06', 'std/EV06.png'), ('AP07', 'std/AP07.png'), ('EV09', 'std/EV09.png')] + \
+        [(i, 'hands/%s.png' % i) for i in ('HD04', 'HD05', 'HD20', 'HD21', 'HD22', 'HD23', 'HD24')]
 
 def main():
     if not SRC.is_dir():

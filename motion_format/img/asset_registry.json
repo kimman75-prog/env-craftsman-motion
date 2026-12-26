@@ -1089,36 +1089,6 @@
     "sha256": "cec9436eed1c85e3492a16df9eccaa88e849d02bbafd519c3015cecf93b7dcaa"
    },
    {
-    "id": "HD18",
-    "file": "motion_format/img/lab/HD18.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD18.png",
-    "sha256": "085089178f2aff3bbe3e949e2811f22b3bc6fedd44fa76a07a4b7662de24bf3f"
-   },
-   {
-    "id": "HD19",
-    "file": "motion_format/img/lab/HD19.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD19.png",
-    "sha256": "e26dda96716fc79b055a5a229581884f41b96340aa54cd0f32e0786d9192e710"
-   },
-   {
-    "id": "HD01",
-    "file": "motion_format/img/lab/HD01.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD01.png",
-    "sha256": "ed03dfce2d6801055e765ba7de5b0c92cccea49e0316ff429021bf5f95fd0b7d"
-   },
-   {
-    "id": "HD02",
-    "file": "motion_format/img/lab/HD02.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD02.png",
-    "sha256": "cf46e0fb2007acd8f74a805156a3ed484edccfaa7cc716c1e82cdfe0d6f375df"
-   },
-   {
-    "id": "HD03",
-    "file": "motion_format/img/lab/HD03.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD03.png",
-    "sha256": "f94680dcea3c123eceabee3eca8184e49809124146345dd546f4863c8a1eabd4"
-   },
-   {
     "id": "HD04",
     "file": "motion_format/img/lab/HD04.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD04.png",
@@ -1129,6 +1099,36 @@
     "file": "motion_format/img/lab/HD05.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD05.png",
     "sha256": "c8e30a897be3212996af3194fca0898c5e732b246d8486035aac8befbdb99f29"
+   },
+   {
+    "id": "HD20",
+    "file": "motion_format/img/lab/HD20.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD20.png",
+    "sha256": "347e0633814387dbbd78d7dcb37f196a1be93f81d1d099d118705bf00c79cf83"
+   },
+   {
+    "id": "HD21",
+    "file": "motion_format/img/lab/HD21.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD21.png",
+    "sha256": "1de2f96e28507ed918e2656fbd94a0dd6b4c034e071a3a24384d8e6a4734c716"
+   },
+   {
+    "id": "HD22",
+    "file": "motion_format/img/lab/HD22.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD22.png",
+    "sha256": "269b4804f973c27d990fc030ed83488f8c06f3ef60ac6a757fb22512d8419cd1"
+   },
+   {
+    "id": "HD23",
+    "file": "motion_format/img/lab/HD23.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD23.png",
+    "sha256": "ced7390b704059ea0bd4c256e6248e59750f62772e760621c08deff5d65156db"
+   },
+   {
+    "id": "HD24",
+    "file": "motion_format/img/lab/HD24.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD24.png",
+    "sha256": "d65fc9b129c30158b2f1d916244de079b7685fcef3fab1c2078fce582af6ad3f"
    }
   ]
  }
