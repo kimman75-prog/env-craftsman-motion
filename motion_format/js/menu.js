@@ -108,6 +108,10 @@
       '<button class="m-btn m-start" type="button" data-act="full"><b>전체 진행</b><small><span>준비물부터 보고서까지</span><span class="m-rg"> 1–9</span></small></button>' +
       '<button class="m-btn m-start" type="button" data-act="exp"' + (locked ? ' disabled' : '') + '><b class="m-ul">실험 진행</b><small>' + (locked ? '<span>' + lockMsg + '</span>' : '<span>물 받기부터 보고서까지</span><span class="m-rg"> 4–9</span>') + '</small></button>' +
       '<button class="m-btn m-start" type="button" data-act="pick"' + (locked ? ' disabled' : '') + '><b>골라서 진행</b><small>' + (locked ? '<span>' + lockMsg + '</span>' : '<span>원하는 파트만</span>') + '</small></button>' +
+      '</div>' +
+      // 손 연습(피펫·뷰렛): 잠금 없이 바로
+      '<div class="m-hand" role="group" aria-label="손 연습"><span class="m-hand-t">손 연습</span>' +
+      (window.MGPrac || []).map(function (p) { return '<button class="m-btn m-handb" type="button" data-scene="' + p.id + '"><b>' + p.t + '</b><small>' + p.s + '</small></button>'; }).join('') +
       '</div></section>';
     var st = document.createElement('div'); st.id = 'mstart'; st.innerHTML = h; stage.appendChild(st);
 
@@ -155,6 +159,7 @@
     var b = e.target.closest('button');
     if (!b) return;
     if (b.classList.contains('m-go')) { go([+b.dataset.n]); return; }
+    if (b.dataset.scene) { location.search = '?scene=' + b.dataset.scene + (q.has('unlock') ? '&unlock' : ''); return; }
     var a = b.dataset.act;
     if (a === 'full') go(range(1, 9));
     else if (a === 'exp') go(range(4, 9));

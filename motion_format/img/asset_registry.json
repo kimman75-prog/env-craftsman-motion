@@ -1030,5 +1030,106 @@
   "asset": "motion_format/img/apparatus/pipette_filler_ASE_std.png",
   "rule": "필러가 나오는 모든 그림은 이 기준 필러(A·S·E 버튼 · 공 아래 몸통 길게)를 따른다(2026-12-10 사용자 지시 · 웹: 필러 높이 약 130 mm·공 지름 54 mm, 2 mL 피펫 약 335 mm → 피펫은 필러 높이의 약 2.5배). 이전 판(pf_s/pf_e/pf_d/grip2 구판, pfASE_*, pfNEW_*)은 폐기하지 않고 보존.",
   "pipette_ratio_note": "hold_3/4 는 피펫이 필러의 약 1.8배(목표 2.5배에 못 미침). 화면에서는 피펫을 코드로 더 길게 이어 그리거나 위쪽만 잘라 쓴다."
+ },
+ "lab_assets": {
+  "note": "공용 창고 사본(px_per_mm 5). 앱에서 고치지 않는다. 가져오기: tools/import_lab_assets.py",
+  "items": [
+   {
+    "id": "AP05",
+    "file": "motion_format/img/lab/AP05.png",
+    "source": "DB/0_shared-master/lab-assets/std/AP05.png",
+    "sha256": "4decb08e9b7fce63ac32ca353451841c806f8c15734450f40abd91f842233c7e"
+   },
+   {
+    "id": "AP18",
+    "file": "motion_format/img/lab/AP18.png",
+    "source": "DB/0_shared-master/lab-assets/std/AP18.png",
+    "sha256": "f87784a72027505c0be96d0bd2b05c7b39bb464a101c3a197de8fd249fa1c3e2"
+   },
+   {
+    "id": "EV01",
+    "file": "motion_format/img/lab/EV01.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV01.png",
+    "sha256": "ac9098fa9bb433e74f97dbc0e46ea54982ba75275bc2e6c99cee932cebe2df67"
+   },
+   {
+    "id": "EV02",
+    "file": "motion_format/img/lab/EV02.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV02.png",
+    "sha256": "dffd1ec1971ddd429c6490c2883061de164a9388f19b3da3783ccfce59874ac3"
+   },
+   {
+    "id": "EV03",
+    "file": "motion_format/img/lab/EV03.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV03.png",
+    "sha256": "12bf8409c677ad37e8c63dc3a404bedd9c5e5af07926e37180d60fa95a6b6d41"
+   },
+   {
+    "id": "EV05",
+    "file": "motion_format/img/lab/EV05.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV05.png",
+    "sha256": "9207d5956d712e599ac2f0112eb93659a178332bfca6c00388a14dacb7398949"
+   },
+   {
+    "id": "EV06",
+    "file": "motion_format/img/lab/EV06.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV06.png",
+    "sha256": "2b16a493265aa7101dea701e0814696fbc6d69102923f87755aa9e288d80cb93"
+   },
+   {
+    "id": "AP07",
+    "file": "motion_format/img/lab/AP07.png",
+    "source": "DB/0_shared-master/lab-assets/std/AP07.png",
+    "sha256": "c1e8a15ab47af64a33c10e219a4de6444b162faa6fbfde35926c3afb23c4b758"
+   },
+   {
+    "id": "EV09",
+    "file": "motion_format/img/lab/EV09.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV09.png",
+    "sha256": "cec9436eed1c85e3492a16df9eccaa88e849d02bbafd519c3015cecf93b7dcaa"
+   },
+   {
+    "id": "HD18",
+    "file": "motion_format/img/lab/HD18.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD18.png",
+    "sha256": "085089178f2aff3bbe3e949e2811f22b3bc6fedd44fa76a07a4b7662de24bf3f"
+   },
+   {
+    "id": "HD19",
+    "file": "motion_format/img/lab/HD19.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD19.png",
+    "sha256": "e26dda96716fc79b055a5a229581884f41b96340aa54cd0f32e0786d9192e710"
+   },
+   {
+    "id": "HD01",
+    "file": "motion_format/img/lab/HD01.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD01.png",
+    "sha256": "ed03dfce2d6801055e765ba7de5b0c92cccea49e0316ff429021bf5f95fd0b7d"
+   },
+   {
+    "id": "HD02",
+    "file": "motion_format/img/lab/HD02.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD02.png",
+    "sha256": "cf46e0fb2007acd8f74a805156a3ed484edccfaa7cc716c1e82cdfe0d6f375df"
+   },
+   {
+    "id": "HD03",
+    "file": "motion_format/img/lab/HD03.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD03.png",
+    "sha256": "f94680dcea3c123eceabee3eca8184e49809124146345dd546f4863c8a1eabd4"
+   },
+   {
+    "id": "HD04",
+    "file": "motion_format/img/lab/HD04.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD04.png",
+    "sha256": "9d46f19caa3a44991fc7c4039b029ea125139db9abff87020246bc80616ff3a7"
+   },
+   {
+    "id": "HD05",
+    "file": "motion_format/img/lab/HD05.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD05.png",
+    "sha256": "c8e30a897be3212996af3194fca0898c5e732b246d8486035aac8befbdb99f29"
+   }
+  ]
  }
 }

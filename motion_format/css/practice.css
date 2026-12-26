@@ -1,0 +1,99 @@
+/* 손 연습(피펫·뷰렛) 화면 — 연보라 바탕 · 흰 카드 · 차콜 글자(기존 톤). 가로: 무대 | 옆판, 세로: 무대 / 아래판 */
+body.practicing #cap { display: none; }
+.pr { position: fixed; left: 0; right: 0; bottom: 0; top: var(--top-h); z-index: 30; display: flex; flex-direction: column;
+  background: linear-gradient(#fbfbfe, #eef0fb); color: var(--ink); touch-action: none; -webkit-touch-callout: none; }
+.pr button, .pr input { font: inherit; }
+.pr-top { flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 16px; min-height: 52px; }
+.pr-gap { flex: 1; }
+.pr-tabs { display: flex; background: #fff; border: 1px solid var(--lav-3); border-radius: 12px; padding: 3px; }
+.pr-tabs button { border: 0; background: none; border-radius: 9px; padding: 7px 14px; font-size: 15px; font-weight: 700; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.pr-tabs button.on { background: var(--acc-d); color: #fff; }
+.pr-stat { font-size: 14px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pr-link { border: 0; background: none; color: var(--ink-2); font-size: 14px; padding: 8px 6px; cursor: pointer; white-space: nowrap; }
+.pr-msg { flex: none; margin: 0 auto; padding: 2px 16px 8px; min-height: 58px; max-width: 920px; text-align: center; white-space: pre-line; word-break: keep-all;
+  font-size: 19px; font-weight: 700; line-height: 1.4; display: flex; align-items: center; justify-content: center; }
+.pr-msg.bad { color: var(--bad); }
+.pr-msg.ok { color: var(--ok); }
+.pr-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 470px; grid-template-rows: minmax(0, 1fr); gap: 10px; padding: 0 14px 12px; }
+.pr-stage { min-height: 0; min-width: 0; position: relative; background: #fff; border: 1px solid var(--lav-2); border-radius: 16px; overflow: hidden; }
+.pr-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.pr-badge { position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 9px; background: var(--lav-1); font-size: 13px; font-weight: 700; color: #3c4170; pointer-events: none; white-space: nowrap; }
+.pr-hint { position: absolute; right: 10px; bottom: 8px; font-size: 12px; color: var(--ink-3); pointer-events: none; text-align: right; }
+.pr-side { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.pr-views { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 10px; }
+.pr-view { min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--lav-2); border-radius: 14px; overflow: hidden; }
+.pr-view h3 { flex: none; margin: 0; padding: 6px 10px 0; font-size: 13px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+.pr-view .pr-fig { flex: 1; min-height: 0; position: relative; }
+.pr-view .pr-fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pr-eye { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 6px 6px; }
+.pr-eye button { border: 1px solid var(--lav-3); background: #fff; border-radius: 9px; padding: 0; min-height: 40px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.pr-eye button.on { background: var(--acc-d); border-color: var(--acc-d); color: #fff; }
+.pr-ctl { flex: none; display: flex; gap: 8px; align-items: stretch; }
+.pr-btn { min-height: 52px; padding: 6px 10px; border: 1px solid var(--lav-3); border-radius: 13px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; line-height: 1.25; word-break: keep-all; touch-action: none; user-select: none; }
+.pr-btn.on, .pr-btn[aria-pressed="true"] { background: #dfe2f6; border-color: var(--acc-d); transform: translateY(1px); }
+.pr-btn.pri { background: var(--acc-d); border-color: var(--acc-d); color: #fff; }
+.pr-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+.pr-btn.pri small { color: #fff; }
+.pr .next { box-shadow: 0 0 0 4px #ffcf4d; animation: prPulse 1.1s ease-in-out infinite; }
+@keyframes prPulse { 50% { box-shadow: 0 0 0 7px rgba(255, 207, 77, .5); } }
+.pr svg .ring { fill: none; stroke: #f0a800; stroke-width: 9; }
+.pr svg .ring.next { animation: prRing 1.1s ease-in-out infinite; box-shadow: none; }
+@keyframes prRing { 50% { opacity: .25; } }
+/* 피펫 조작 단추 */
+.pr-valves { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pr-valves .pr-btn { min-height: 72px; }
+.pr-valves b { display: block; font-size: 22px; line-height: 1.1; }
+/* 뷰렛 조작부 */
+.pr-dial { flex: none; width: 128px; display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid var(--lav-3); border-radius: 13px; padding: 4px; }
+.pr-dial svg { width: 112px; height: 112px; touch-action: none; cursor: grab; }
+.pr-dial b { font-size: 14px; white-space: nowrap; }
+.pr-grid { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pr-grid .pr-btn { min-height: 46px; }
+.pr-burette .pr-ctl { height: 162px; }   /* 단추가 바뀌어도 위 창 크기가 흔들리지 않게 */
+.pr-burette .pr-grid { align-content: stretch; }
+.pr-read { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; }
+.pr-read input { flex: 1; min-width: 0; min-height: 46px; border: 2px solid var(--acc); border-radius: 11px; padding: 4px 10px; font-size: 20px; font-weight: 700; text-align: right; user-select: text; touch-action: auto; }
+.pr-read span { font-weight: 700; }
+.pr-read .pr-btn { flex: none; }
+.pr [hidden] { display: none !important; }
+/* 끝난 뒤 표 */
+.pr-sum { position: absolute; left: 0; right: 0; bottom: 0; top: 54px; background: rgba(238, 240, 251, .92); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 16px; touch-action: pan-y; z-index: 5; }
+.pr-card { margin: auto; width: min(720px, 100%); background: #fff; border: 1px solid var(--lav-3); border-radius: 18px; padding: 18px 20px; }
+.pr-card h2 { margin: 0 0 10px; font-size: 22px; }
+.pr-card table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.pr-card th, .pr-card td { border-top: 1px solid var(--lav-2); padding: 7px 8px; text-align: left; vertical-align: top; word-break: keep-all; }
+.pr-mark { white-space: nowrap; font-weight: 700; }
+tr.good .pr-mark { color: var(--ok); }
+tr.fix .pr-mark { color: var(--bad); }
+.pr-note { font-size: 13px; color: var(--ink-3); margin: 10px 0 0; }
+.pr-row { display: flex; gap: 8px; margin-top: 14px; }
+.pr-row .pr-btn { flex: 1; }
+@media (max-width: 1220px) { .pr-main { grid-template-columns: minmax(0, 1fr) 440px; } }
+/* 세로 화면(폰·태블릿 세로) */
+@media (max-aspect-ratio: 1/1) {
+  .pr-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .pr-top { gap: 4px; padding: 4px 8px; min-height: 46px; }
+  .pr-tabs button { padding: 7px 8px; font-size: 13px; }
+  .pr-stat { display: none; }
+  .pr-link { font-size: 12.5px; padding: 8px 3px; }
+  .pr-msg { font-size: 16px; min-height: 50px; padding: 0 10px 4px; }
+  .pr-main { gap: 7px; padding: 0 8px 8px; grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .pr-side, .pr-views, .pr-ctl { gap: 7px; }
+  .pr-ctl { gap: 6px; }
+  .pr-valves { gap: 6px; }
+  .pr-valves .pr-btn { min-height: 66px; padding: 4px 2px; font-size: 13px; }
+  .pr-dial { width: 112px; }
+  .pr-dial svg { width: 100px; height: 100px; }
+  .pr-grid { gap: 6px; }
+  .pr-grid .pr-btn { min-height: 44px; font-size: 13.5px; padding: 4px; }
+  .pr-burette .pr-ctl { height: 144px; }
+  .pr-card { padding: 12px; }
+  .pr-sum { top: 46px; padding: 8px; }
+  .pr-card table { font-size: 13px; }
+  .pr-card th, .pr-card td { padding: 6px 4px; }
+  .pr-hint { display: none; }
+}
+/* 연습 화면에서는 위 띠의 단계·실수·진행 막대를 쓰지 않는다 */
+body.practicing #stepName, body.practicing #miss, body.practicing .meta .sep, body.practicing #prog { display: none; }
