@@ -1,12 +1,15 @@
 /* 손 연습 1 — 피펫 + 필러(A·S·E·끝방울). 계산은 js/practice/pipette_engine.js, 여기는 그림·조작·안내만.
- *  그림은 공용 창고 사본(img/lab/, 5 px/mm): AP05 필러 · AP18 홀피펫 1 mL · EV06 시약병 · EV02 BOD병 · 손(손만 따로 층, 모두 오른손): HD20 A · HD21 S · HD22 E · HD04 끝방울 · HD05 옮기기.
- *  자리표(단위 = 그림 px): 조립 원점 = 필러 그림 왼쪽 위. 피펫 가운데 x 174 · 끝 y 2075 · 표선 y 950 · A(174,53) S(174,355) E(117,422) 끝 작은 공(40,418).
+ *  그림은 공용 창고 사본(img/lab/, 5 px/mm): AP05B 필러(실제 크기) · AP18 홀피펫 1 mL · EV06 시약병 · EV02 BOD병 · 손(손만 따로 층, 모두 오른손): HD20 A(+HD25 왼손이 고무구 짜기) · HD21 S · HD22 E · HD26 끝방울 · HD27 옮기기.
+ *  자리표(단위 = 그림 px): 조립 원점 = 필러 그림 왼쪽 위. 피펫 가운데 x 191 · 끝 y 2171 · 표선 y 1046 · A(191,58) S(191,461) E(128,535) 끝 작은 공(44,531).
+ *  피펫은 필러에 75 px 꽂는다. 고무구는 y 99~359, 가운데 (191,229).
  *  BOD병 입구 안으로 끝을 넣지 않는 것은 ②시약 넣기 장면(reagent.js)의 규칙을 따른다. */
 (function (MG) {
   'use strict';
   var Sim = window.LabEngine.Pipette, C = Sim.C;
   var DIR = 'img/lab/';
-  var TIPX = 174, TIPY = 2075, MARKY = 950;
+  var PX = 17, PY = 96;                        // 피펫 그림 좌표 → 조립 좌표
+  var TIPX = 174 + PX, TIPY = 2075 + PY, MARKY = 950;   // MARKY 는 피펫 그림 좌표
+  var BALL = { x: 191, y: 229 }, SQZ = .22;    // 고무구 가운데 · 다 짰을 때 가로로 줄어드는 비율(왼손도 같은 비율)
   var RACK = { x: 790, y: -110 };
   // 그릇: 가운데 x · 입구 y · 입구 안 반폭 · 바깥 반폭 · 액면 y · 끝이 닿는 바닥 y (바닥 = 0)
   var BOT = { cx: 260, mouth: -955, inner: 52, outer: 215, surf: -650, bottom: -80 };
@@ -32,11 +35,12 @@
   }
   // 손 층. 손을 바꿀 때는 여기의 id · w · h(그림 크기) · anchor(assets.json 의 x_px, y_px)만 바꾼다.
   var HAND = {
-    A: { id: 'HD20', w: 924, h: 1228, anchor: [-58, 64] },
-    S: { id: 'HD21', w: 823, h: 878, anchor: [-50, -264] },
-    E: { id: 'HD22', w: 898, h: 896, anchor: [-23, -265] },
-    B: { id: 'HD04', w: 938, h: 2295, anchor: [63, 2] },
-    H: { id: 'HD05', w: 972, h: 2407, anchor: [64, 8] }
+    A: { id: 'HD20', w: 924, h: 1228, anchor: [-75, 59] },
+    S: { id: 'HD21', w: 823, h: 878, anchor: [-67, -370] },
+    E: { id: 'HD22', w: 898, h: 896, anchor: [-34, -378] },
+    B: { id: 'HD26', w: 938, h: 2295, anchor: [46, -111] },
+    H: { id: 'HD27', w: 972, h: 2407, anchor: [47, -100] },
+    L: { id: 'HD25', w: 819, h: 868, anchor: [452, -101] }     // 왼손: A 를 누르는 동안 HD20 위에
   };
   /* 그림 id 별 화면 보정. 창고 그림과 사본은 고치지 않는다.
    *  sleeve: 팔 방향 (.65,.76) 위의 거리 t0 → t1 에서 소매를 흐리게 끊는다(그림 px). d 가 있으면 비어 있는 소매 속을 흰색으로 채운다. */
@@ -44,20 +48,38 @@
     HD20: { sleeve: { t0: 1000, t1: 1208 } },
     HD21: { sleeve: { t0: 835, t1: 958 } },
     HD22: { sleeve: { t0: 860, t1: 1004 } },
-    HD04: { sleeve: { d: 'M600 932 L622 930 L636 936 L1000 1295 V1600 H680 L381 1265 L379 1250 L390 1232 L444 1208 L606 945Z', t0: 1250, t1: 1480 } },
-    HD05: { sleeve: { d: 'M674 1108 L696 1107 L712 1114 L1150 1590 V2000 H723 L367 1492 L365 1470 L375 1450 L444 1430 L678 1125Z', t0: 1430, t1: 1690 } }
+    HD25: { sleeve: { d2: [-.8, .6], t0: 748, t1: 910 } },
+    HD26: { sleeve: { d: 'M600 932 L622 930 L636 936 L1000 1295 V1600 H680 L381 1265 L379 1250 L390 1232 L444 1208 L606 945Z', t0: 1250, t1: 1480 } },
+    HD27: { sleeve: { d: 'M674 1108 L696 1107 L712 1114 L1150 1590 V2000 H723 L367 1492 L365 1470 L375 1450 L444 1430 L678 1125Z', t0: 1430, t1: 1690 } }
   };
   function hand(p, k) {
     var H = HAND[k], S = (FIX[H.id] || {}).sleeve, id = p + k, defs = '', body = '';
     if (S) {
-      defs += '<linearGradient id="' + id + 'g" gradientUnits="userSpaceOnUse" x1="' + .65 * S.t0 + '" y1="' + .76 * S.t0 + '" x2="' + .65 * S.t1 + '" y2="' + .76 * S.t1 + '">' +
+      var u = S.d2 || [.65, .76], ox = u[0] < 0 ? H.w : 0;   // 왼손 소매는 왼쪽 아래로(그림 오른쪽 끝에서 잰다)
+      defs += '<linearGradient id="' + id + 'g" gradientUnits="userSpaceOnUse" x1="' + (ox + u[0] * S.t0) + '" y1="' + u[1] * S.t0 + '" x2="' + (ox + u[0] * S.t1) + '" y2="' + u[1] * S.t1 + '">' +
         '<stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
         '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2400" height="2800"><rect x="-200" y="-200" width="2400" height="2800" fill="url(#' + id + 'g)"/></mask>';
       if (S.d) body += '<path class="sleeve" d="' + S.d + '" fill="#fff"/>';
     }
     body += img(H.id, 0, 0, H.w, H.h);
-    return '<g class="hd hd-' + k + '" transform="translate(' + -H.anchor[0] + ' ' + -H.anchor[1] + ')" style="display:none">' +
+    var out = '<g class="hd hd-' + k + '" transform="translate(' + -H.anchor[0] + ' ' + -H.anchor[1] + ')" style="display:none">' +
       '<defs>' + defs + '</defs><g' + (S ? ' mask="url(#' + id + 'm)"' : '') + '>' + body + '</g></g>';
+    return out;
+  }
+  /* 왼손은 공과 새끼손가락 높이에서는 공과 같은 비율로 조이고, 그 아래로는 덜 조여 옆관 공(E)과 몸통 자리를 그대로 둔다.
+   * 가로 띠로 잘라 띠마다 비율(w: 1 → 0)을 다르게 준다(조립 좌표 y 392 → 476). */
+  var BANDS = (function () {
+    var list = [{ y: -200, h: 593, w: 1 }], n = 42, i;
+    for (i = 0; i < n; i++) list.push({ y: 392 + 2 * i, h: 3, w: 1 - (i + .5) / n });
+    list.push({ y: 476, h: 800, w: 0 });
+    return list;
+  })();
+  function leftHand(p) {
+    var s = '<defs><g id="' + p + 'lh">' + hand(p, 'L').replace('class="hd hd-L"', '').replace(' style="display:none"', '') + '</g>' +
+      BANDS.map(function (b, i) { return '<clipPath id="' + p + 'lb' + i + '"><rect x="-700" y="' + b.y + '" width="1600" height="' + b.h + '"/></clipPath>'; }).join('') + '</defs>';
+    return s + '<g class="hd hd-L" style="display:none">' + BANDS.map(function (b, i) {
+      return '<g class="squeeze" data-w="' + b.w + '"><g clip-path="url(#' + p + 'lb' + i + ')"><use href="#' + p + 'lh"/></g></g>';
+    }).join('') + '</g>';
   }
   var LIQ = '#ef9fbc';
   /** 양(mL) → 피펫 안 액면 y(피펫 그림 좌표 0~1500). 배 부분은 천천히, 줄기는 빨리 오른다 */
@@ -68,26 +90,28 @@
   }
   /** 피펫 관 + 액(조립 좌표). p = id 앞머리. 병 앞면이 관만 덮을 수 있게 필러·손과 나눈다 */
   function tube(p) {
-    return '<defs><clipPath id="' + p + 'cl"><path d="M164 575 H184 V1100 L189 1130 V1275 L184 1300 V1960 L177 2072 H171 L164 1960 V1300 L159 1275 V1130 L164 1100 Z"/></clipPath></defs>' +
+    return '<g transform="translate(' + PX + ' ' + PY + ')"><defs><clipPath id="' + p + 'cl"><path d="M164 575 H184 V1100 L189 1130 V1275 L184 1300 V1960 L177 2072 H171 L164 1960 V1300 L159 1275 V1130 L164 1100 Z"/></clipPath></defs>' +
       img('AP18', 157, 575, 35, 1500) +
       '<g clip-path="url(#' + p + 'cl)"><rect class="liq" x="150" y="2072" width="50" height="0" fill="' + LIQ + '" opacity=".85"/></g>' +
       '<path d="M157 ' + MARKY + ' H192" stroke="#d64545" stroke-width="5"/>' +
-      '<path class="drop" d="M174 2072 q-13 22 0 30 q13 -8 0 -30z" fill="' + LIQ + '" stroke="#c96a8c" stroke-width="2" opacity="0"/>';
+      '<path class="drop" d="M174 2072 q-13 22 0 30 q13 -8 0 -30z" fill="' + LIQ + '" stroke="#c96a8c" stroke-width="2" opacity="0"/></g>';
   }
-  /** 필러 + 손 */
+  /** 필러 + 손. 층: 필러 → 오른손 → 왼손(A) */
   function top(p) {
-    var s = '<defs><clipPath id="' + p + 'cb"><rect x="0" y="92" width="290" height="170"/></clipPath>' +
-      '<clipPath id="' + p + 'cn"><path d="M0 0H290V92H0ZM0 262H290V660H0Z"/></clipPath></defs>' +
-      // A 를 누를 때 고무구가 오므라들며 생기는 오른쪽 틈: 뒤에 있는 손가락 살색으로 메운다
-      '<path class="bulbback" d="M174 84 A101 93 0 0 1 174 270 Z" fill="#f5c6a2" opacity="0"/>' +
-      img('AP05', 0, 0, 272, 650, 'clip-path="url(#' + p + 'cn)"') +
-      '<g class="bulb">' + img('AP05', 0, 0, 272, 650, 'clip-path="url(#' + p + 'cb)"') + '</g>';
-    Object.keys(HAND).forEach(function (k) { s += hand(p, k); });
+    var s = '<defs><clipPath id="' + p + 'cb"><rect x="0" y="99" width="328" height="260"/></clipPath>' +
+      '<clipPath id="' + p + 'cn"><path d="M0 0H328V99H0ZM0 359H328V746H0Z"/></clipPath></defs>' +
+      // A 를 누를 때 오른쪽 손가락 사이로 비는 자리는 뒤의 손바닥 살색으로 메운다
+      '<path class="bulbback" d="M191 108 A172 122 0 0 1 191 352Z" fill="#f5c6a2" opacity="0"/>' +
+      img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'cn)"') +
+      '<g class="bulb">' + img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'cb)"') + '</g>';
+    Object.keys(HAND).forEach(function (k) { s += k === 'L' ? leftHand(p) : hand(p, k); });
     return s;
   }
   function parts(g) {
-    var o = { g: g, liq: g.querySelector('.liq'), drop: g.querySelector('.drop'), bulb: g.querySelector('.bulb'), hd: {}, back: g.querySelector('.bulbback') };
+    var o = { g: g, liq: g.querySelector('.liq'), drop: g.querySelector('.drop'), bulb: g.querySelector('.bulb'), hd: {} };
     Object.keys(HAND).forEach(function (k) { o.hd[k] = g.querySelector('.hd-' + k); });
+    o.squeeze = Array.prototype.slice.call(g.querySelectorAll('.squeeze'));
+    o.back = g.querySelector('.bulbback');
     return o;
   }
 
@@ -219,17 +243,20 @@
     var y = levelY(sim.level) + 575;
     U.set(P.liq, 'y', y.toFixed(1)); U.set(P.liq, 'height', Math.max(0, 2075 - y).toFixed(1));
     U.set(P.drop, 'opacity', sim.drop && sim.level === 0 ? '1' : '0');
-    var k = 1 - .32 * sim.sq;
-    U.set(P.bulb, 'transform', 'translate(' + (174 * (1 - k)).toFixed(1) + ' 0) scale(' + k.toFixed(3) + ' 1)');
+    var k = 1 - SQZ * sim.sq;
+    function narrow(f) { return 'translate(' + (BALL.x * (1 - f)).toFixed(1) + ' 0) scale(' + f.toFixed(3) + ' 1)'; }
+    U.set(P.bulb, 'transform', narrow(pose === 'A' ? k * 1.03 : k));   // 손 밑으로 조금 넓게 그려 틈이 없게
+    P.squeeze.forEach(function (b) { U.set(b, 'transform', narrow(1 - SQZ * sim.sq * +b.getAttribute('data-w'))); });
+    U.set(P.back, 'transform', narrow(k));
     U.set(P.back, 'opacity', pose === 'A' ? '1' : '0');
-    Object.keys(HAND).forEach(function (n) { U.set(P.hd[n], 'style', n === pose ? '' : 'display:none'); });
+    Object.keys(HAND).forEach(function (n) { U.set(P.hd[n], 'style', n === pose || (n === 'L' && pose === 'A') ? '' : 'display:none'); });
   }
 
   var viewTop = -2400;
   function draw() {
     var w = sim.where, n = next();
     // 피펫이 올라가면 화면을 넓혀 필러까지 보이게
-    var want = Math.min(-2400, tip.y - TIPY - 60);
+    var want = Math.min(-2400, tip.y - TIPY - 90);
     viewTop += (want - viewTop) * .15;
     U.set(el.svg, 'viewBox', '0 ' + Math.round(viewTop) + ' 1750 ' + Math.round(100 - viewTop));
     var at = 'translate(' + (tip.x - TIPX).toFixed(1) + ' ' + (tip.y - TIPY).toFixed(1) + ')';
@@ -239,6 +266,7 @@
       U.set(f[0], 'style', tip.y > f[1].mouth && Math.abs(tip.x - f[1].cx) <= f[1].inner ? '' : 'display:none');
     });
     paint(el.P); paint(el.H);
+    U.set(el.handView, 'viewBox', pose === 'A' ? '-200 -80 590 780' : '-50 -80 450 780');
     U.text(el.badge, WHERE[w]);
     el.badge.style.color = w === 'targetInside' ? 'var(--bad)' : '';
     var pouring = ui.held.e || ui.held.ke || ui.held.kb || ui.held.blow;
@@ -309,8 +337,8 @@
       '</svg>';
   }
   function handSVG() {
-    var hit = [['a', 174, 53], ['s', 174, 355], ['e', 117, 422], ['blow', 40, 418]];
-    return '<svg id="ppHand" viewBox="-60 -80 500 750" role="img" aria-label="필러를 쥔 손"><g id="ppH">' + tube('h') + top('h') + '</g>' +
+    var hit = [['a', 191, 58], ['s', 191, 461], ['e', 128, 535], ['blow', 44, 531]];
+    return '<svg id="ppHand" viewBox="-50 -80 450 780" role="img" aria-label="필러를 쥔 손"><g id="ppH">' + tube('h') + top('h') + '</g>' +
       hit.map(function (p) { return '<circle class="ring" data-ring="' + p[0] + '" cx="' + p[1] + '" cy="' + p[2] + '" r="30" opacity="0"/>'; }).join('') +
       hit.map(function (p) { return '<circle data-valve="' + p[0] + '" data-hold cx="' + p[1] + '" cy="' + p[2] + '" r="33" fill="#000" opacity="0" style="cursor:pointer;touch-action:none"/>'; }).join('') +
       '</svg>';
@@ -344,7 +372,7 @@
       '<button type="button" class="pr-btn" data-hold data-k="e"><b>E</b>내보내기<small>길게</small></button>' +
       '<button type="button" class="pr-btn" data-hold data-k="blow"><b>●</b>끝방울<small>옆관 끝 공</small></button></div>';
     el = {
-      svg: ui.stage.querySelector('svg'), rig: ui.stage.querySelector('#ppRig'), tube: ui.stage.querySelector('#ppTube'), frontBot: ui.stage.querySelector('#ppBt'), frontBod: ui.stage.querySelector('#ppBd'), stream: ui.stage.querySelector('#ppStream'), badge: ui.stage.querySelector('.pr-badge'),
+      handView: ui.views.querySelector('#ppHand'), svg: ui.stage.querySelector('svg'), rig: ui.stage.querySelector('#ppRig'), tube: ui.stage.querySelector('#ppTube'), frontBot: ui.stage.querySelector('#ppBt'), frontBod: ui.stage.querySelector('#ppBd'), stream: ui.stage.querySelector('#ppStream'), badge: ui.stage.querySelector('.pr-badge'),
       men: ui.views.querySelector('#ppMen'), eye: ui.views.querySelector('#ppEye'),
       sight: ui.views.querySelector('#ppSight'), zoomNote: ui.views.querySelector('#ppNote'), btn: {}, ring: {}
     };

@@ -1035,10 +1035,10 @@
   "note": "공용 창고 사본(px_per_mm 5). 앱에서 고치지 않는다. 가져오기: tools/import_lab_assets.py",
   "items": [
    {
-    "id": "AP05",
-    "file": "motion_format/img/lab/AP05.png",
-    "source": "DB/0_shared-master/lab-assets/std/AP05.png",
-    "sha256": "4decb08e9b7fce63ac32ca353451841c806f8c15734450f40abd91f842233c7e"
+    "id": "AP05B",
+    "file": "motion_format/img/lab/AP05B.png",
+    "source": "DB/0_shared-master/lab-assets/std/AP05B.png",
+    "sha256": "136bd5646d21d970c1368b833b415e1bdb1052971d61488eaa2bdf4ebed5011a"
    },
    {
     "id": "AP18",
@@ -1089,34 +1089,22 @@
     "sha256": "cec9436eed1c85e3492a16df9eccaa88e849d02bbafd519c3015cecf93b7dcaa"
    },
    {
-    "id": "HD04",
-    "file": "motion_format/img/lab/HD04.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD04.png",
-    "sha256": "9d46f19caa3a44991fc7c4039b029ea125139db9abff87020246bc80616ff3a7"
-   },
-   {
-    "id": "HD05",
-    "file": "motion_format/img/lab/HD05.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD05.png",
-    "sha256": "c8e30a897be3212996af3194fca0898c5e732b246d8486035aac8befbdb99f29"
-   },
-   {
     "id": "HD20",
     "file": "motion_format/img/lab/HD20.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD20.png",
-    "sha256": "347e0633814387dbbd78d7dcb37f196a1be93f81d1d099d118705bf00c79cf83"
+    "sha256": "73703e3d2e9e730c997734ca276a39d03e3b012f51f6bed90cc3eebf24cd6c89"
    },
    {
     "id": "HD21",
     "file": "motion_format/img/lab/HD21.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD21.png",
-    "sha256": "1de2f96e28507ed918e2656fbd94a0dd6b4c034e071a3a24384d8e6a4734c716"
+    "sha256": "fe30f060e4282ee8c536c8e5d1efdbe9311b788bc99a2d721f37112c4755c10b"
    },
    {
     "id": "HD22",
     "file": "motion_format/img/lab/HD22.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD22.png",
-    "sha256": "269b4804f973c27d990fc030ed83488f8c06f3ef60ac6a757fb22512d8419cd1"
+    "sha256": "4a2edca1b2f48fd7e0b38d53b3b4dd8da6814503eff309ff907b5c63e45711df"
    },
    {
     "id": "HD23",
@@ -1129,6 +1117,24 @@
     "file": "motion_format/img/lab/HD24.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD24.png",
     "sha256": "d65fc9b129c30158b2f1d916244de079b7685fcef3fab1c2078fce582af6ad3f"
+   },
+   {
+    "id": "HD25",
+    "file": "motion_format/img/lab/HD25.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD25.png",
+    "sha256": "8980251fa569a1c1a7c67b86a496717471637e4ac6e9a16f73a6e29ee7b21c0b"
+   },
+   {
+    "id": "HD26",
+    "file": "motion_format/img/lab/HD26.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD26.png",
+    "sha256": "e31c3a80e2ab0015a81ca7aefd6b43f54a5a088811049a7e1f07c9316e56abcb"
+   },
+   {
+    "id": "HD27",
+    "file": "motion_format/img/lab/HD27.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD27.png",
+    "sha256": "25781f35d7916aeed6e9ecc163ee836fdb208c7bccd184e7b215791d7cf89175"
    }
   ]
  }
