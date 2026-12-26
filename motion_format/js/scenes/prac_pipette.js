@@ -1,5 +1,5 @@
 /* 손 연습 1 — 피펫 + 필러(A·S·E·끝방울). 계산은 js/practice/pipette_engine.js, 여기는 그림·조작·안내만.
- *  그림은 공용 창고 사본(img/lab/, 5 px/mm): AP05B 필러(실제 크기) · AP18 홀피펫 1 mL · EV06 시약병 · EV02 BOD병 · 손(손만 따로 층, 모두 오른손): HD20 A(+HD25 왼손이 고무구 짜기) · HD21 S · HD22 E · HD26 끝방울 · HD27 옮기기.
+ *  그림은 공용 창고 사본(img/lab/, 5 px/mm): AP05B 필러(실제 크기) · AP18 홀피펫 1 mL · EV06 시약병 · EV02 BOD병 · 손(손만 따로 층, 조작은 오른손): HD28 A · HD29 S · HD30 E · HD31 끝방울 · HD32 옮기기 · 왼손(고무구 짜기) HD33 손바닥 · HD34 엄지 · HD35 네 손가락. 두 손은 모두 같은 크기(소매 끝 68 mm).
  *  자리표(단위 = 그림 px): 조립 원점 = 필러 그림 왼쪽 위. 피펫 가운데 x 191 · 끝 y 2171 · 표선 y 1046 · A(191,58) S(191,461) E(128,535) 끝 작은 공(44,531).
  *  피펫은 필러에 75 px 꽂는다. 고무구는 y 99~359, 가운데 (191,229).
  *  BOD병 입구 안으로 끝을 넣지 않는 것은 ②시약 넣기 장면(reagent.js)의 규칙을 따른다. */
@@ -9,7 +9,7 @@
   var DIR = 'img/lab/';
   var PX = 17, PY = 96;                        // 피펫 그림 좌표 → 조립 좌표
   var TIPX = 174 + PX, TIPY = 2075 + PY, MARKY = 950;   // MARKY 는 피펫 그림 좌표
-  var BALL = { x: 191, y: 229 }, SQZ = .22;    // 고무구 가운데 · 다 짰을 때 가로로 줄어드는 비율(왼손도 같은 비율)
+  var BALL = { x: 191, y: 229 }, SQZ = .22;    // 고무구 가운데 · 다 짰을 때 가로로 줄어드는 비율
   var RACK = { x: 790, y: -110 };
   // 그릇: 가운데 x · 입구 y · 입구 안 반폭 · 바깥 반폭 · 액면 y · 끝이 닿는 바닥 y (바닥 = 0)
   var BOT = { cx: 260, mouth: -955, inner: 52, outer: 215, surf: -650, bottom: -80 };
@@ -35,40 +35,42 @@
   }
   // 손 층. 손을 바꿀 때는 여기의 id · w · h(그림 크기) · anchor(assets.json 의 x_px, y_px)만 바꾼다.
   var HAND = {
-    A: { id: 'HD20', w: 924, h: 1228, anchor: [-75, 59] },
-    S: { id: 'HD21', w: 823, h: 878, anchor: [-67, -370] },
-    E: { id: 'HD22', w: 898, h: 896, anchor: [-34, -378] },
-    B: { id: 'HD26', w: 938, h: 2295, anchor: [46, -111] },
-    H: { id: 'HD27', w: 972, h: 2407, anchor: [47, -100] },
-    L: { id: 'HD25', w: 819, h: 868, anchor: [452, -101] }     // 왼손: A 를 누르는 동안 HD20 위에
+    A: { id: 'HD28', w: 699, h: 928, anchor: [-103, 30] },
+    S: { id: 'HD29', w: 668, h: 713, anchor: [-91, -387] },
+    E: { id: 'HD30', w: 791, h: 789, anchor: [-45, -397] },
+    B: { id: 'HD31', w: 812, h: 1986, anchor: [15, -167] },
+    H: { id: 'HD32', w: 679, h: 1682, anchor: [-24, -246] }
   };
+  // 왼손: A 를 누르는 동안만. 손바닥은 필러 뒤, 엄지와 네 손가락은 고무구 앞. 크기는 바꾸지 않고 자리만 GRIP 만큼 움직인다.
+  var LEFT = { w: 819, h: 868, anchor: [452, -101] }, GRIP = 28;
   /* 그림 id 별 화면 보정. 창고 그림과 사본은 고치지 않는다.
    *  sleeve: 팔 방향 (.65,.76) 위의 거리 t0 → t1 에서 소매를 흐리게 끊는다(그림 px). d 가 있으면 비어 있는 소매 속을 흰색으로 채운다. */
   var FIX = {
-    HD20: { sleeve: { t0: 1000, t1: 1208 } },
-    HD21: { sleeve: { t0: 835, t1: 958 } },
-    HD22: { sleeve: { t0: 860, t1: 1004 } },
-    HD25: { sleeve: { d2: [-.8, .6], t0: 748, t1: 910 } },
-    HD26: { sleeve: { d: 'M600 932 L622 930 L636 936 L1000 1295 V1600 H680 L381 1265 L379 1250 L390 1232 L444 1208 L606 945Z', t0: 1250, t1: 1480 } },
-    HD27: { sleeve: { d: 'M674 1108 L696 1107 L712 1114 L1150 1590 V2000 H723 L367 1492 L365 1470 L375 1450 L444 1430 L678 1125Z', t0: 1430, t1: 1690 } }
+    HD28: { sleeve: { t0: 756, t1: 913 } },
+    HD29: { sleeve: { t0: 678, t1: 778 } },
+    HD30: { sleeve: { t0: 758, t1: 885 } },
+    HD33: { sleeve: { d2: [-.8, .6], t0: 748, t1: 910 } },
+    HD31: { sleeve: { k: 0.865, d: 'M600 932 L622 930 L636 936 L1000 1295 V1600 H680 L381 1265 L379 1250 L390 1232 L444 1208 L606 945Z', t0: 1081, t1: 1280 } },
+    HD32: { sleeve: { k: 0.699, d: 'M674 1108 L696 1107 L712 1114 L1150 1590 V2000 H723 L367 1492 L365 1470 L375 1450 L444 1430 L678 1125Z', t0: 1000, t1: 1181 } }
   };
   function hand(p, k) {
-    var H = HAND[k], S = (FIX[H.id] || {}).sleeve, id = p + k, defs = '', body = '';
+    var H = k === 'L' ? { id: 'HD33', w: LEFT.w, h: LEFT.h, anchor: LEFT.anchor } : HAND[k], S = (FIX[H.id] || {}).sleeve, id = p + k, defs = '', body = '';
     if (S) {
       var u = S.d2 || [.65, .76], ox = u[0] < 0 ? H.w : 0;   // 왼손 소매는 왼쪽 아래로(그림 오른쪽 끝에서 잰다)
       defs += '<linearGradient id="' + id + 'g" gradientUnits="userSpaceOnUse" x1="' + (ox + u[0] * S.t0) + '" y1="' + u[1] * S.t0 + '" x2="' + (ox + u[0] * S.t1) + '" y2="' + u[1] * S.t1 + '">' +
         '<stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
         '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2400" height="2800"><rect x="-200" y="-200" width="2400" height="2800" fill="url(#' + id + 'g)"/></mask>';
-      if (S.d) body += '<path class="sleeve" d="' + S.d + '" fill="#fff"/>';
+      if (S.d) body += '<path class="sleeve" transform="scale(' + S.k + ')" d="' + S.d + '" fill="#fff"/>';
     }
     body += img(H.id, 0, 0, H.w, H.h);
     var out = '<g class="hd hd-' + k + '" transform="translate(' + -H.anchor[0] + ' ' + -H.anchor[1] + ')" style="display:none">' +
       '<defs>' + defs + '</defs><g' + (S ? ' mask="url(#' + id + 'm)"' : '') + '>' + body + '</g></g>';
     return out;
   }
-  /* 왼손은 한 장 그대로 공과 같은 비율로 조인다. 공 아래 필러(연결부·옆관·몸통)는 손 위에 다시 그려 E 가 가려지지 않게 한다. */
-  function leftHand(p) {
-    return '<g class="hd hd-L" style="display:none"><g class="squeeze">' + hand(p, 'L').replace('class="hd hd-L"', '').replace(' style="display:none"', '') + '</g>' +
+  /** 왼손 앞 층. 공 아래 필러(연결부·옆관·몸통)는 손 위에 다시 그려 E 가 가려지지 않게 한다. */
+  function leftFront(p) {
+    var x = -LEFT.anchor[0], y = -LEFT.anchor[1];
+    return '<g class="lf" style="display:none"><g class="gripR">' + img('HD35', x, y, LEFT.w, LEFT.h) + '</g><g class="gripL">' + img('HD34', x, y, LEFT.w, LEFT.h) + '</g>' +
       '<clipPath id="' + p + 'lo"><rect x="0" y="359" width="328" height="387"/></clipPath>' + img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'lo)"') + '</g>';
   }
   var LIQ = '#ef9fbc';
@@ -86,21 +88,23 @@
       '<path d="M157 ' + MARKY + ' H192" stroke="#d64545" stroke-width="5"/>' +
       '<path class="drop" d="M174 2072 q-13 22 0 30 q13 -8 0 -30z" fill="' + LIQ + '" stroke="#c96a8c" stroke-width="2" opacity="0"/></g>';
   }
-  /** 필러 + 손. 층: 필러 → 오른손 → 왼손(A) */
+  /** 필러 + 손. 층: 왼 손바닥(A) → 필러 → 오른손 → 왼 엄지·손가락(A) */
   function top(p) {
     var s = '<defs><clipPath id="' + p + 'cb"><rect x="0" y="99" width="328" height="260"/></clipPath>' +
       '<clipPath id="' + p + 'cn"><path d="M0 0H328V99H0ZM0 359H328V746H0Z"/></clipPath></defs>' +
+      '<g class="lb" style="display:none"><g class="gripL">' + hand(p, 'L').replace(' style="display:none"', '') + '</g></g>' +
       // A 를 누를 때 오른쪽 손가락 사이로 비는 자리는 뒤의 손바닥 살색으로 메운다
       '<path class="bulbback" d="M191 108 A172 122 0 0 1 191 352Z" fill="#f5c6a2" opacity="0"/>' +
       img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'cn)"') +
       '<g class="bulb">' + img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'cb)"') + '</g>';
-    Object.keys(HAND).forEach(function (k) { s += k === 'L' ? leftHand(p) : hand(p, k); });
-    return s;
+    Object.keys(HAND).forEach(function (k) { s += hand(p, k); });
+    return s + leftFront(p);
   }
   function parts(g) {
     var o = { g: g, liq: g.querySelector('.liq'), drop: g.querySelector('.drop'), bulb: g.querySelector('.bulb'), hd: {} };
     Object.keys(HAND).forEach(function (k) { o.hd[k] = g.querySelector('.hd-' + k); });
-    o.squeeze = g.querySelector('.squeeze');
+    o.left = [g.querySelector('.lb'), g.querySelector('.lf')];
+    o.gripL = g.querySelectorAll('.gripL'); o.gripR = g.querySelector('.gripR');
     o.back = g.querySelector('.bulbback');
     return o;
   }
@@ -236,10 +240,13 @@
     var k = 1 - SQZ * sim.sq;
     function narrow(f) { return 'translate(' + (BALL.x * (1 - f)).toFixed(1) + ' 0) scale(' + f.toFixed(3) + ' 1)'; }
     U.set(P.bulb, 'transform', narrow(pose === 'A' ? k * 1.03 : k));   // 손 밑으로 조금 넓게 그려 틈이 없게
-    U.set(P.squeeze, 'transform', narrow(k));
+    var d = (GRIP * sim.sq).toFixed(1);
+    [].forEach.call(P.gripL, function (e) { U.set(e, 'transform', 'translate(' + d + ' 0)'); });
+    U.set(P.gripR, 'transform', 'translate(-' + d + ' 0)');
+    P.left.forEach(function (e) { U.set(e, 'style', pose === 'A' ? '' : 'display:none'); });
     U.set(P.back, 'transform', narrow(k));
     U.set(P.back, 'opacity', pose === 'A' ? '1' : '0');
-    Object.keys(HAND).forEach(function (n) { U.set(P.hd[n], 'style', n === pose || (n === 'L' && pose === 'A') ? '' : 'display:none'); });
+    Object.keys(HAND).forEach(function (n) { U.set(P.hd[n], 'style', n === pose ? '' : 'display:none'); });
   }
 
   var viewTop = -2400;
