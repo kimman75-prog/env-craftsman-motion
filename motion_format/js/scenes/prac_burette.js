@@ -93,8 +93,9 @@
   }
   function funnelClick() {
     if (F.zeroed) return;
-    if (!F.funnel && !F.rinsed) { ui.mistake('noRinse'); if (ui.tab === 'guide') return; }
-    F.funnel = !F.funnel; ui.holdUntil = 0;
+    var early = !F.funnel && !F.rinsed;
+    if (early) { ui.mistake('noRinse'); if (ui.tab === 'guide') return; }
+    F.funnel = !F.funnel; if (!early) ui.holdUntil = 0;   // 방금 띄운 실수 안내는 지우지 않는다
   }
   function starchClick() {
     if (F.ended) return;

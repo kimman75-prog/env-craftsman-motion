@@ -91,7 +91,7 @@
     svg: SVG,
     cams: { wide: [280, 110, 1420, 800], desk: [380, 220, 1220, 790] },
     home: 'wide',
-    title: { x: 1060, y: 200, h: '1 준비물', sub: '시험 날 가방 싸기' },
+    title: { x: 820, y: 200, h: '1 준비물', sub: '시험 날 가방 싸기' },
     done: {
       label: '준비 끝',
       sub: function (miss) { return '실수 ' + miss + '번 · 실습복·검정 볼펜·신분증·수험표·계산기'; },

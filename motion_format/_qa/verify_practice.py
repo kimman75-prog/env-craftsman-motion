@@ -94,6 +94,7 @@ def pipette_full():
 
 def expect(code, word, name):
     ok(code in st()['errs'] and word in msg(), '%s → 안내 「%s」 [%s]' % (name, word, msg().replace('\n', ' ')))
+    time.sleep(.4); ok(word in msg(), '%s → 0.4초 뒤에도 안내가 남아 있음 [%s]' % (name, msg().replace('\n', ' ')))
 
 def pipette_mistakes():
     print('피펫: 실수별 안내(혼자 해 보기)')

@@ -528,7 +528,7 @@
       sub: function (miss) { return '실수 ' + miss + '번 · 대기시료 문항 3개'; },
       say: function (miss) { return miss ? '잘했어요. 틀린 부분은\n카드로 다시 확인해 봐요.' : '한 번도 틀리지 않았어요.\n채취장치 순서가 머리에 남았어요.'; }
     },
-    next: { k: '③', t: '황산 넣기 · 다음 파트' },
+    next: { k: '③', t: '황산 넣기 · 다음 파트', scene: 'sulfuric' },
     steps: STEPS,
     fresh: fresh,
     render: render,

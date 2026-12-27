@@ -1155,18 +1155,6 @@
     "sha256": "df8573b7d59e27f18fed30ccdfb2959be4653050338f6f65b251fe36fa42f48c"
    },
    {
-    "id": "HD67",
-    "file": "motion_format/img/lab/HD67.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD67.png",
-    "sha256": "cfe174b4ac81e3d8a13f5dae912d43844eb8567d1e2ad8b7942431806907762b"
-   },
-   {
-    "id": "HD68",
-    "file": "motion_format/img/lab/HD68.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD68.png",
-    "sha256": "82319a90010114e18061c1f1f0cc881eb1f77382376d225f40ed4a82f005cd30"
-   },
-   {
     "id": "HD69",
     "file": "motion_format/img/lab/HD69.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD69.png",
@@ -1195,6 +1183,18 @@
     "file": "motion_format/img/lab/HD73.png",
     "source": "DB/0_shared-master/lab-assets/hands/HD73.png",
     "sha256": "3dc15683e4f425bb1e41d63436bf22fcbb317fc6531d289eb0d5aac870561fd9"
+   },
+   {
+    "id": "HD74",
+    "file": "motion_format/img/lab/HD74.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD74.png",
+    "sha256": "58649d15bc5c3ac8b0c1701b108d733336ece14e5b436a151614c91216654d29"
+   },
+   {
+    "id": "HD75",
+    "file": "motion_format/img/lab/HD75.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD75.png",
+    "sha256": "5f973c73dd0ece3941ebd2a6b7c8c20f6b37be76134a77dfeebe0c8c7ad9cac0"
    },
    {
     "id": "AP05BSQ",

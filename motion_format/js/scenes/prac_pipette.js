@@ -1,6 +1,6 @@
 /* 손 연습 1 — 피펫 + 필러(A·S·E·끝방울). 계산은 js/practice/pipette_engine.js, 여기는 그림·조작·안내만.
  *  그림은 공용 창고 사본(img/lab/, 5 px/mm): AP05B 필러(실제 크기) · AP05BSQ 고무공 오므림 15칸 · AP18 홀피펫 1 mL · EV06B 시약병 · EV02B BOD병(마개 뺀 것)
- *  · 손(손만 따로 층). 오른손(뒤 층·앞 층): HD56·57 A · HD58·59 S · HD60·61 E · HD72·73 끝방울 · HD64·65 옮기기 · 왼손(고무구 짜기): HD66 손바닥 · HD67 손바닥 조각(공 뒤) · HD68 네 손가락 · HD69 엄지.
+ *  · 손(손만 따로 층). 오른손(뒤 층·앞 층): HD56·57 A · HD58·59 S · HD60·61 E · HD72·73 끝방울 · HD64·65 옮기기 · 왼손(고무구 짜기): HD66 손바닥 · HD74 손바닥 조각(공 뒤) · HD75 네 손가락 · HD69 엄지.
  *  뒤 층은 피펫과 필러 뒤, 앞 층은 필러 앞. 두 손은 같은 크기(소매 끝 너비 341 px). 오른손 소매 끝은 창고 그림에서 이미 흐리게 끊었다.
  *  자리표(단위 = 그림 px): 조립 원점 = 필러 그림 왼쪽 위. 피펫 가운데 x 191 · 끝 y 2171 · 표선 y 1046 · A(191,58) S(191,461) E(128,535) 끝 작은 공(44,531).
  *  피펫은 필러에 75 px 꽂는다. 고무구는 y 99~359, 가운데 (191,229).
@@ -65,7 +65,7 @@
   function leftLayer(id) { return img(id, -LEFT.anchor[0], -LEFT.anchor[1], LEFT.w, LEFT.h); }
   /** 왼손 앞 층. 공 아래 필러(연결부·옆관·몸통)는 손 위에 다시 그려 E 가 가려지지 않게 한다. */
   function leftFront(p) {
-    return '<g class="lf" style="display:none"><g class="gripR">' + leftLayer('HD68') + '</g><g class="gripL">' + leftLayer('HD69') + '</g>' +
+    return '<g class="lf" style="display:none"><g class="gripR">' + leftLayer('HD75') + '</g><g class="gripL">' + leftLayer('HD69') + '</g>' +
       '<clipPath id="' + p + 'lo"><rect x="0" y="368" width="328" height="378"/></clipPath>' + img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'lo)"') + '</g>';
   }
   var LIQ = '#ef9fbc';
@@ -89,7 +89,7 @@
   }
   /** 피펫 뒤에 놓이는 손: 왼 손바닥(A) · 오른손의 뒤 층 */
   function behind(p) {
-    return '<g class="lb" style="display:none"><g class="gripL">' + hand(p, 'L').replace(' style="display:none"', '') + '</g><g class="gripR">' + leftLayer('HD67') + '</g></g>' +
+    return '<g class="lb" style="display:none"><g class="gripL">' + hand(p, 'L').replace(' style="display:none"', '') + '</g><g class="gripR">' + leftLayer('HD74') + '</g></g>' +
       Object.keys(HAND).map(function (k) { return hand(p, k); }).join('');
   }
   /** 필러 + 앞에 놓이는 손. 층: 필러(고무구는 오므림 칸) → 왼 엄지·손가락(A) → 오른손 앞 층 */
