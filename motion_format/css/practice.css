@@ -97,3 +97,11 @@ tr.fix .pr-mark { color: var(--bad); }
 }
 /* 연습 화면에서는 위 띠의 단계·실수·진행 막대를 쓰지 않는다 */
 body.practicing #stepName, body.practicing #miss, body.practicing .meta .sep, body.practicing #prog { display: none; }
+/* 피펫: 손 모양 칸을 넓게(두 손과 소매까지 보이게) */
+.pr-pipette .pr-views { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+@media (max-width: 560px) { .pr-pipette .pr-views { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } .pr-pipette .pr-eye button { font-size: 12px; } }
+/* 작은 가로 창: 무대가 옆판보다 좁아지지 않게 */
+@media (max-width: 960px) and (min-aspect-ratio: 1/1) { .pr-pipette .pr-main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .pr-pipette .pr-hint { display: none; } .pr-pipette .pr-eye button { font-size: 11.5px; } .pr-pipette .pr-valves .pr-btn { font-size: 12.5px; padding: 4px 2px; } }
+.pr-pipette .pr-badge { top: auto; bottom: 8px; }   /* 위에 두면 손을 가린다 */
+@media (max-width: 960px) { .pr-pipette .pr-badge { font-size: 10.5px; padding: 3px 6px; left: 6px; bottom: 5px; } }

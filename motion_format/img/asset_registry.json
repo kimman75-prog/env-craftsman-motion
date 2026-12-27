@@ -1053,10 +1053,10 @@
     "sha256": "ac9098fa9bb433e74f97dbc0e46ea54982ba75275bc2e6c99cee932cebe2df67"
    },
    {
-    "id": "EV02",
-    "file": "motion_format/img/lab/EV02.png",
-    "source": "DB/0_shared-master/lab-assets/std/EV02.png",
-    "sha256": "dffd1ec1971ddd429c6490c2883061de164a9388f19b3da3783ccfce59874ac3"
+    "id": "EV02B",
+    "file": "motion_format/img/lab/EV02B.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV02B.png",
+    "sha256": "3ef33cfe6e962c2d876752c62bba76a0dedb63b0ca30b8f86fd0cc537bc663c9"
    },
    {
     "id": "EV03",
@@ -1071,10 +1071,10 @@
     "sha256": "9207d5956d712e599ac2f0112eb93659a178332bfca6c00388a14dacb7398949"
    },
    {
-    "id": "EV06",
-    "file": "motion_format/img/lab/EV06.png",
-    "source": "DB/0_shared-master/lab-assets/std/EV06.png",
-    "sha256": "2b16a493265aa7101dea701e0814696fbc6d69102923f87755aa9e288d80cb93"
+    "id": "EV06B",
+    "file": "motion_format/img/lab/EV06B.png",
+    "source": "DB/0_shared-master/lab-assets/std/EV06B.png",
+    "sha256": "55e7731388b9a77b88b6dfb8fe5db00a82370ccf0c10fb58b122a313e53dcb95"
    },
    {
     "id": "AP07",
@@ -1101,22 +1101,40 @@
     "sha256": "d65fc9b129c30158b2f1d916244de079b7685fcef3fab1c2078fce582af6ad3f"
    },
    {
-    "id": "HD28",
-    "file": "motion_format/img/lab/HD28.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD28.png",
-    "sha256": "cba03612028511b8acc59dfa0541573c73abc80323c4f72d4b619b2567cf11e3"
+    "id": "HD36",
+    "file": "motion_format/img/lab/HD36.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD36.png",
+    "sha256": "16efe3d3e8f2761f20f143e919eea82388240864f6d8bf50b3746fba59c097fe"
    },
    {
-    "id": "HD29",
-    "file": "motion_format/img/lab/HD29.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD29.png",
-    "sha256": "867ed633e9eede9d197d383bfcc27b75c34fc9f7fc3c194ab6fa00083ac0e796"
+    "id": "HD37",
+    "file": "motion_format/img/lab/HD37.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD37.png",
+    "sha256": "f9bf06a960c4e17d9dc906c0d51f76b8a46da62c7fc9e1973b42c60da3ef4a7c"
    },
    {
-    "id": "HD30",
-    "file": "motion_format/img/lab/HD30.png",
-    "source": "DB/0_shared-master/lab-assets/hands/HD30.png",
-    "sha256": "73aa1579e846a7e1534ac274f80ce05c144daa2acfcc66909ef44b4284974d95"
+    "id": "HD38",
+    "file": "motion_format/img/lab/HD38.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD38.png",
+    "sha256": "4df5b07e389321b858fa8340987cb85b4e661a1ee3dbec91bec2e5847669b301"
+   },
+   {
+    "id": "HD39",
+    "file": "motion_format/img/lab/HD39.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD39.png",
+    "sha256": "1177655f65cb0769c3b2c3a167a679513a2db78fbb0488675269a9dc93c1cdee"
+   },
+   {
+    "id": "HD40",
+    "file": "motion_format/img/lab/HD40.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD40.png",
+    "sha256": "4b13cd88a674ca7bc13e8f0a7b6bd593a0f0144001149845fde3ce82ca18903a"
+   },
+   {
+    "id": "HD41",
+    "file": "motion_format/img/lab/HD41.png",
+    "source": "DB/0_shared-master/lab-assets/hands/HD41.png",
+    "sha256": "d76e923012df08606110aaecafedab77ea894cb720c65f91f539d85e598cd7da"
    },
    {
     "id": "HD31",

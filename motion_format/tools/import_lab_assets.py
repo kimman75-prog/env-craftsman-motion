@@ -6,9 +6,9 @@ import hashlib, json, pathlib, shutil, sys
 
 APP = pathlib.Path(__file__).resolve().parents[1]
 SRC = APP.parents[2] / '0_shared-master' / 'lab-assets'
-FILES = [('AP05B', 'std/AP05B.png'), ('AP18', 'std/AP18.png'), ('EV01', 'std/EV01.png'), ('EV02', 'std/EV02.png'),
-         ('EV03', 'std/EV03.png'), ('EV05', 'std/EV05.png'), ('EV06', 'std/EV06.png'), ('AP07', 'std/AP07.png'), ('EV09', 'std/EV09.png')] + \
-        [(i, 'hands/%s.png' % i) for i in ('HD23', 'HD24', 'HD28', 'HD29', 'HD30', 'HD31', 'HD32', 'HD33', 'HD34', 'HD35')]
+FILES = [('AP05B', 'std/AP05B.png'), ('AP18', 'std/AP18.png'), ('EV01', 'std/EV01.png'), ('EV02B', 'std/EV02B.png'),
+         ('EV03', 'std/EV03.png'), ('EV05', 'std/EV05.png'), ('EV06B', 'std/EV06B.png'), ('AP07', 'std/AP07.png'), ('EV09', 'std/EV09.png')] + \
+        [(i, 'hands/%s.png' % i) for i in ('HD23', 'HD24', 'HD36', 'HD37', 'HD38', 'HD39', 'HD40', 'HD41', 'HD31', 'HD32', 'HD33', 'HD34', 'HD35')]
 
 def main():
     if not SRC.is_dir():

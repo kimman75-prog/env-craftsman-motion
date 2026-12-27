@@ -1,5 +1,5 @@
 /* 손 연습 1 — 피펫 + 필러(A·S·E·끝방울). 계산은 js/practice/pipette_engine.js, 여기는 그림·조작·안내만.
- *  그림은 공용 창고 사본(img/lab/, 5 px/mm): AP05B 필러(실제 크기) · AP18 홀피펫 1 mL · EV06 시약병 · EV02 BOD병 · 손(손만 따로 층, 조작은 오른손): HD28 A · HD29 S · HD30 E · HD31 끝방울 · HD32 옮기기 · 왼손(고무구 짜기) HD33 손바닥 · HD34 엄지 · HD35 네 손가락. 두 손은 모두 같은 크기(소매 끝 68 mm).
+ *  그림은 공용 창고 사본(img/lab/, 5 px/mm): AP05B 필러(실제 크기) · AP18 홀피펫 1 mL · EV06B 시약병 · EV02B BOD병(마개 뺀 것) · 손(손만 따로 층, 조작은 오른손): 집어 누르기(뒤 층·앞 층) HD36·37 A · HD38·39 S · HD40·41 E · HD31 끝방울 · HD32 옮기기 · 왼손(고무구 짜기) HD33 손바닥 · HD34 엄지 · HD35 네 손가락. 두 손은 모두 같은 크기(소매 끝 68 mm).
  *  자리표(단위 = 그림 px): 조립 원점 = 필러 그림 왼쪽 위. 피펫 가운데 x 191 · 끝 y 2171 · 표선 y 1046 · A(191,58) S(191,461) E(128,535) 끝 작은 공(44,531).
  *  피펫은 필러에 75 px 꽂는다. 고무구는 y 99~359, 가운데 (191,229).
  *  BOD병 입구 안으로 끝을 넣지 않는 것은 ②시약 넣기 장면(reagent.js)의 규칙을 따른다. */
@@ -35,9 +35,10 @@
   }
   // 손 층. 손을 바꿀 때는 여기의 id · w · h(그림 크기) · anchor(assets.json 의 x_px, y_px)만 바꾼다.
   var HAND = {
-    A: { id: 'HD28', w: 699, h: 928, anchor: [-103, 30] },
-    S: { id: 'HD29', w: 668, h: 713, anchor: [-91, -387] },
-    E: { id: 'HD30', w: 791, h: 789, anchor: [-45, -397] },
+    // front = 엄지·손가락 층. 뒤 층은 피펫과 필러 뒤, 앞 층은 필러 앞이라 누르는 버튼이 엄지에 가려진다
+    A: { id: 'HD36', front: 'HD37', w: 699, h: 928, anchor: [-65, 18] },
+    S: { id: 'HD38', front: 'HD39', w: 668, h: 713, anchor: [-39, -417] },
+    E: { id: 'HD40', front: 'HD41', w: 791, h: 789, anchor: [-77, -329] },
     B: { id: 'HD31', w: 812, h: 1986, anchor: [15, -167] },
     H: { id: 'HD32', w: 679, h: 1682, anchor: [-24, -246] }
   };
@@ -46,9 +47,9 @@
   /* 그림 id 별 화면 보정. 창고 그림과 사본은 고치지 않는다.
    *  sleeve: 팔 방향 (.65,.76) 위의 거리 t0 → t1 에서 소매를 흐리게 끊는다(그림 px). d 가 있으면 비어 있는 소매 속을 흰색으로 채운다. */
   var FIX = {
-    HD28: { sleeve: { t0: 756, t1: 913 } },
-    HD29: { sleeve: { t0: 678, t1: 778 } },
-    HD30: { sleeve: { t0: 758, t1: 885 } },
+    HD36: { sleeve: { t0: 756, t1: 913 } },
+    HD38: { sleeve: { t0: 678, t1: 778 } },
+    HD40: { sleeve: { t0: 758, t1: 885 } },
     HD33: { sleeve: { d2: [-.8, .6], t0: 748, t1: 910 } },
     HD31: { sleeve: { k: 0.865, d: 'M600 932 L622 930 L636 936 L1000 1295 V1600 H680 L381 1265 L379 1250 L390 1232 L444 1208 L606 945Z', t0: 1081, t1: 1280 } },
     HD32: { sleeve: { k: 0.699, d: 'M674 1108 L696 1107 L712 1114 L1150 1590 V2000 H723 L367 1492 L365 1470 L375 1450 L444 1430 L678 1125Z', t0: 1000, t1: 1181 } }
@@ -88,24 +89,28 @@
       '<path d="M157 ' + MARKY + ' H192" stroke="#d64545" stroke-width="5"/>' +
       '<path class="drop" d="M174 2072 q-13 22 0 30 q13 -8 0 -30z" fill="' + LIQ + '" stroke="#c96a8c" stroke-width="2" opacity="0"/></g>';
   }
-  /** 필러 + 손. 층: 왼 손바닥(A) → 필러 → 오른손 → 왼 엄지·손가락(A) */
+  function frontHand(k) {
+    var H = HAND[k];
+    return '<g class="hd-' + k + '" style="display:none">' + img(H.front, -H.anchor[0], -H.anchor[1], H.w, H.h) + '</g>';
+  }
+  /** 피펫 뒤에 놓이는 손: 왼 손바닥(A) · 집어 누르는 오른손의 뒤 층 */
+  function behind(p) {
+    return '<g class="lb" style="display:none"><g class="gripL">' + hand(p, 'L').replace(' style="display:none"', '') + '</g></g>' +
+      Object.keys(HAND).map(function (k) { return HAND[k].front ? hand(p, k) : ''; }).join('');
+  }
+  /** 필러 + 앞에 놓이는 손. 층: 필러 → 오른손(앞 층) → 왼 엄지·손가락(A) */
   function top(p) {
-    var s = '<defs><clipPath id="' + p + 'cb"><rect x="0" y="99" width="328" height="260"/></clipPath>' +
+    return '<defs><clipPath id="' + p + 'cb"><rect x="0" y="99" width="328" height="260"/></clipPath>' +
       '<clipPath id="' + p + 'cn"><path d="M0 0H328V99H0ZM0 359H328V746H0Z"/></clipPath></defs>' +
-      '<g class="lb" style="display:none"><g class="gripL">' + hand(p, 'L').replace(' style="display:none"', '') + '</g></g>' +
-      // A 를 누를 때 오른쪽 손가락 사이로 비는 자리는 뒤의 손바닥 살색으로 메운다
-      '<path class="bulbback" d="M191 108 A172 122 0 0 1 191 352Z" fill="#f5c6a2" opacity="0"/>' +
       img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'cn)"') +
-      '<g class="bulb">' + img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'cb)"') + '</g>';
-    Object.keys(HAND).forEach(function (k) { s += hand(p, k); });
-    return s + leftFront(p);
+      '<g class="bulb">' + img('AP05B', 0, 0, 328, 746, 'clip-path="url(#' + p + 'cb)"') + '</g>' +
+      Object.keys(HAND).map(function (k) { return HAND[k].front ? frontHand(k) : hand(p, k); }).join('') + leftFront(p);
   }
   function parts(g) {
     var o = { g: g, liq: g.querySelector('.liq'), drop: g.querySelector('.drop'), bulb: g.querySelector('.bulb'), hd: {} };
-    Object.keys(HAND).forEach(function (k) { o.hd[k] = g.querySelector('.hd-' + k); });
+    Object.keys(HAND).forEach(function (k) { o.hd[k] = [].slice.call(g.querySelectorAll('.hd-' + k)); });
     o.left = [g.querySelector('.lb'), g.querySelector('.lf')];
     o.gripL = g.querySelectorAll('.gripL'); o.gripR = g.querySelector('.gripR');
-    o.back = g.querySelector('.bulbback');
     return o;
   }
 
@@ -244,26 +249,25 @@
     [].forEach.call(P.gripL, function (e) { U.set(e, 'transform', 'translate(' + d + ' 0)'); });
     U.set(P.gripR, 'transform', 'translate(-' + d + ' 0)');
     P.left.forEach(function (e) { U.set(e, 'style', pose === 'A' ? '' : 'display:none'); });
-    U.set(P.back, 'transform', narrow(k));
-    U.set(P.back, 'opacity', pose === 'A' ? '1' : '0');
-    Object.keys(HAND).forEach(function (n) { U.set(P.hd[n], 'style', n === pose ? '' : 'display:none'); });
+    Object.keys(HAND).forEach(function (n) { P.hd[n].forEach(function (e) { U.set(e, 'style', n === pose ? '' : 'display:none'); }); });
   }
 
-  var viewTop = -2400;
+  /* 화면에 다 담을 범위: 그릇 세 개(x 0~1750) + 지금 자리의 손과 소매(필러 원점 기준 REACH). 부드럽게 따라간다. */
+  var REACH = { l: -345, r: 730 }, view3 = { t: -2400, l: 0, r: 1750 };
+  function follow(k, want) { view3[k] += (want - view3[k]) * .15; if (Math.abs(want - view3[k]) < .5) view3[k] = want; return Math.round(view3[k]); }
   function draw() {
     var w = sim.where, n = next();
-    // 피펫이 올라가면 화면을 넓혀 필러까지 보이게
-    var want = Math.min(-2400, tip.y - TIPY - 90);
-    viewTop += (want - viewTop) * .15;
-    U.set(el.svg, 'viewBox', '0 ' + Math.round(viewTop) + ' 1750 ' + Math.round(100 - viewTop));
+    // 피펫을 옮기면 화면을 넓혀 필러·손·소매까지 보이게
+    var rx = tip.x - TIPX, vt = follow('t', Math.min(-2400, tip.y - TIPY - 90)), vl = follow('l', Math.min(0, rx + REACH.l)), vr = follow('r', Math.max(1750, rx + REACH.r));
+    U.set(el.svg, 'viewBox', vl + ' ' + vt + ' ' + (vr - vl) + ' ' + (100 - vt));
     var at = 'translate(' + (tip.x - TIPX).toFixed(1) + ' ' + (tip.y - TIPY).toFixed(1) + ')';
-    U.set(el.tube, 'transform', at); U.set(el.rig, 'transform', at);
+    U.set(el.tube, 'transform', at); U.set(el.rigBack, 'transform', at); U.set(el.rig, 'transform', at);
     // 끝이 입구 안으로 들어갔을 때만 병 앞면을 피펫 위에 덮는다(밖에서는 피펫이 병 위)
     [[el.frontBot, BOT], [el.frontBod, BOD]].forEach(function (f) {
       U.set(f[0], 'style', tip.y > f[1].mouth && Math.abs(tip.x - f[1].cx) <= f[1].inner ? '' : 'display:none');
     });
     paint(el.P); paint(el.H);
-    U.set(el.handView, 'viewBox', pose === 'A' ? '-200 -80 590 780' : '-50 -80 450 780');
+    U.set(el.handView, 'viewBox', pose === 'A' ? '-345 -60 1075 900' : pose === 'B' || pose === 'H' ? '-40 -50 860 1330' : '-30 -50 800 1130');
     U.text(el.badge, WHERE[w]);
     el.badge.style.color = w === 'targetInside' ? 'var(--bad)' : '';
     var pouring = ui.held.e || ui.held.ke || ui.held.kb || ui.held.blow;
@@ -285,7 +289,7 @@
     ['a', 's', 'e', 'blow'].forEach(function (x) {
       el.btn[x].classList.toggle('next', k === x);
       U.set(el.ring[x], 'class', 'ring' + (k === x ? ' next' : ''));
-      U.set(el.ring[x], 'opacity', (ui.held[x] || ui.held['k' + x[0]] || k === x) ? '1' : '0');
+      U.set(el.ring[x], 'opacity', k === x && !ui.held[x] && !ui.held['k' + x[0]] ? '1' : '0');
     });
     ui.views.querySelector('.pr-eye').classList.toggle('next', k === 'eye');
     ui.stage.classList.toggle('next', k === 'drag');
@@ -302,24 +306,21 @@
   function bottle(o) {
     var T = 'translate(' + o.x + ' ' + o.y + ')';
     var under = 'M0 ' + o.m + ' H' + (o.cx - o.rx) + ' A' + o.rx + ' ' + o.ry + ' 0 0 0 ' + (o.cx + o.rx) + ' ' + o.m + ' H' + o.w;
-    var lip = under + ' V' + (o.m + 24) + ' H0Z';
-    var body = '<g clip-path="url(#' + o.id + 'b)">' + img(o.img, 0, 0, o.w, o.h) + '</g>' + o.patch;
-    var defs = '<defs><clipPath id="' + o.id + 'b"><rect x="0" y="' + o.cut + '" width="' + o.w + '" height="' + (o.h - o.cut) + '"/></clipPath>' +
-      '<clipPath id="' + o.id + 'f"><path d="' + under + ' V' + o.h + ' H0Z"/></clipPath>' +
+    var lip = under + ' V' + (o.m + 33) + ' H0Z';
+    var body = img(o.img, 0, 0, o.w, o.h);
+    var defs = '<defs><clipPath id="' + o.id + 'f"><path d="' + under + ' V' + o.h + ' H0Z"/></clipPath>' +
       '<clipPath id="' + o.id + 'l"><path d="' + lip + '"/>' + (o.label || '') + '</clipPath></defs>';
     return {
-      back: '<g transform="' + T + '">' + defs + body + '<ellipse cx="' + o.cx + '" cy="' + o.m + '" rx="' + o.rx + '" ry="' + o.ry + '" ' + o.hole + '/>' + o.text + '</g>',
+      back: '<g transform="' + T + '">' + defs + body + o.text + '</g>',
       front: '<g id="' + o.id + '" class="bfront" transform="' + T + '" style="display:none;pointer-events:none">' +
         '<g clip-path="url(#' + o.id + 'f)"><g opacity=".55">' + body + '</g></g><g clip-path="url(#' + o.id + 'l)">' + body + '</g>' + o.text + '</g>'
     };
   }
   function stageSVG() {
-    var B = bottle({ id: 'ppBt', img: 'EV06', x: BOT.cx - 215, y: -1098, w: 430, h: 1098, cut: 128, cx: 215, m: 145, rx: 88, ry: 14, hole: 'fill="#5c2b05"',
-      patch: '<path d="M140 175 L292 175 L286 292 L146 292 Z" fill="#9a4a0c"/>', label: '<rect x="40" y="532" width="350" height="308" rx="22"/>',
+    var B = bottle({ id: 'ppBt', img: 'EV06B', x: BOT.cx - 215, y: -1098, w: 430, h: 1098, cx: 215, m: 141, rx: 80, ry: 12, label: '<rect x="40" y="532" width="350" height="308" rx="22"/>',
       text: '<text x="215" y="680" text-anchor="middle" style="font-size:58px;font-weight:800;fill:#34374e">황산망간</text>' +
         '<text x="215" y="760" text-anchor="middle" style="font-size:42px;font-weight:700;fill:#666a85">MnSO₄</text>' });
-    var D = bottle({ id: 'ppBd', img: 'EV02', x: BOD.cx - 185, y: -825, w: 370, h: 825, cut: 126, cx: 185, m: 138, rx: 62, ry: 11, hole: 'fill="#dfe3f6" stroke="#2c2f6e" stroke-width="4"',
-      patch: '<path d="M128 166 L242 166 L240 244 L130 244 Z" fill="#edeffc"/>',
+    var D = bottle({ id: 'ppBd', img: 'EV02B', x: BOD.cx - 185, y: -825, w: 370, h: 825, cx: 184.5, m: 140, rx: 68, ry: 12,
       text: '<text x="185" y="440" text-anchor="middle" style="font-size:60px;font-weight:800;fill:#34374e">BOD</text>' });
     return '<svg viewBox="0 -2400 1750 2500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="시약병, 피펫꽂이, BOD병">' +
       '<rect x="-2000" y="0" width="5400" height="100" fill="#e6e8f6"/>' +
@@ -328,16 +329,16 @@
       '<rect x="' + (RACK.x + 110) + '" y="-1150" width="34" height="1100" rx="12" fill="#c9cdec" stroke="#8f97cf" stroke-width="5"/>' +
       '<rect x="' + (RACK.x - 40) + '" y="-1150" width="180" height="40" rx="16" fill="#8a90c8"/>' +
       '<text x="' + RACK.x + '" y="72" text-anchor="middle" style="font-size:52px;font-weight:700;fill:#666a85">피펫꽂이</text>' +
-      B.back + D.back + '<g id="ppTube">' + tube('s') + '</g>' + B.front + D.front +
+      B.back + D.back + '<g id="ppRigBack">' + behind('s') + '</g><g id="ppTube">' + tube('s') + '</g>' + B.front + D.front +
       '<g id="ppRig">' + top('s') + '</g>' +
       '<path id="ppStream" d="" stroke="' + LIQ + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="18 16" fill="none"/>' +
       '</svg>';
   }
   function handSVG() {
     var hit = [['a', 191, 58], ['s', 191, 461], ['e', 128, 535], ['blow', 44, 531]];
-    return '<svg id="ppHand" viewBox="-50 -80 450 780" role="img" aria-label="필러를 쥔 손"><g id="ppH">' + tube('h') + top('h') + '</g>' +
+    return '<svg id="ppHand" viewBox="-30 -50 800 1130" role="img" aria-label="필러를 쥔 손"><g id="ppH">' + behind('h') + tube('h') + top('h') + '</g>' +
       hit.map(function (p) { return '<circle class="ring" data-ring="' + p[0] + '" cx="' + p[1] + '" cy="' + p[2] + '" r="30" opacity="0"/>'; }).join('') +
-      hit.map(function (p) { return '<circle data-valve="' + p[0] + '" data-hold cx="' + p[1] + '" cy="' + p[2] + '" r="33" fill="#000" opacity="0" style="cursor:pointer;touch-action:none"/>'; }).join('') +
+      hit.map(function (p) { return '<circle data-valve="' + p[0] + '" data-hold cx="' + p[1] + '" cy="' + p[2] + '" r="46" fill="#000" opacity="0" style="cursor:pointer;touch-action:none"/>'; }).join('') +
       '</svg>';
   }
   function zoomSVG() {
@@ -369,7 +370,7 @@
       '<button type="button" class="pr-btn" data-hold data-k="e"><b>E</b>내보내기<small>길게</small></button>' +
       '<button type="button" class="pr-btn" data-hold data-k="blow"><b>●</b>끝방울<small>옆관 끝 공</small></button></div>';
     el = {
-      handView: ui.views.querySelector('#ppHand'), svg: ui.stage.querySelector('svg'), rig: ui.stage.querySelector('#ppRig'), tube: ui.stage.querySelector('#ppTube'), frontBot: ui.stage.querySelector('#ppBt'), frontBod: ui.stage.querySelector('#ppBd'), stream: ui.stage.querySelector('#ppStream'), badge: ui.stage.querySelector('.pr-badge'),
+      handView: ui.views.querySelector('#ppHand'), svg: ui.stage.querySelector('svg'), rig: ui.stage.querySelector('#ppRig'), tube: ui.stage.querySelector('#ppTube'), rigBack: ui.stage.querySelector('#ppRigBack'), frontBot: ui.stage.querySelector('#ppBt'), frontBod: ui.stage.querySelector('#ppBd'), stream: ui.stage.querySelector('#ppStream'), badge: ui.stage.querySelector('.pr-badge'),
       men: ui.views.querySelector('#ppMen'), eye: ui.views.querySelector('#ppEye'),
       sight: ui.views.querySelector('#ppSight'), zoomNote: ui.views.querySelector('#ppNote'), btn: {}, ring: {}
     };
