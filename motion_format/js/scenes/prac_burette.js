@@ -1,6 +1,7 @@
 /* 손 연습 2 — 뷰렛. 계산은 js/practice/burette_engine.js, 여기는 그림·조작·안내만.
  *  그림(창고 사본 img/lab/): EV01 스탠드(그림 속 짧은 뷰렛은 가림) + 정본 뷰렛 EV09 를 집게에 끼움 · EV05 깔때기 · AP07 비커 · EV03 삼각플라스크
- *  · HD23 오른손(코크, 오른쪽에서) · HD24 왼손(플라스크 목, 왼쪽에서). 손은 층 순서 뷰렛·플라스크 아래, 손 위.
+ *  · 오른손(코크, 오른쪽에서) HD52 뒤 층·HD53 앞 층(엄지) · 왼손(플라스크 목, 왼쪽에서) HD54 뒤 층·HD55 앞 층.
+ *    층 순서: 손 뒤 층 → 뷰렛·플라스크 → (코크 손잡이) → 손 앞 층.
  *  적정 순서·종말점 규칙은 ⑧ 적정 장면(titration.js · ES 04308.1)을 따른다. 종말점 값은 연습용 무작위 값이다.
  *  자리(5 px/mm, 화면 좌표 = EV01 그림 px): EV09 는 (1093, -790)에 놓는다. EV09 안에서 눈금 0 y=300 · 1 mL=57.7 · 손잡이 (100, 3360) · 끝 y 3750. */
 (function (MG) {
@@ -244,6 +245,7 @@
     var wob = F.zeroed && sim.shake && !F.done ? Math.sin(performance.now() / 90) * 2.2 : 0;
     U.set(el.flask, 'transform', 'rotate(' + wob.toFixed(2) + ' ' + CX + ' ' + (FL.y + 60) + ')');
     U.set(el.shakeHand, 'style', sim.shake && F.zeroed ? '' : 'display:none');
+    U.set(el.shakeBack, 'style', sim.shake && F.zeroed ? '' : 'display:none');
     var col = sim.color(), fill = flaskFill(col);
     U.set(el.fliq, 'fill', fill); U.set(el.vliq, 'fill', F.zeroed ? fill : 'none');
     // 흔들지 않으면 떨어진 자리에 색이 다르게 뭉친다
@@ -326,8 +328,8 @@
       '<linearGradient id="pbG24" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="204" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
       '<mask id="pbM24" maskUnits="userSpaceOnUse" x="0" y="0" width="884" height="917"><rect width="884" height="917" fill="url(#pbG24)"/></mask></defs>' +
       ev('pbStand') + '<g transform="translate(14 0)">' + ev('pbJawL') + '</g><g transform="translate(-14 0)">' + ev('pbJawR') + '</g>' +
-      // 코크 손 그림에서 뷰렛 자리로 파낸 틈 뒤를 살색으로 메운다(뷰렛 아래 층, 손과 함께 보이고 숨김)
-      '<g id="pbCockBack" style="display:none"><path transform="translate(' + (BX - 55) + ' ' + (BY + 3004) + ')" d="M71 353H126V384H71Z M124 400H182V595H172V618L124 590Z" fill="#f5c6a2"/></g>' +
+      // 코크 손의 뒤 층(손바닥·손가락): 뷰렛과 손잡이 뒤, 앞 층과 함께 보이고 숨김
+      '<g id="pbCockBack" style="display:none;pointer-events:none"><g transform="translate(' + (BX - 55) + ' ' + (BY + 3004) + ')">' + img('HD52', 0, 0, 802, 1086, 'mask="url(#pbM23)"') + '</g></g>' +
       '<g transform="translate(' + BX + ' ' + BY + ')">' + img('EV09', 0, 0, 201, 3750, 'clip-path="url(#pbBur)"') + '</g>';
     // 액(눈금이 비치게 곱하기)
     s += '<g fill="' + THIO + '" opacity=".75" style="mix-blend-mode:multiply"><rect id="pbLiq" x="' + (BX + 73) + '" y="' + Y0 + '" width="55" height="0"/>' +
@@ -341,10 +343,11 @@
       '<path id="pbStream" d="" stroke="' + THIO + '" stroke-linecap="round" fill="none"/>' +
       '<path id="pbDrops" d="" fill="' + THIO + '" stroke="#2f6f9f" stroke-width="4"/>' +
       '<g id="pbBeaker">' + img('AP07', 988, 3230, 410, 475) + '<text x="1193" y="3800" text-anchor="middle" style="font-size:64px;font-weight:700;fill:#666a85">비커</text></g>' +
-      '<g id="pbFlask"><g transform="translate(' + FL.x + ' ' + FL.y + ')">' + img('EV03', 0, 0, 435, 780) +
+      '<g id="pbFlask"><g transform="translate(' + FL.x + ' ' + FL.y + ')">' +
+      '<g id="pbShakeBack" transform="translate(-506 36)" style="display:none">' + img('HD54', 0, 0, 884, 917, 'mask="url(#pbM24)"') + '</g>' + img('EV03', 0, 0, 435, 780) +
       '<g style="mix-blend-mode:multiply"><path id="pbFliq" d="' + FLIQ + '" fill="#be701a" opacity=".86"/></g><ellipse id="pbBlot" cx="217" cy="610" rx="95" ry="55" opacity="0"/>' +
-      '<g id="pbShakeHand" transform="translate(-506 36)" style="display:none">' + img('HD24', 0, 0, 884, 917, 'mask="url(#pbM24)"') + '</g></g></g>' +
-      '<g id="pbCockHand" style="pointer-events:none"><g transform="translate(' + (BX - 55) + ' ' + (BY + 3004) + ')">' + img('HD23', 0, 0, 802, 1086, 'mask="url(#pbM23)"') + '</g></g>';
+      '<g id="pbShakeHand" transform="translate(-506 36)" style="display:none">' + img('HD55', 0, 0, 884, 917) + '</g></g></g>' +
+      '<g id="pbCockHand" style="pointer-events:none"><g transform="translate(' + (BX - 55) + ' ' + (BY + 3004) + ')">' + img('HD53', 0, 0, 802, 1086) + '</g></g>';
     return s + '</svg>';
   }
   function zoomSVG() {
@@ -400,7 +403,7 @@
     var $ = function (s) { return ui.root.querySelector(s); };
     el = {
       svg: ui.stage.querySelector('svg'), badge: ui.stage.querySelector('.pr-badge'), liq: $('#pbLiq'), tipLiq: $('#pbTip'), bub: $('#pbBub'), men: $('#pbMen'),
-      handle: $('#pbHandle'), cockHand: $('#pbCockHand'), cockBack: $('#pbCockBack'), shakeHand: $('#pbShakeHand'), funnel: $('#pbFunnel'), pour: $('#pbPour'), stream: $('#pbStream'), drops: $('#pbDrops'),
+      handle: $('#pbHandle'), cockHand: $('#pbCockHand'), cockBack: $('#pbCockBack'), shakeHand: $('#pbShakeHand'), shakeBack: $('#pbShakeBack'), funnel: $('#pbFunnel'), pour: $('#pbPour'), stream: $('#pbStream'), drops: $('#pbDrops'),
       beaker: $('#pbBeaker'), flask: $('#pbFlask'), fliq: $('#pbFliq'), blot: $('#pbBlot'), vliq: $('#pbVliq'), vblot: $('#pbVblot'), vshake: $('#pbVshake'), fnote: $('#pbFnote'),
       ticks: $('#pbTicks'), nums: $('#pbNums'), zmen: $('#pbZmen'), eye: $('#pbEye'), sight: $('#pbSight'), znote: $('#pbZnote'),
       dial: $('.pr-dial'), dialSvg: $('.pr-dial svg'), lever: $('#pbLever'), mode: $('.pr-dial b'), grid: $('.pr-grid'), readRow: $('.pr-read'), input: $('.pr-read input'), b: {}
