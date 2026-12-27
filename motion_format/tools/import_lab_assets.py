@@ -8,7 +8,8 @@ APP = pathlib.Path(__file__).resolve().parents[1]
 SRC = APP.parents[2] / '0_shared-master' / 'lab-assets'
 FILES = [('AP05B', 'std/AP05B.png'), ('AP18', 'std/AP18.png'), ('EV01', 'std/EV01.png'), ('EV02B', 'std/EV02B.png'),
          ('EV03', 'std/EV03.png'), ('EV05', 'std/EV05.png'), ('EV06B', 'std/EV06B.png'), ('AP07', 'std/AP07.png'), ('EV09', 'std/EV09.png')] + \
-        [(i, 'hands/%s.png' % i) for i in ('HD52', 'HD53', 'HD54', 'HD55', 'HD36', 'HD37', 'HD38', 'HD39', 'HD40', 'HD41', 'HD31', 'HD32', 'HD33', 'HD34', 'HD35')]
+        [(i, 'hands/%s.png' % i) for i in ('HD53', 'HD55') + tuple('HD%d' % n for n in range(56, 72))] + \
+        [('AP05BSQ', 'std/AP05BSQ.png')]
 
 def main():
     if not SRC.is_dir():
